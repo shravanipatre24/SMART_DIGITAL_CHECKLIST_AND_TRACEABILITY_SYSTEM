@@ -4,7 +4,7 @@ import re
 import shutil
 from pathlib import Path
 from datetime import datetime
-from openpyxl.styles import Alignment
+from openpyxl.styles import Alignment, Font
 from excel_maps import get_cell_address
 
 # --- CORE SETTINGS ---
@@ -13,204 +13,228 @@ TEMPLATE_DIR = BASE_DIR / "data" / "checklists"
 SUBMISSION_BASE = BASE_DIR / "data" / "submissions"
 ACTIVE_DIR = BASE_DIR / "data" / "active"
 
-# Workbook Registry - Must match app.py and excel_maps.py slugs
+# Workbook Registry - Must match your folder names and file names
 WORKBOOK_MAP = {
     "fms": "FMS.xlsx",
-    "fms_checklist": "FMS.xlsx",
-    "7_fms": "FMS.xlsx",
     "fan_motor_assembly_balancing": "FanMotorAB.xlsx",
-    "5_fan_motor_assembly": "FanMotorAB.xlsx",
     "leak_testing": "LeakTesting.xlsx",
-    "2_dlt": "LeakTesting.xlsx",
-    "module_assembly_testing": "ModuleAssembly.xlsx",
-    "3_module_assly": "ModuleAssembly.xlsx",
     "wheel_crimping": "Wheel crimping.xlsx",
+    "module_assembly_testing": "ModuleAssembly.xlsx",
     "1_ep6_crimping_startup": "1. EP6 CRIMPING STARTUP.xlsx",
-    "1b_clinching": "1B. CLINCHING.xlsx",
+    "1b_clinching": "1b CLINCHING.xlsx",
+    "2_dlt": "2. DLT.xlsx",
+    "3_module_assly": "3. MODULE ASSLY.xlsx",
     "4_ep6_final_testing_startup": "4. EP6 FINAL TESTING STARTUP.xlsx",
+    "5_fan_motor_assembly": "5. FAN MOTOR ASSEMBLY.xlsx",
     "6_balancing": "6. BALANCING.xlsx",
-    "8_ep6_firewall_startup": "8. EP6 FIREWALL STARTUP.xlsx",
+    "7_fms": "7. FMS.xlsx",
+    "8_ep6_firewall_startup": "8. EP6 FIREWALL STARTUP.xlsx"
+
 }
 
 def process_submission_to_excel(relative_json_path):
     """
     Processes the operator's JSON submission into the Master Excel.
-    relative_json_path: "setup_checklist/leak_testing/B001_(1)_...json"
     """
-    
-    # 1. IDENTIFY THE SLUG FROM PATH
     path_parts = str(relative_json_path).replace('\\', '/').split('/')
-    
     if len(path_parts) < 2:
-        print(f"Error: Could not determine slug from path {relative_json_path}")
-        return
-    
-    # The slug is the folder name (e.g., leak_testing)
+        return None
+
     checklist_slug = path_parts[1]
     json_filename = path_parts[-1]
-    
-    # 2. EXTRACTION: Find Batch (B001) and Sequence (1) from Filename
-    batch_match = re.search(r"(B\d+)", json_filename)
-    seq_match = re.search(r"\((\d+)\)", json_filename)
+    json_path = SUBMISSION_BASE / relative_json_path
+
+    # Extract Batch ID and Sequence Number (e.g., B001 and 1)
+    batch_match = re.search(r'([A-Z0-9]+)', json_filename)
+    seq_match = re.search(r'\((\d+)\)', json_filename)
     
     batch_id = batch_match.group(1) if batch_match else "B001"
-    seq = seq_match.group(1) if seq_match else "1"
-    
-    # 3. LOAD JSON DATA
-    json_full_path = SUBMISSION_BASE / relative_json_path
-    try:
-        with open(json_full_path, 'r') as f:
-            data = json.load(f)
-    except Exception as e:
-        print(f"Error loading JSON at {json_full_path}: {e}")
-        return
+    seq_num = seq_match.group(1) if seq_match else "1"
 
-    print(f"--- Processing: {checklist_slug} | Batch {batch_id} | Sequence {seq} ---")
-
-    # 4. DEFINE WORKBOOK PATHS
     template_name = WORKBOOK_MAP.get(checklist_slug)
     if not template_name:
-        print(f"Error: No workbook mapping found for slug: {checklist_slug}")
-        return
+        print(f"Error: No workbook mapped for slug '{checklist_slug}'")
+        return None
 
-    template_path = TEMPLATE_DIR / template_name
     active_file = ACTIVE_DIR / f"{batch_id}_{template_name}"
-
-    # 5. LOAD EXCEL (Create Active from Template if it doesn't exist)
-    try:
-        if not active_file.exists():
-            ACTIVE_DIR.mkdir(parents=True, exist_ok=True)
-            if not template_path.exists():
-                print(f"Error: Template {template_name} not found in {TEMPLATE_DIR}")
-                return
-            shutil.copy(template_path, active_file)
+    
+    # Create active file from template if it doesn't exist
+    if not active_file.exists():
+        template_file = TEMPLATE_DIR / template_name
+        if template_file.exists():
+            shutil.copy(template_file, active_file)
             print(f"Created new active file: {active_file.name}")
 
-        wb = openpyxl.load_workbook(active_file)
-        ws = wb.active 
-    except Exception as e:
-        print(f"Error loading Excel: {e}")
-        return
-    
-    # 6. WRITE DATA HELPER
-    def write_to_excel(data_dict):
-        for field_id, value in data_dict.items():
-            cell = get_cell_address(checklist_slug, str(seq), field_id)
-            if cell:
-                cell_obj = ws[cell]
-                if hasattr(cell_obj, 'coordinate'):
-                    for merged_range in ws.merged_cells.ranges:
-                        if cell in merged_range:
-                            from openpyxl.utils import get_column_letter
-                            cell = f"{get_column_letter(merged_range.min_col)}{merged_range.min_row}"
-                            break
-                ws[cell] = str(value)
-                ws[cell].alignment = Alignment(horizontal='center', vertical='center')
-
-    # A. Fill Metadata (Date, Shift, etc.)
-    write_to_excel(data.get("metadata", {}))
-
-    # B. Fill Sections (The OK marks)
-    for section in data.get("sections", []):
-        items_dict = {item.get("id"): item.get("value") for item in section.get("items", [])}
-        write_to_excel(items_dict)
-
-    # C. Fill Summary (Operator Sign-off)
-    write_to_excel(data.get("summary", {}))
-
-    # 7. SAVE
     try:
+        with open(json_path, 'r') as f:
+            data = json.load(f)
+
+        wb = openpyxl.load_workbook(active_file)
+        
+        # --- TAB SELECTION LOGIC ---
+        machine_name = data.get("machine_type")
+        if machine_name in wb.sheetnames:
+            ws = wb[machine_name]
+        else:
+            # Fallback: try case-insensitive partial match for tabs
+            found = False
+            for sheet in wb.sheetnames:
+                if machine_name and machine_name.lower() in sheet.lower():
+                    ws = wb[sheet]
+                    found = True
+                    break
+            if not found:
+                ws = wb.active
+
+        def write_to_excel(data_dict):
+            for field_id, value in data_dict.items():
+                cell_address = get_cell_address(checklist_slug, str(seq_num), field_id)
+                
+                if cell_address:
+                    try:
+                        display_val = str(value)
+                        target_cell_address = cell_address
+
+                        # --- SPECIAL 4-COLUMN TICK LOGIC FOR DLT POKA YOKE ---
+                        if checklist_slug == "2_dlt" and field_id in ["activity_15", "activity_20"]:
+                            col_letter = cell_address[0]
+                            row_num = cell_address[1:]
+                            val_up = display_val.upper()
+                            
+                            # Determine offset within the 4-column block (EFGH or IJKL etc.)
+                            if "LH" in val_up:
+                                offset = 0 if "OK" in val_up and "NOT" not in val_up else 1
+                            elif "RH" in val_up:
+                                offset = 2 if "OK" in val_up and "NOT" not in val_up else 3
+                            else:
+                                offset = 0
+                            
+                            target_col = chr(ord(col_letter) + offset)
+                            target_cell_address = f"{target_col}{row_num}"
+                            display_val = "✓"
+
+                        cell = ws[target_cell_address]
+                        target_cell = cell
+                        
+                        # Handle Merged Cells
+                        if isinstance(cell, openpyxl.cell.cell.MergedCell):
+                            for merged_range in ws.merged_cells.ranges:
+                                if target_cell_address in merged_range:
+                                    target_cell = ws.cell(merged_range.min_row, merged_range.min_col)
+                                    break
+                        
+                        target_cell.value = display_val
+                        target_cell.alignment = Alignment(horizontal='center', vertical='center')
+
+                        # --- DYNAMIC STYLING ---
+                        if checklist_slug in ["1_ep6_crimping_startup", "1b_clinching", "2_dlt"]:
+                            if field_id in ["shift", "condition", "date"]:
+                                target_cell.font = Font(name='Times New Roman', size=14, bold=True)
+                            else:
+                                target_cell.font = Font(name='Times New Roman', size=12, bold=True)
+                        elif checklist_slug in ["3_module_assly","4_ep6_final_testing_startup","5_fan_motor_assembly","6_balancing","7_fms","8_ep6_firewall_startup"]:
+                            if field_id in ["shift", "condition", "date"]:
+                                target_cell.font = Font(name='Times New Roman', size=55, bold=True)
+                            elif field_id.startswith("summary_") or field_id in ["set_up_approved_by_cc","set_up_approved_time","set_up_done_by","set_up_done_by_oe"]:
+                                target_cell.font = Font(name='Times New Roman', size=11)
+                            else:
+                                target_cell.font = Font(name='Times New Roman', size=55, bold=True)
+                        elif checklist_slug in ["wheel_crimping"]:
+                            if field_id in ["shift", "condition", "date"]:
+                                target_cell.font = Font(name='Times New Roman', size=7, bold=True)
+                            else:
+                                target_cell.font = Font(name='Times New Roman', size=5, bold=True)
+                        else:
+                            target_cell.font = Font(name='Times New Roman', size=11)
+
+                    except Exception as e:
+                        print(f"Mapping Error for {field_id}: {e}")
+
+        # Process all data parts
+        if "metadata" in data:
+            write_to_excel(data["metadata"])
+
+        if "sections" in data:
+            for section in data["sections"]:
+                items_dict = {item["id"]: item.get("value", "") for item in section.get("items", [])}
+                write_to_excel(items_dict)
+
+        if "summary" in data:
+            write_to_excel(data["summary"])
+
         wb.save(active_file)
-        print(f"--- Success: Saved to {active_file.name} ---")
-    except PermissionError:
-        print(f"Permission Error: Please close {active_file.name} before saving!")
+        print(f"--- Successfully saved to {active_file.name} ---")
+        
+    except Exception as e:
+        print(f"Processing Error: {e}")
     
     return str(active_file)
 
-def add_supervisor_approval(batch_id, sequence, approver_name, checklist_slug, template_name):
-    """Stamps the supervisor's name and time on the existing active Excel."""
-    active_file = ACTIVE_DIR / f"{batch_id}_{template_name}"
+def add_supervisor_approval(batch_id, sequence, approver_name, checklist_slug, template_name, approval_time=None):
+    """
+    Stamps the supervisor's name and approval time into the correct Excel cells.
 
+    Two families of checklists use different field IDs:
+      - Setup checklists (fms, fan_motor_assembly_balancing, leak_testing,
+        wheel_crimping, module_assembly_testing):
+          set_up_approved_by_cc  → supervisor name
+          set_up_approved_time   → approval timestamp
+
+      - Shift checklists (1_ep6_crimping_startup, 1b_clinching, 2_dlt,
+        3_module_assly, 4_ep6_final_testing_startup, 5_fan_motor_assembly,
+        6_balancing, 7_fms, 8_ep6_firewall_startup):
+          summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator
+          summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator
+    """
+    active_file = ACTIVE_DIR / f"{batch_id}_{template_name}"
     if not active_file.exists():
-        return f"Error: {active_file.name} not found."
+        return False
+
+    if approval_time is None:
+        approval_time = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    # Determine which field IDs carry the approval data for this slug
+    SETUP_SLUGS = {
+        "fms", "fan_motor_assembly_balancing", "leak_testing",
+        "wheel_crimping", "module_assembly_testing",
+    }
+    if checklist_slug in SETUP_SLUGS:
+        approvals = {
+            "set_up_approved_by_cc": approver_name,
+            "set_up_approved_time":  approval_time,
+        }
+    else:
+        # Shift-start / end-of-shift checklists — write to both startup and
+        # end-of-shift coordinator cells so whichever section is present gets stamped
+        approvals = {
+            "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": approver_name,
+            "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": approver_name,
+        }
 
     try:
         wb = openpyxl.load_workbook(active_file)
         ws = wb.active
-        
-        approval_time = datetime.now().strftime("%Y-%m-%d %H:%M")
-        
-        approvals = {
-            "set_up_approved_by_cc": approver_name,
-            "set_up_approved_time": approval_time
-        }
+
+        def _write_cell(field_id, value):
+            cell_address = get_cell_address(checklist_slug, str(sequence), field_id)
+            if not cell_address:
+                return
+            cell = ws[cell_address]
+            target_cell = cell
+            if isinstance(cell, openpyxl.cell.cell.MergedCell):
+                for merged_range in ws.merged_cells.ranges:
+                    if cell_address in merged_range:
+                        target_cell = ws.cell(merged_range.min_row, merged_range.min_col)
+                        break
+            target_cell.value = str(value)
+            target_cell.font = Font(name='Calibri', size=12, bold=True)
+            target_cell.alignment = Alignment(horizontal='center', vertical='center')
 
         for field_id, value in approvals.items():
-            cell = get_cell_address(checklist_slug, str(sequence), field_id)
-            if cell:
-                cell_obj = ws[cell]
-                if hasattr(cell_obj, 'coordinate'):
-                    for merged_range in ws.merged_cells.ranges:
-                        if cell in merged_range:
-                            from openpyxl.utils import get_column_letter
-                            cell = f"{get_column_letter(merged_range.min_col)}{merged_range.min_row}"
-                            break
-                ws[cell] = str(value)
-                ws[cell].alignment = Alignment(horizontal='center', vertical='center')
+            _write_cell(field_id, value)
 
         wb.save(active_file)
-        return f"Success: {batch_id} Seq({sequence}) approved by {approver_name}"
-    
-    except PermissionError:
-        return "Error: Close the Excel file before approving!"
+        return True
     except Exception as e:
-        return f"Error: {str(e)}"
-
-
-def get_excel_preview(batch_id, slug):
-    """Get Excel preview data for supervisor review."""
-    from excel_maps import get_cell_address
-    from openpyxl.styles import Alignment
-    
-    WORKBOOK_MAP = {
-        "fms": "FMS.xlsx",
-        "fms_checklist": "FMS.xlsx",
-        "7_fms": "FMS.xlsx",
-        "fan_motor_assembly_balancing": "FanMotorAB.xlsx",
-        "5_fan_motor_assembly": "FanMotorAB.xlsx",
-        "leak_testing": "LeakTesting.xlsx",
-        "2_dlt": "LeakTesting.xlsx",
-        "module_assembly_testing": "ModuleAssembly.xlsx",
-        "3_module_assly": "ModuleAssembly.xlsx",
-    }
-    
-    template_name = WORKBOOK_MAP.get(slug, "FMS.xlsx")
-    active_file = ACTIVE_DIR / f"{batch_id}_{template_name}"
-    
-    if not active_file.exists():
-        # Try searching
-        if ACTIVE_DIR.exists():
-            for f in os.listdir(ACTIVE_DIR):
-                if f.startswith(batch_id) and f.endswith(".xlsx"):
-                    active_file = ACTIVE_DIR / f
-                    break
-    
-    if not active_file.exists():
-        return None
-    
-    try:
-        wb = openpyxl.load_workbook(active_file, data_only=True)
-        ws = wb.active
-        
-        preview_data = []
-        for r_idx in range(1, 65):
-            row_cells = []
-            for c_idx in range(1, 15):
-                val = ws.cell(row=r_idx, column=c_idx).value
-                row_cells.append(str(val) if val is not None else "")
-            preview_data.append({"index": r_idx, "cells": row_cells})
-        
-        return {"batch": batch_id, "rows": preview_data, "slug": slug}
-    
-    except Exception as e:
-        raise Exception(f"Excel Error: {str(e)}")
+        print(f"Approval Error: {e}")
+        return False

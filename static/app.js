@@ -25,6 +25,54 @@ function showMessage(target, message, type = "success") {
   target.classList.remove("hidden");
 }
 
+function normalizeStatusText(value) {
+  return String(value || "").trim().toUpperCase().replace(/\s+/g, " ");
+}
+
+function parseNumericRange(specifiedValue) {
+  const text = normalizeStatusText(specifiedValue);
+  if (!text) return null;
+
+  const rangeMatch = text.match(/(-?\d+(?:\.\d+)?)\s*(?:TO|-)\s*(-?\d+(?:\.\d+)?)/);
+  if (!rangeMatch) return null;
+
+  const low = Number(rangeMatch[1]);
+  const high = Number(rangeMatch[2]);
+  if (!Number.isFinite(low) || !Number.isFinite(high)) return null;
+
+  return {
+    min: Math.min(low, high),
+    max: Math.max(low, high)
+  };
+}
+
+function getItemStatus(item, value) {
+  const normalizedValue = normalizeStatusText(value);
+  if (!normalizedValue) return "";
+
+  if (normalizedValue === "NOT OK" || normalizedValue === "NO" || normalizedValue === "NOT DONE") {
+    return "not_ok";
+  }
+
+  const range = parseNumericRange(item.specified_value || item.reference || "");
+  if (!range) return "";
+
+  const numericValue = Number.parseFloat(String(value).replace(/,/g, ""));
+  if (!Number.isFinite(numericValue)) return "";
+  return numericValue < range.min || numericValue > range.max ? "out_of_bound" : "";
+}
+
+function getStatusMessage(status) {
+  if (status === "not_ok") return "Not OK";
+  if (status === "out_of_bound") return "Out of bounds";
+  return "";
+}
+
+function isConditionNote(note) {
+  const text = normalizeStatusText(Array.isArray(note) ? note.join(" ") : note);
+  return text.includes("CONDITION") && text.includes("REACTIVITY RULE");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setupLoginPage();
   setupRegisterPage();
@@ -185,7 +233,7 @@ function bindSupervisorActions() {
             <table>
               <tbody>
                 ${data.rows.slice(0, 20).map(row => `
-                  <tr>
+                  <tr class="${row.highlighted ? "preview-alert" : ""}">
                     <td><strong>${row.index}</strong></td>
                     <td>${row.cells.join(" | ")}</td>
                   </tr>
@@ -223,7 +271,70 @@ function bindSupervisorActions() {
   });
 }
 
+// ── Auto-fill identity fields (operator name = digital signature) ──
+const OPERATOR_NAME_IDS = new Set([
+  "set_up_done_by",
+  "set_up_done_by_oe",
+  "summary_shift_start_up_check_list_name_sign_of_person_attending",
+  "summary_end_of_shift_check_points_name_sign_of_person_attending",
+]);
+const SUPERVISOR_NAME_IDS = new Set([
+  "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator",
+  "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator",
+  "set_up_approved_by_cc",
+]);
+
+// ── Date/time helpers ──
+function todayDateString() {
+  // Returns YYYY-MM-DD in local time
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+}
+
+function nowDatetimeLocal() {
+  // Returns YYYY-MM-DDTHH:MM for datetime-local inputs
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+// IDs that should be auto-filled and locked
+const AUTO_DATE_IDS      = new Set(["date"]);
+const AUTO_START_IDS     = new Set(["set_up_start_time"]);
+const AUTO_END_IDS       = new Set(["set_up_end_time"]);
+const AUTO_TOTAL_IDS     = new Set(["total_set_up_time"]);
+const AUTO_APPROVED_TIME_IDS = new Set(["set_up_approved_time"]);
+const AUTO_READONLY_IDS  = new Set([
+  ...AUTO_DATE_IDS, ...AUTO_START_IDS, ...AUTO_END_IDS,
+  ...AUTO_TOTAL_IDS, ...AUTO_APPROVED_TIME_IDS
+]);
 function createInput(field, value = "") {
+  // ── Operator identity fields — auto-fill from logged-in user ──
+  if (OPERATOR_NAME_IDS.has(field.id)) {
+    const u = JSON.parse(localStorage.getItem('mahle_user') || 'null');
+    const input = document.createElement('input');
+    input.type     = 'text';
+    input.name     = field.id;
+    input.value    = u?.name || '';
+    input.readOnly = true;
+    input.style.cssText = 'background:#f6f8fb;color:#1a2940;font-weight:600;cursor:default;border-color:#b8cce4;';
+    input.title    = 'Auto-filled from your login credentials';
+    return input;
+  }
+
+  // ── Supervisor identity fields — locked, filled on approval ──
+  if (SUPERVISOR_NAME_IDS.has(field.id)) {
+    const input = document.createElement('input');
+    input.type     = 'text';
+    input.name     = field.id;
+    input.value    = value || '';
+    input.readOnly = true;
+    input.placeholder = 'Filled by supervisor on approval';
+    input.style.cssText = 'background:#f0f5ff;color:#5a6e87;cursor:not-allowed;border-color:#b8cce4;font-style:italic;';
+    input.title    = 'This field is filled by the supervisor upon approval';
+    return input;
+  }
   if (field.input_type === "select") {
     const select = document.createElement("select");
     select.name = field.id;
@@ -256,6 +367,36 @@ function createInput(field, value = "") {
     input.step = "0.01";
     input.min = "0";
   }
+
+  // ── Auto date/time fill ──
+  if (AUTO_DATE_IDS.has(field.id) && !value) {
+    input.value = todayDateString();
+  }
+  if (AUTO_START_IDS.has(field.id) && !value) {
+    input.value = nowDatetimeLocal();
+  }
+  // set_up_end_time is filled at submit time — leave blank for now
+
+  // total_set_up_time — starts blank, calculated at submit
+  if (AUTO_TOTAL_IDS.has(field.id)) {
+    input.value = '';
+    input.placeholder = 'Auto-calculated on submit';
+  }
+
+  // set_up_approved_time — locked, filled by supervisor on approval
+  if (AUTO_APPROVED_TIME_IDS.has(field.id)) {
+    input.value = value || '';
+    input.placeholder = 'Filled on supervisor approval';
+  }
+
+  // Make auto-filled fields readonly
+  if (AUTO_READONLY_IDS.has(field.id)) {
+    input.readOnly = true;
+    input.style.background = "#f6f8fb";
+    input.style.color = "#5a6e87";
+    input.style.cursor = "default";
+  }
+
   return input;
 }
 
@@ -332,11 +473,12 @@ function buildSectionTable(section, initialValues) {
 
   section.items.forEach((item, index) => {
     const row = document.createElement("tr");
+    row.dataset.fieldId = item.id;
     row.innerHTML = `
       <td>${item.serial_no || index + 1}</td>
       <td>${item.item || "-"}</td>
       <td>${item.label || item.question || "-"}</td>
-      <td>${item.reference || "-"}</td>
+      <td>${item.specified_value || item.reference || "-"}</td>
       <td></td>
     `;
 
@@ -344,8 +486,24 @@ function buildSectionTable(section, initialValues) {
     const input = createInput(item, initialValues[item.id] || "");
     input.dataset.group = section.title;
     input.dataset.fieldId = item.id;
+    input.dataset.specifiedValue = item.specified_value || item.reference || "";
+    input.dataset.answerType = item.answer_type || "";
     input.classList.add("sheet-input");
+    const status = document.createElement("div");
+    status.className = "row-status";
+
+    function updateRowStatus() {
+      const currentStatus = getItemStatus(item, input.value);
+      row.classList.toggle("row-alert", !!currentStatus);
+      row.dataset.status = currentStatus;
+      status.textContent = getStatusMessage(currentStatus);
+    }
+
+    input.addEventListener("input", updateRowStatus);
+    input.addEventListener("change", updateRowStatus);
     answerCell.appendChild(input);
+    answerCell.appendChild(status);
+    updateRowStatus();
 
     tbody.appendChild(row);
   });
@@ -373,9 +531,13 @@ function collectFormPayload(schema, mount) {
   schema.sections.forEach((section) => {
     const items = [];
     mount.querySelectorAll(`[data-group="${CSS.escape(section.title)}"]`).forEach((input) => {
+      const row = input.closest("tr");
       items.push({
         id: input.dataset.fieldId,
-        value: input.value
+        value: input.value,
+        specified_value: input.dataset.specifiedValue || "",
+        answer_type: input.dataset.answerType || "",
+        status: row?.dataset.status || ""
       });
     });
     payload.sections.push({
@@ -417,6 +579,11 @@ function renderChecklistForm(mount, slug, schema, template) {
     <p class="muted">Source: ${schema.source_workbook || "Workbook not specified"}</p>
   `;
   mount.appendChild(header);
+
+  const conditionNotes = (schema.notes || []).filter(isConditionNote);
+  if (conditionNotes.length) {
+    mount.appendChild(buildNotesPanel("Conditions", conditionNotes, "conditions-panel"));
+  }
 
   mount.appendChild(
     buildSheetFieldTable(
@@ -460,6 +627,11 @@ function renderChecklistForm(mount, slug, schema, template) {
     )
   );
 
+  const footerNotes = (schema.notes || []).filter((note) => !isConditionNote(note));
+  if (footerNotes.length) {
+    mount.appendChild(buildNotesPanel("Workbook Notes", footerNotes, "notes-panel"));
+  }
+
   const actionPanel = document.createElement("section");
   actionPanel.className = "panel";
   actionPanel.innerHTML = `
@@ -473,6 +645,58 @@ function renderChecklistForm(mount, slug, schema, template) {
 
   $("#submitChecklistBtn")?.addEventListener("click", async () => {
     const messageBox = $("#formMessage");
+
+    // ── Stamp end time and calculate total setup time just before submit ──
+    let startTime = null;
+    mount.querySelectorAll(".sheet-input").forEach(input => {
+      if (AUTO_END_IDS.has(input.dataset.fieldId)) {
+        input.value = nowDatetimeLocal();
+      }
+      if (AUTO_START_IDS.has(input.dataset.fieldId)) {
+        startTime = input.value;
+      }
+    });
+    // Calculate total_set_up_time in hours (2 decimal places)
+    mount.querySelectorAll(".sheet-input").forEach(input => {
+      if (AUTO_TOTAL_IDS.has(input.dataset.fieldId) && startTime) {
+        const endTime = nowDatetimeLocal();
+        const diffMs  = new Date(endTime) - new Date(startTime);
+        if (diffMs > 0) {
+          input.value = (diffMs / 3600000).toFixed(2);
+        } else {
+          input.value = "0.00";
+        }
+      }
+    });
+
+    // ── Frontend validation: all checklist item inputs must be filled ──
+    // Skip auto-managed date/time and identity fields
+    const emptyInputs = $all(".sheet-input", mount).filter(input => {
+      if (AUTO_READONLY_IDS.has(input.dataset.fieldId)) return false;
+      if (OPERATOR_NAME_IDS.has(input.dataset.fieldId)) return false;
+      if (SUPERVISOR_NAME_IDS.has(input.dataset.fieldId)) return false;
+      const val = input.value.trim();
+      return val === "" || val === "Select...";
+    });
+
+    if (emptyInputs.length > 0) {
+      // Highlight the first empty input and scroll to it
+      emptyInputs.forEach(input => input.classList.add("input-error"));
+      emptyInputs[0].scrollIntoView({ behavior: "smooth", block: "center" });
+      emptyInputs[0].focus();
+      showMessage(
+        messageBox,
+        `Please fill in all fields before submitting. ${emptyInputs.length} field(s) are empty.`,
+        "error"
+      );
+      // Remove highlight when user starts filling
+      emptyInputs.forEach(input => {
+        input.addEventListener("input", () => input.classList.remove("input-error"), { once: true });
+        input.addEventListener("change", () => input.classList.remove("input-error"), { once: true });
+      });
+      return;
+    }
+
     try {
       const payload = collectFormPayload(schema, mount);
       const result = await fetchJson(`/api/checklists/${slug}/save`, {
@@ -487,4 +711,27 @@ function renderChecklistForm(mount, slug, schema, template) {
       showMessage(messageBox, err.message, "error");
     }
   });
+}
+
+function buildNotesPanel(title, notes, className = "") {
+  const panel = document.createElement("section");
+  panel.className = `panel ${className}`.trim();
+
+  const heading = document.createElement("h2");
+  heading.className = "section-title";
+  heading.textContent = title;
+  panel.appendChild(heading);
+
+  const list = document.createElement("div");
+  list.className = "notes-list";
+  notes.forEach((note) => {
+    const noteBlock = document.createElement("div");
+    noteBlock.className = "note-block";
+    const lines = Array.isArray(note) ? note : [note];
+    noteBlock.textContent = lines.filter(Boolean).join("\n");
+    list.appendChild(noteBlock);
+  });
+
+  panel.appendChild(list);
+  return panel;
 }

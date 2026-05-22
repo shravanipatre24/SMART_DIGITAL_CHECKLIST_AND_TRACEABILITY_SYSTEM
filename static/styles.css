@@ -5,6 +5,7 @@
   --success: #2e7d32;
   --warning: #f9a825;
   --danger: #c62828;
+  --danger-soft: #fdeaea;
   --bg: #f5f7fb;
   --surface: #ffffff;
   --surface-2: #f9fbff;
@@ -497,11 +498,20 @@ th {
   border: 1px solid #e3e8f3;
   padding: 10px 12px;
   vertical-align: top;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .sheet-table thead th {
   background: #eef3ff;
   color: var(--primary);
+}
+
+.sheet-table tr.row-alert > th,
+.sheet-table tr.row-alert > td,
+tr.preview-alert > td {
+  background: var(--danger-soft);
+  color: var(--text);
 }
 
 .sheet-table .sheet-section-title {
@@ -512,6 +522,33 @@ th {
 
 .sheet-input {
   min-width: 160px;
+}
+
+.row-status {
+  min-height: 18px;
+  margin-top: 6px;
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.notes-list {
+  display: grid;
+  gap: 12px;
+}
+
+.note-block {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid #f4d2d2;
+  background: #fff8f8;
+  border-radius: 12px;
+  padding: 12px 14px;
+  line-height: 1.45;
+}
+
+.conditions-panel {
+  border-color: #f0b7b7;
 }
 
 .actions {
@@ -578,4 +615,14 @@ th {
   .checklist-card h3 {
     font-size: 18px;
   }
+}
+
+/* ── Validation error highlight ── */
+.input-error {
+  border: 2px solid #dc2626 !important;
+  background: #fff5f5 !important;
+  outline: none;
+}
+.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
 }

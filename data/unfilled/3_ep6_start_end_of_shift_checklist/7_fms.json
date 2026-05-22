@@ -102,26 +102,26 @@
         {
           "id": "activity_10",
           "serial_no": "1",
-          "item": "",
-          "question": "Motor & shroud locking Nut/Screw gun torque achieving verification. For S201/S215 GSL/DSL,W153&Altroz  -Torque (2.2 to 3.0) NM for Nexon GSL/Curve (4.0 to 5.0)NM\nNote down in startup & endup report",
-          "specified_value": "For NOT OK condition:- Do motor shroud locking screw half torque, FMS assembly will not get de-clamped and barcode will not Generate\nFor OK condiion:- Do motor shroud locking screw complete torque as per requirement, FMS assembly will not de-clamped and barcode will Generate | OK / NOT OK",
+          "item": "Motor & shroud locking Nut/Screw gun torque achieving verification. For S201/S215 GSL/DSL,W153&Altroz  -Torque (2.2 to 3.0) NM for Nexon GSL/Curve (4.0 to 5.0)NM\nNote down in startup & endup report",
+          "question": "For NOT OK condition:- Do motor shroud locking screw half torque, FMS assembly will not get de-clamped and barcode will not Generate\nFor OK condiion:- Do motor shroud locking screw complete torque as per requirement, FMS assembly will not de-clamped and barcode will Generate",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
         },
         {
           "id": "activity_11",
           "serial_no": "2",
-          "item": "",
-          "question": "Shroud & Resistor locking screws gun torque achieving verification. Torque (1.2 to 1.8) NM",
-          "specified_value": "For NOT OK condition:- Do resistor locking screw half torque fan motor shroud assembly will not get de-clamped and barcode will not Generate\nFor OK condition:-Do resistor locking screw complete torque as per requirement  fan motor shroud assembly will get de-clamped and barcode will Generate | OK / NOT OK",
+          "item": "Shroud & Resistor locking screws gun torque achieving verification. Torque (1.2 to 1.8) NM",
+          "question": "For NOT OK condition:- Do resistor locking screw half torque fan motor shroud assembly will not get de-clamped and barcode will not Generate\nFor OK condition:-Do resistor locking screw complete torque as per requirement  fan motor shroud assembly will get de-clamped and barcode will Generate",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
         },
         {
           "id": "activity_12",
           "serial_no": "3",
-          "item": "",
-          "question": "Resister Colour Sensing POKAYOKE\n[ for S201/S215 DSL - Black Colour Resister\nS201/S215 GSL - White Colour Resister ] For NOT OK Condition : FMS Assembly will not get clamped if specified color resister is not fixed on Shroud.  \nFor OK Condition : FMS Assembly will get clamped if specified color resister is fixed on Shroud.",
+          "item": "Resister Colour Sensing POKAYOKE\n[ for S201/S215 DSL - Black Colour Resister\nS201/S215 GSL - White Colour Resister ]",
+          "question": "For NOT OK Condition : FMS Assembly will not get clamped if specified color resister is not fixed on Shroud.  \nFor OK Condition : FMS Assembly will get clamped if specified color resister is fixed on Shroud.",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
@@ -129,8 +129,8 @@
         {
           "id": "activity_13",
           "serial_no": "4",
-          "item": "",
-          "question": "Poka-yoke is been added in the fixture to differential between S201/S215 shroud For OK Condition: Check the block position should be in front and sensore should be in on condition for S215 model.",
+          "item": "Poka-yoke is been added in the fixture to differential between S201/S215 shroud",
+          "question": "For OK Condition: Check the block position should be in front and sensore should be in on condition for S215 model.",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
@@ -138,9 +138,9 @@
         {
           "id": "activity_14",
           "serial_no": "5",
-          "item": "",
-          "question": "Motor Barcode Scanning (As per Model)",
-          "specified_value": "For NOT OK Condition : FMS Assembly will not get clamped and Gun will not Active if Motor Barcode not scanned by Scanner. \nFor OK Condition : FMS Assembly will  get clamped and Gun will  Active if Motor Barcode scanned by Scanner. | OK / NOT OK",
+          "item": "Motor Barcode Scanning (As per Model)",
+          "question": "For NOT OK Condition : FMS Assembly will not get clamped and Gun will not Active if Motor Barcode not scanned by Scanner. \nFor OK Condition : FMS Assembly will  get clamped and Gun will  Active if Motor Barcode scanned by Scanner.",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
         }
@@ -184,26 +184,26 @@
         {
           "id": "activity_18",
           "serial_no": "1",
-          "item": "",
-          "question": "Motor & shroud locking Nut/Screw gun torque achieving verification. For S201/S215 GSL/DSL,W153&Altroz  -Torque (2.2 to 3.0) NM for Nexon GSL/Curve (4.0 to 5.0)NM\nNote down in startup & endup report",
-          "specified_value": "For NOT OK condition:- Do motor shroud locking screw half torque, FMS assembly will not get de-clamped and barcode will not Generate\nFor OK condiion:- Do motor shroud locking screw complete torque as per requirement, FMS assembly will not de-clamped and barcode will Generate | OK / NOT OK",
+          "item": "Motor & shroud locking Nut/Screw gun torque achieving verification. For S201/S215 GSL/DSL,W153&Altroz  -Torque (2.2 to 3.0) NM for Nexon GSL/Curve (4.0 to 5.0)NM\nNote down in startup & endup report",
+          "question": "For NOT OK condition:- Do motor shroud locking screw half torque, FMS assembly will not get de-clamped and barcode will not Generate\nFor OK condiion:- Do motor shroud locking screw complete torque as per requirement, FMS assembly will not de-clamped and barcode will Generate",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
         },
         {
           "id": "activity_19",
           "serial_no": "2",
-          "item": "",
-          "question": "Shroud & Resistor locking screws gun torque achieving verification. Torque (1.2 to 1.8) NM for other model",
-          "specified_value": "For NOT OK condition:- Do resistor locking screw half torque fan motor shroud assembly will not get de-clamped and barcode will not Generate\nFor OK condition:-Do resistor locking screw complete torque as per requirement  fan motor shroud assembly will get de-clamped and barcode will Generate | OK / NOT OK",
+          "item": "Shroud & Resistor locking screws gun torque achieving verification. Torque (1.2 to 1.8) NM for other model",
+          "question": "For NOT OK condition:- Do resistor locking screw half torque fan motor shroud assembly will not get de-clamped and barcode will not Generate\nFor OK condition:-Do resistor locking screw complete torque as per requirement  fan motor shroud assembly will get de-clamped and barcode will Generate",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
         },
         {
           "id": "activity_20",
           "serial_no": "3",
-          "item": "",
-          "question": "Resister Colour Sensing POKAYOKE\n[ for S201/S215 DSL - Black Colour Resister\nS201/S215 GSL - White Colour Resister ] For NOT OK Condition : FMS Assembly will not get clamped if specified color resister is not fixed on Shroud.  \nFor OK Condition : FMS Assembly will get clamped if specified color resister is fixed on Shroud.",
+          "item": "Resister Colour Sensing POKAYOKE\n[ for S201/S215 DSL - Black Colour Resister\nS201/S215 GSL - White Colour Resister ]",
+          "question": "For NOT OK Condition : FMS Assembly will not get clamped if specified color resister is not fixed on Shroud.  \nFor OK Condition : FMS Assembly will get clamped if specified color resister is fixed on Shroud.",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
@@ -211,8 +211,8 @@
         {
           "id": "activity_21",
           "serial_no": "4",
-          "item": "",
-          "question": "Poka-yoke is been added in the fixture to differential between S201/S215 shroud For OK Condition: Check the block position should be in front and sensore should be in on condition for S215 model.",
+          "item": "Poka-yoke is been added in the fixture to differential between S201/S215 shroud",
+          "question": "For OK Condition: Check the block position should be in front and sensore should be in on condition for S215 model.",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
@@ -220,9 +220,9 @@
         {
           "id": "activity_22",
           "serial_no": "5",
-          "item": "",
-          "question": "Motor Barcode Scanning (As per Model)",
-          "specified_value": "For NOT OK Condition : FMS Assembly will not get clamped and Gun will not Active if Motor Barcode not scanned by Scanner. \nFor OK Condition : FMS Assembly will  get clamped and Gun will  Active if Motor Barcode scanned by Scanner. | OK / NOT OK",
+          "item": "Motor Barcode Scanning (As per Model)",
+          "question": "For NOT OK Condition : FMS Assembly will not get clamped and Gun will not Active if Motor Barcode not scanned by Scanner. \nFor OK Condition : FMS Assembly will  get clamped and Gun will  Active if Motor Barcode scanned by Scanner.",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
         }

@@ -271,20 +271,6 @@
             "NOT OK"
           ],
           "required": true
-        },
-        {
-          "id": "activity_16",
-          "serial_no": "Created By",
-          "item": "",
-          "question": "Yogesh C",
-          "answer_type": "OK/NOT OK",
-          "input_type": "select",
-          "options": [
-            "",
-            "OK",
-            "NOT OK"
-          ],
-          "required": true
         }
       ]
     }
@@ -316,6 +302,13 @@
       "label": "SET UP DONE BY  :",
       "answer_type": "Text",
       "input_type": "text",
+      "required": true
+    },
+    {
+      "id": "set_up_approved_time",
+      "label": "SET UP APPROVED TIME",
+      "answer_type": "Timestamp",
+      "input_type": "datetime-local",
       "required": true
     }
   ],

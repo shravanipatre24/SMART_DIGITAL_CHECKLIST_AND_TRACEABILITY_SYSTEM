@@ -29,8 +29,8 @@
     {
       "id": "date",
       "label": "Date",
-      "answer_type": "Text",
-      "input_type": "text",
+      "answer_type": "Date",
+      "input_type": "date",
       "required": true
     }
   ],
@@ -43,7 +43,6 @@
           "serial_no": "1",
           "item": "",
           "question": "Clean inside and outside the die, Tool & Working area, oil spillage.",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -51,14 +50,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_02",
           "serial_no": "2",
           "item": "",
           "question": "OE Deploy as per skill matrix",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -66,14 +65,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_03",
           "serial_no": "3",
           "item": "",
           "question": "Switch on power supply.",
-          "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "input_type": "select",
           "options": [
@@ -81,51 +80,40 @@
             "ON",
             "OFF"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "ON/OFF"
         },
         {
           "id": "activity_04",
           "serial_no": "4",
           "item": "",
           "question": "Check the line air pressure",
-          "specified_value": "5 TO 7 BAR",
           "answer_type": "Text",
           "input_type": "text",
           "options": [],
-          "required": true
+          "required": true,
+          "specified_value": "5 TO 7 BAR"
         },
         {
           "id": "activity_05",
           "serial_no": "5",
           "item": "",
-          "question": "Machine Air Pressure",
-          "specified_value": "3 TO 3.5 BAR",
-          "answer_type": "Text",
-          "input_type": "text",
-          "options": [],
-          "required": true
+          "question": "Released a emergency botton",
+          "answer_type": "YES/NO",
+          "input_type": "select",
+          "options": [
+            "",
+            "YES",
+            "NO"
+          ],
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_06",
-          "serial_no": "5",
-          "item": "",
-          "question": "Released a emergency botton",
-          "specified_value": "YES/NO",
-          "answer_type": "YES/NO",
-          "input_type": "select",
-          "options": [
-            "",
-            "YES",
-            "NO"
-          ],
-          "required": true
-        },
-        {
-          "id": "activity_07",
           "serial_no": "6",
           "item": "",
           "question": "Check PM status of Workstation/Machine (Cycle:Monthly)",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -133,14 +121,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
-          "id": "activity_08",
+          "id": "activity_07",
           "serial_no": "7",
           "item": "",
           "question": "Check the PM status of running model tool / fixture (Should be within due date mentioned)",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -148,14 +136,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
-          "id": "activity_09",
+          "id": "activity_08",
           "serial_no": "8",
           "item": "",
           "question": "Availability of rejection bin/ Rework trolley/Identification tags ( Red/Yellow/Green)",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -163,14 +151,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
-          "id": "activity_10",
+          "id": "activity_09",
           "serial_no": "9",
           "item": "",
           "question": "Calibration of instruments",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -178,14 +166,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
-          "id": "activity_11",
+          "id": "activity_10",
           "serial_no": "10",
           "item": "",
           "question": "Wear personal protective equipments (PPE)",
-          "specified_value": "DONE / NOT DONE",
           "answer_type": "DONE / NOT DONE",
           "input_type": "select",
           "options": [
@@ -193,7 +181,8 @@
             "DONE",
             "NOT DONE"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "DONE / NOT DONE"
         }
       ]
     },
@@ -201,11 +190,10 @@
       "title": "SHIFT START UP CHECK LIST :- - Poka Yoke Validation",
       "items": [
         {
-          "id": "activity_12",
+          "id": "activity_11",
           "serial_no": "1",
-          "item": "",
-          "question": "Safety Light Curtain Press Cycle start button of machine, When ram is moving down cut the Light Curtain, Machine has to stop in between.If machine gets stop means POKAYOKE is working, if not inform to maintenance.",
-          "specified_value": "OK/NOT OK",
+          "item": "Safety Light Curtain",
+          "question": "Press Cycle start button of machine, When ram is moving down cut the Light Curtain, Machine has to stop in between.If machine gets stop means POKAYOKE is working, if not inform to maintenance.",
           "answer_type": "OK/NOT OK",
           "input_type": "select",
           "options": [
@@ -213,14 +201,29 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK/NOT OK"
+        },
+        {
+          "id": "activity_12",
+          "serial_no": "3",
+          "item": "Sealing Frame no fold in Header",
+          "question": "Put the job inside the machine without checking of the crimping sealing resting by levelling stick  press start button machine will not start Remove the job and check sealing resting by levelling stick and again put the complete assembly job inside of the machine press start button machine will run.",
+          "answer_type": "OK/NOT OK",
+          "input_type": "select",
+          "options": [
+            "",
+            "OK",
+            "NOT OK"
+          ],
+          "required": true,
+          "specified_value": "OK/NOT OK"
         },
         {
           "id": "activity_13",
-          "serial_no": "3",
-          "item": "",
-          "question": "Sealing Frame no fold in Header Put the job inside the machine without checking of the crimping sealing resting by levelling stick  press start button machine will not start Remove the job and check sealing resting by levelling stick and again put the complete assembly job inside of the machine press start button machine will run.",
-          "specified_value": "OK/NOT OK",
+          "serial_no": "4",
+          "item": "Part missing (Wheel crimping)",
+          "question": "Put the job inside the machine without tank assembly and try to start machine, Machine will start but wheel not getting forward and cycle automatically reset at home position. Now put complete assembly with tank inside the machine and try to start the machine, Machine should start and wheel getting move forward and cycle will complete",
           "answer_type": "OK/NOT OK",
           "input_type": "select",
           "options": [
@@ -228,14 +231,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK/NOT OK"
         },
         {
           "id": "activity_14",
-          "serial_no": "4",
-          "item": "",
-          "question": "Part missing (Wheel crimping) Put the job inside the machine without tank assembly and try to start machine, Machine will start but wheel not getting forward and cycle automatically reset at home position. Now put complete assembly with tank inside the machine and try to start the machine, Machine should start and wheel getting move forward and cycle will complete",
-          "specified_value": "OK/NOT OK",
+          "serial_no": "5",
+          "item": "Wrong Tank or Orientation of Tank for S201/S215 (Wheel crimping)",
+          "question": "OK Case - Put the Job with Wrong Orientation or with Wrong Tank and Start the Cycle ,Camera detect the Wrong Tank and Cycle will not Start and Wrong Tank Assembly Alarm Pop Up on Screen.\nNot OK Case - Put the Job with Correct Orientation or with correct Tank and Start the Cycle ,Camera detect the correct Tank and Cycle will Start",
           "answer_type": "OK/NOT OK",
           "input_type": "select",
           "options": [
@@ -243,22 +246,8 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
-        },
-        {
-          "id": "activity_15",
-          "serial_no": "4",
-          "item": "",
-          "question": "Wrong Tank or Orientation of Tank for S201/S215 (Wheel crimping) OK Case - Put the Job with Wrong Orientation or with Wrong Tank and Start the Cycle ,Camera detect the Wrong Tank and Cycle will not Start and Wrong Tank Assembly Alarm Pop Up on Screen.\nNot OK Case - Put the Job with Correct Orientation or with correct Tank and Start the Cycle ,Camera detect the correct Tank and Cycle will Start",
-          "specified_value": "OK/NOT OK",
-          "answer_type": "OK/NOT OK",
-          "input_type": "select",
-          "options": [
-            "",
-            "OK",
-            "NOT OK"
-          ],
-          "required": true
+          "required": true,
+          "specified_value": "OK/NOT OK"
         }
       ]
     },
@@ -266,11 +255,10 @@
       "title": "END OF SHIFT CHECK POINTS :-",
       "items": [
         {
-          "id": "activity_16",
+          "id": "activity_15",
           "serial_no": "1",
           "item": "",
           "question": "Clean inside and outside the die, Tool & Working area, oil spillage.",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -278,14 +266,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
-          "id": "activity_17",
+          "id": "activity_16",
           "serial_no": "2",
           "item": "",
           "question": "Removal and record of rejection",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -293,14 +281,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
-          "id": "activity_18",
+          "id": "activity_17",
           "serial_no": "3",
           "item": "",
           "question": "Switch off power supply",
-          "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "input_type": "select",
           "options": [
@@ -308,7 +296,8 @@
             "ON",
             "OFF"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "ON/OFF"
         }
       ]
     },
@@ -316,11 +305,10 @@
       "title": "END OF SHIFT CHECK POINTS :- - Poka Yoke Validation",
       "items": [
         {
-          "id": "activity_19",
+          "id": "activity_18",
           "serial_no": "1",
-          "item": "",
-          "question": "Safety Light Curtain Press Cycle start button of machine, When ram is moving down cut the Light Curtain, Machine has to stop in between.If machine gets stop means POKAYOKE is working, if not inform to maintenance.",
-          "specified_value": "OK/NOT OK",
+          "item": "Safety Light Curtain",
+          "question": "Press Cycle start button of machine, When ram is moving down cut the Light Curtain, Machine has to stop in between.If machine gets stop means POKAYOKE is working, if not inform to maintenance.",
           "answer_type": "OK/NOT OK",
           "input_type": "select",
           "options": [
@@ -328,14 +316,29 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK/NOT OK"
+        },
+        {
+          "id": "activity_19",
+          "serial_no": "2",
+          "item": "Sealing Frame no fold in Header",
+          "question": "Put the job inside the machine without checking of the crimping sealing resting by levelling stick  press start button machine will not start Remove the job and check sealing resting by levelling stick and again put the complete assembly job inside of the machine press start button machine will run.",
+          "answer_type": "OK/NOT OK",
+          "input_type": "select",
+          "options": [
+            "",
+            "OK",
+            "NOT OK"
+          ],
+          "required": true,
+          "specified_value": "OK/NOT OK"
         },
         {
           "id": "activity_20",
-          "serial_no": "2",
-          "item": "",
-          "question": "Sealing Frame no fold in Header Put the job inside the machine without checking of the crimping sealing resting by levelling stick  press start button machine will not start Remove the job and check sealing resting by levelling stick and again put the complete assembly job inside of the machine press start button machine will run.",
-          "specified_value": "OK/NOT OK",
+          "serial_no": "3",
+          "item": "Part missing (Wheel crimping)",
+          "question": "Put the job inside the machine without tank assembly and try to start machine, Machine will start but wheel not getting forward and cycle automatically reset at home position. Now put complete assembly with tank inside the machine and try to start the machine, Machine should start and wheel getting move forward and cycle will complete",
           "answer_type": "OK/NOT OK",
           "input_type": "select",
           "options": [
@@ -343,29 +346,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK/NOT OK"
         },
         {
           "id": "activity_21",
-          "serial_no": "3",
-          "item": "",
-          "question": "Part missing (Wheel crimping) Put the job inside the machine without tank assembly and try to start machine, Machine will start but wheel not getting forward and cycle automatically reset at home position. Now put complete assembly with tank inside the machine and try to start the machine, Machine should start and wheel getting move forward and cycle will complete",
-          "specified_value": "OK/NOT OK",
-          "answer_type": "OK/NOT OK",
-          "input_type": "select",
-          "options": [
-            "",
-            "OK",
-            "NOT OK"
-          ],
-          "required": true
-        },
-        {
-          "id": "activity_22",
           "serial_no": "4",
-          "item": "",
-          "question": "Wrong Tank or Orientation of Tank For S201/S215 (Wheel crimping) OK Case - Put the Job with Wrong Orientation or with Wrong Tank and Start the Cycle ,Camera detect the Wrong Tank and Cycle will not Start and Wrong Tank Assembly Alarm Pop Up on Screen.\nNot OK Case - Put the Job with Correct Orientation or with correct Tank and Start the Cycle ,Camera detect the correct Tank and Cycle will Start",
-          "specified_value": "OK/NOT OK",
+          "item": "Wrong Tank or Orientation of Tank For S201/S215 (Wheel crimping)",
+          "question": "OK Case - Put the Job with Wrong Orientation or with Wrong Tank and Start the Cycle ,Camera detect the Wrong Tank and Cycle will not Start and Wrong Tank Assembly Alarm Pop Up on Screen.\nNot OK Case - Put the Job with Correct Orientation or with correct Tank and Start the Cycle ,Camera detect the correct Tank and Cycle will Start",
           "answer_type": "OK/NOT OK",
           "input_type": "select",
           "options": [
@@ -373,7 +361,8 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK/NOT OK"
         }
       ]
     }

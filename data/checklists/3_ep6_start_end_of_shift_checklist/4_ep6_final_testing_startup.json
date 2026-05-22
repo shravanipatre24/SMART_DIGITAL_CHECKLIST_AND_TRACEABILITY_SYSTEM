@@ -43,7 +43,6 @@
           "serial_no": "1",
           "item": "",
           "question": "Clean fixtures ,Tool & Working area",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -51,14 +50,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_02",
           "serial_no": "2",
           "item": "",
           "question": "OE Deploy as per skill matrix",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -66,14 +65,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_03",
           "serial_no": "3",
           "item": "",
           "question": "Switch on power supply",
-          "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "input_type": "select",
           "options": [
@@ -81,14 +80,14 @@
             "ON",
             "OFF"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "ON/OFF"
         },
         {
           "id": "activity_04",
           "serial_no": "4",
           "item": "",
           "question": "Check PM status of Workstation/Machine",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -96,14 +95,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_05",
           "serial_no": "5",
           "item": "",
           "question": "Check the PM status of running model tool/fixture (Should be within due date mentioned)",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -111,14 +110,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_06",
           "serial_no": "6",
           "item": "",
           "question": "Wear personal protective equipments(PPE)",
-          "specified_value": "DONE / NOT DONE",
           "answer_type": "DONE / NOT DONE",
           "input_type": "select",
           "options": [
@@ -126,14 +125,14 @@
             "DONE",
             "NOT DONE"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "DONE / NOT DONE"
         },
         {
           "id": "activity_07",
           "serial_no": "7",
           "item": "",
           "question": "Machine valiadation by master sample",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -141,14 +140,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_08",
           "serial_no": "8",
           "item": "",
           "question": "Master Sample Condition (Calibration Sticker)",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -156,14 +155,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_09",
           "serial_no": "9",
           "item": "",
           "question": "Calibration of instruments",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -171,7 +170,8 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         }
       ]
     },
@@ -181,9 +181,8 @@
         {
           "id": "activity_10",
           "serial_no": "10",
-          "item": "",
-          "question": "Final Testing Machine Validation For OK & Not OK",
-          "specified_value": "For Master NOT OK Part- Put master NOT OK sample on fixture and start the cycle. For NOT OK component barcode should not come.\nFor Master OK Part- Put master OK sample on fixture and start the cycle. For OK component barcode should come, and  paste this barcode back side of FPA report. | OK / NOT OK",
+          "item": "Final Testing Machine Validation For OK & Not OK",
+          "question": "For Master NOT OK Part- Put master NOT OK sample on fixture and start the cycle. For NOT OK component barcode should not come.\nFor Master OK Part- Put master OK sample on fixture and start the cycle. For OK component barcode should come, and  paste this barcode back side of FPA report.",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -191,14 +190,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_11",
           "serial_no": "11",
-          "item": "",
-          "question": "Cooling Module Assy Barcode Scanning",
-          "specified_value": "For NOT OK Condition : Cycle will not start if Cooling Module Assy Barcode not scanned by Scanner. \nFor OK Condition : Cycle will start if Cooling Module Assy Barcode scanned by Scanner. | OK / NOT OK",
+          "item": "Cooling Module Assy Barcode Scanning",
+          "question": "For NOT OK Condition : Cycle will not start if Cooling Module Assy Barcode not scanned by Scanner. \nFor OK Condition : Cycle will start if Cooling Module Assy Barcode scanned by Scanner.",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -206,14 +205,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_12",
           "serial_no": "12",
-          "item": "",
-          "question": "Flow sensor checking",
-          "specified_value": "For NOT OK Condition : Put Not Ok Master sample on Fixture and start the cycle Flow sensor will not Activated if Fanwheel Rotation Clockwise direction and cycle will shown not ok and barcode will not generate . \nFor OK Condition :Put Ok Master sample on Fixture and start the cycle Flow sensor will Activated if Fanwheel Rotation Anti- Clockwise direction and cycle will shown ok and barcode will generate. | OK / NOT OK",
+          "item": "Flow sensor checking",
+          "question": "For NOT OK Condition : Put Not Ok Master sample on Fixture and start the cycle Flow sensor will not Activated if Fanwheel Rotation Clockwise direction and cycle will shown not ok and barcode will not generate . \nFor OK Condition :Put Ok Master sample on Fixture and start the cycle Flow sensor will Activated if Fanwheel Rotation Anti- Clockwise direction and cycle will shown ok and barcode will generate.",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -221,7 +220,8 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         }
       ]
     },
@@ -233,7 +233,6 @@
           "serial_no": "1",
           "item": "",
           "question": "Clean Fixtures ,Tool & Working area",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -241,14 +240,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_14",
           "serial_no": "2",
           "item": "",
           "question": "Switch off power supply",
-          "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "input_type": "select",
           "options": [
@@ -256,7 +255,8 @@
             "ON",
             "OFF"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "ON/OFF"
         }
       ]
     },
@@ -266,9 +266,8 @@
         {
           "id": "activity_15",
           "serial_no": "3",
-          "item": "",
-          "question": "Final Testing Machine Validation For OK & Not OK",
-          "specified_value": "For Master NOT OK Part- Put master NOT OK sample on fixture and start the cycle. For NOT OK component barcode should not come.\nFor Master OK Part- Put master OK sample on fixture and start the cycle. For OK component barcode should come, and  paste this barcode back side of FPA report. | OK / NOT OK",
+          "item": "Final Testing Machine Validation For OK & Not OK",
+          "question": "For Master NOT OK Part- Put master NOT OK sample on fixture and start the cycle. For NOT OK component barcode should not come.\nFor Master OK Part- Put master OK sample on fixture and start the cycle. For OK component barcode should come, and  paste this barcode back side of FPA report.",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -276,14 +275,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_16",
           "serial_no": "4",
-          "item": "",
-          "question": "Cooling Module Assy Barcode Scanning",
-          "specified_value": "For NOT OK Condition : Cycle will not start if Cooling Module Assy Barcode not scanned by Scanner. \nFor OK Condition : Cycle will start if Cooling Module Assy Barcode scanned by Scanner. | OK / NOT OK",
+          "item": "Cooling Module Assy Barcode Scanning",
+          "question": "For NOT OK Condition : Cycle will not start if Cooling Module Assy Barcode not scanned by Scanner. \nFor OK Condition : Cycle will start if Cooling Module Assy Barcode scanned by Scanner.",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -291,14 +290,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_17",
           "serial_no": "5",
-          "item": "",
-          "question": "Flow sensor checking",
-          "specified_value": "For NOT OK Condition : Put Not Ok Master sample on Fixture and start the cycle Flow sensor will not Activated if Fanwheel Rotation Clockwise direction and cycle will shown not ok and barcode will not generate . \nFor OK Condition :Put Ok Master sample on Fixture and start the cycle Flow sensor will Activated if Fanwheel Rotation Anti- Clockwise direction and cycle will shown ok and barcode will generate. | OK / NOT OK",
+          "item": "Flow sensor checking",
+          "question": "For NOT OK Condition : Put Not Ok Master sample on Fixture and start the cycle Flow sensor will not Activated if Fanwheel Rotation Clockwise direction and cycle will shown not ok and barcode will not generate . \nFor OK Condition :Put Ok Master sample on Fixture and start the cycle Flow sensor will Activated if Fanwheel Rotation Anti- Clockwise direction and cycle will shown ok and barcode will generate.",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -306,7 +305,8 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         }
       ]
     }

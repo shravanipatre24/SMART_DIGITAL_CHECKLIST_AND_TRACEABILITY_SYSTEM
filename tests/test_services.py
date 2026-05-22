@@ -131,6 +131,33 @@ class TestChecklistService:
         checklist = service.get_checklist_by_slug("test-checklist")
         assert checklist is not None
         assert checklist["slug"] == "test-checklist"
+
+    def test_get_schema_with_project_relative_manifest_path(self, tmp_path):
+        """Test schema loading when manifest paths are relative to project root."""
+        schema_dir = tmp_path / "data" / "checklists"
+        template_dir = tmp_path / "data" / "unfilled"
+        schema_dir.mkdir(parents=True)
+        template_dir.mkdir(parents=True)
+
+        schema_path = schema_dir / "test-checklist.json"
+        schema_path.write_text(json.dumps({"slug": "test-checklist"}), encoding="utf-8")
+        (schema_dir / "manifest.json").write_text(
+            json.dumps([
+                {
+                    "slug": "test-checklist",
+                    "title": "Test",
+                    "category": "Test",
+                    "schema_path": "data/checklists/test-checklist.json"
+                }
+            ]),
+            encoding="utf-8"
+        )
+
+        service = ChecklistService(schema_dir, template_dir)
+        schema = service.get_schema("test-checklist")
+
+        assert schema is not None
+        assert schema["slug"] == "test-checklist"
     
     def test_validate_submission_valid(self, schema_dir):
         """Test validation with valid submission."""

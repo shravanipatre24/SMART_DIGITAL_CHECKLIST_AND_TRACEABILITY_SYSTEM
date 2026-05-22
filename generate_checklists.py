@@ -23,16 +23,33 @@ FIELD_TYPE_MAP = {
     "Hours": "number",
     "Date": "date",
     "OK/NOT OK": "select",
+    "OK / NOT OK": "select",
+    "OK/NOK": "select",
+    "OK / NOK": "select",
+    "OK / NOT OK / NA": "select",
+    "OK/NOT OK/NA": "select",
+    "YES / NO / NA": "select",
+    "YES/NO/NA": "select",
+    "DONE / NOT DONE / NA": "select",
+    "DONE/NOT DONE/NA": "select",
     "A/B/C": "select",
 }
 
 SELECT_OPTION_MAP = {
     "YES/NO": ["", "YES", "NO"],
+    "YES/NO/NA": ["", "YES", "NO", "NA"],
+    "YES / NO / NA": ["", "YES", "NO", "NA"],
     "ON/OFF": ["", "ON", "OFF"],
     "DONE / NOT DONE": ["", "DONE", "NOT DONE"],
     "DONE/NOT DONE": ["", "DONE", "NOT DONE"],
+    "DONE / NOT DONE / NA": ["", "DONE", "NOT DONE", "NA"],
+    "DONE/NOT DONE/NA": ["", "DONE", "NOT DONE", "NA"],
     "OK / NOT OK": ["", "OK", "NOT OK"],
     "OK/NOT OK": ["", "OK", "NOT OK"],
+    "OK/NOK": ["", "OK", "NOT OK"],
+    "OK / NOK": ["", "OK", "NOT OK"],
+    "OK / NOT OK / NA": ["", "OK", "NOT OK", "NA"],
+    "OK/NOT OK/NA": ["", "OK", "NOT OK", "NA"],
     "A/B/C": ["", "A", "B", "C"],
 }
 
@@ -165,23 +182,80 @@ def make_field(field_id: str, label: str, answer_type: str, required: bool = Tru
     return field
 
 
+def make_checklist_item(
+    field_id: str,
+    serial_no: str,
+    item: str,
+    question: str,
+    answer_type: str,
+    specified_value: str = "",
+) -> dict:
+    field = make_field(field_id, question, answer_type)
+    payload = {
+        "id": field["id"],
+        "serial_no": serial_no,
+        "item": item,
+        "question": question,
+        "answer_type": field["answer_type"],
+        "input_type": field["input_type"],
+        "options": field.get("options", []),
+        "required": True,
+    }
+    if specified_value:
+        payload["specified_value"] = specified_value
+    return payload
+
+
+def append_unique_note(notes: list[list[str]], seen_notes: set[str], cells: list[str]) -> None:
+    formatted = [format_note_text(cell) for cell in cells if cell.strip()]
+    if not formatted:
+        return
+    current_key = note_key(formatted)
+    if current_key not in seen_notes:
+        notes.append(formatted)
+        seen_notes.add(current_key)
+
+
+def is_footer_row(row: list[str]) -> bool:
+    normalized = normalize_text(row_text(row))
+    footer_markers = (
+        "CREATED BY",
+        "PREPARED BY",
+        "CHECKED BY",
+        "APPROVED BY",
+        "FORMAT NO",
+        "FORMAT & REV",
+    )
+    return any(marker in normalized for marker in footer_markers)
+
+
 def infer_metadata_type(label: str, explicit_type: str) -> str:
-    if explicit_type in FIELD_TYPE_MAP or explicit_type in SELECT_OPTION_MAP:
-        return explicit_type
     normalized = label.strip().upper()
     if normalized == "DATE":
         return "Date"
+    if explicit_type in FIELD_TYPE_MAP or explicit_type in SELECT_OPTION_MAP:
+        return explicit_type
     return "Text"
 
 
 def infer_response_type(specified_value: str, in_poka_yoke: bool = False) -> str:
     normalized = " ".join(specified_value.upper().split())
+    def normalize_slashes(value: str) -> str:
+        return value.replace(" / ", "/").replace("/ ", "/").replace(" /", "/")
+
+    normalized_slash = normalize_slashes(normalized)
     if normalized in SELECT_OPTION_MAP:
         return normalized
+    if normalized_slash in SELECT_OPTION_MAP:
+        return normalized_slash
     if normalized in FIELD_TYPE_MAP:
         return normalized
+    if normalized_slash in FIELD_TYPE_MAP:
+        return normalized_slash
     for option_key in SELECT_OPTION_MAP:
         if option_key in normalized:
+            return option_key
+        if normalize_slashes(option_key) in normalized_slash:
             return option_key
     for field_key in FIELD_TYPE_MAP:
         if field_key.upper() in normalized:
@@ -197,6 +271,8 @@ def is_probable_spec_value(value: str) -> bool:
         return False
     if normalized in SELECT_OPTION_MAP or normalized in FIELD_TYPE_MAP:
         return True
+    if normalized == "NA" or normalized == "N/A":
+        return True
     if "OK/NOK" in normalized or "OK / NOK" in normalized:
         return True
     if "BAR" in normalized or "NM" in normalized:
@@ -206,6 +282,34 @@ def is_probable_spec_value(value: str) -> bool:
     if normalized.startswith("OK CONDITION") or normalized.startswith("NOT OK CONDITION"):
         return True
     return False
+
+
+def is_strict_spec_value(value: str) -> bool:
+    if not value or "\n" in value:
+        return False
+    normalized = normalize_text(value)
+    if len(normalized) > 60:
+        return False
+    if normalized in SELECT_OPTION_MAP or normalized in FIELD_TYPE_MAP:
+        return True
+    if normalized in {"NA", "N/A", "OK/NOK", "OK / NOK", "ON", "OFF", "OK", "NOT OK", "YES", "NO", "A", "B", "C"}:
+        return True
+    if any(token in normalized for token in ["OK / NOT OK", "OK/NOT OK", "DONE / NOT DONE", "DONE/NOT DONE", "YES/NO", "YES / NO", "ON/OFF", "A/B/C"]):
+        return True
+    if re.search(r"\d", normalized) and any(unit in normalized for unit in ["BAR", "NM", "PSI", "KPA", "RPM", "MM", "CM", "M", "V", "A", "DEG"]):
+        return True
+    if normalized.startswith("LH SIDE") or normalized.startswith("RH SIDE"):
+        return True
+    return False
+
+
+def is_probable_measurement_spec(value: str) -> bool:
+    normalized = normalize_text(value)
+    if not normalized:
+        return False
+    if not re.search(r"\d", normalized):
+        return False
+    return any(unit in normalized for unit in ["BAR", "NM", "PSI", "KPA", "RPM", "MM", "CM", "M", "V", "A", "DEG"])
 
 
 def is_setup_trailing_note(value: str) -> bool:
@@ -285,6 +389,9 @@ def build_standard_category_payload(path: Path, sheet_name: str, rows: list[list
         answer_type = extract_declared_answer_type(row)
         normalized_first = normalize_text(first)
 
+        if is_footer_row(row):
+            continue
+
         is_section_header = bool(
             first
             and normalized_first.startswith(("OFFLINE ACTIVITY", "ONLINE ACTIVITY", "ON LINE ACTIVITY"))
@@ -300,18 +407,7 @@ def build_standard_category_payload(path: Path, sheet_name: str, rows: list[list
             if current_section is None:
                 current_section = {"title": "Checklist Items", "items": []}
                 sections.append(current_section)
-            current_section["items"].append(
-                {
-                    "id": f"activity_{item_index:02d}",
-                    "serial_no": first,
-                    "item": item,
-                    "question": question,
-                    "answer_type": answer_type,
-                    "input_type": "select",
-                    "options": ["", "OK", "NOT OK"],
-                    "required": True,
-                }
-            )
+            current_section["items"].append(make_checklist_item(f"activity_{item_index:02d}", first, item, question, answer_type))
             item_index += 1
             continue
 
@@ -328,19 +424,8 @@ def build_standard_category_payload(path: Path, sheet_name: str, rows: list[list
 
         if question and current_section is not None and any(entry["id"].startswith("activity_") for entry in current_section["items"]):
             previous_item = current_section["items"][-1] if current_section["items"] else None
-            if previous_item and previous_item.get("answer_type") == "OK/NOT OK":
-                current_section["items"].append(
-                    {
-                        "id": f"activity_{item_index:02d}",
-                        "serial_no": first,
-                        "item": item,
-                        "question": question,
-                        "answer_type": "OK/NOT OK",
-                        "input_type": "select",
-                        "options": ["", "OK", "NOT OK"],
-                        "required": True,
-                    }
-                )
+            if previous_item and previous_item.get("answer_type") == "OK/NOT OK" and not first:
+                current_section["items"].append(make_checklist_item(f"activity_{item_index:02d}", first, item, question, "OK/NOT OK"))
                 item_index += 1
                 continue
 
@@ -486,19 +571,25 @@ def build_startup_shift_payload(path: Path, sheet_name: str, rows: list[list[str
     def is_machine_note(cells: list[str]) -> bool:
         return any("NAME OF MACHINE" in normalize_text(cell) or "NAME OF MACHINE/STATION" in normalize_text(cell) for cell in cells)
 
-    def extract_question_and_spec(row: list[str]) -> tuple[str, str]:
+    def extract_question_and_spec(row: list[str]) -> tuple[str, list[str]]:
         non_empty = [(index, cell.strip()) for index, cell in enumerate(row) if cell.strip()]
         if not non_empty:
-            return "", ""
+            return "", []
 
-        spec_parts = [(index, value) for index, value in non_empty if index > activity_col and is_probable_spec_value(value)]
+        spec_parts = [(index, value) for index, value in non_empty if index > activity_col and is_strict_spec_value(value)]
         spec_indexes = {index for index, _ in spec_parts}
         question_parts = [value for index, value in non_empty if index >= activity_col and index not in spec_indexes]
-        specified_value = " | ".join(value for _, value in spec_parts)
         question = " ".join(question_parts).strip()
-        return question, specified_value
+        return question, [value for _, value in spec_parts]
 
-    for row in rows[first_section_index:]:
+    def extract_poka_yoke_data(row: list[str]) -> tuple[str, str, str]:
+        item_label = row[activity_col].strip() if activity_col < len(row) else ""
+        question_parts = [cell.strip() for index, cell in enumerate(row) if activity_col < index < specified_col and cell.strip()]
+        question = "\n".join(question_parts).strip()
+        specified_value = row[specified_col].strip() if specified_col is not None and specified_col < len(row) else ""
+        return item_label, question, specified_value
+
+    for index, row in enumerate(rows[first_section_index:], start=first_section_index):
         non_empty_cells = [cell.strip() for cell in row if cell.strip()]
         if not non_empty_cells:
             continue
@@ -507,7 +598,7 @@ def build_startup_shift_payload(path: Path, sheet_name: str, rows: list[list[str
         normalized_first = normalize_text(first_visible)
         normalized_row = normalize_text(row_text(row))
         serial_value = row[serial_col].strip() if serial_col < len(row) else ""
-        question, specified_value = extract_question_and_spec(row)
+        question, specified_values = extract_question_and_spec(row)
         item_label = ""
 
         if normalized_first in {"SHIFT", "CONDITION", "DATE", "S.NO."}:
@@ -531,11 +622,7 @@ def build_startup_shift_payload(path: Path, sheet_name: str, rows: list[list[str
             continue
 
         if is_trailing_instruction(normalized_first):
-            trailing_note = [format_note_text(first_visible)]
-            trailing_key = note_key(trailing_note)
-            if trailing_key not in seen_notes:
-                notes.append(trailing_note)
-                seen_notes.add(trailing_key)
+            append_unique_note(notes, seen_notes, [first_visible])
 
         if normalize_text(first_visible).startswith("NAME & SIGN"):
             label_prefix = current_section_title or "Checklist"
@@ -551,63 +638,102 @@ def build_startup_shift_payload(path: Path, sheet_name: str, rows: list[list[str
             continue
 
         if serial_value.isdigit():
+            primary_spec = specified_values[0] if specified_values else ""
+            next_row = rows[index + 1] if index + 1 < len(rows) else None
+            if (
+                next_row
+                and serial_value == (next_row[serial_col].strip() if serial_col < len(next_row) else "")
+                and len(question.split()) <= 4
+                and is_probable_measurement_spec(primary_spec)
+            ):
+                next_question, next_specified_values = extract_question_and_spec(next_row)
+                next_primary_spec = next_specified_values[0] if next_specified_values else ""
+                next_response_type = infer_response_type(next_primary_spec)
+                if next_question and next_response_type in SELECT_OPTION_MAP:
+                    continue
+
             if current_section is None:
                 current_section_title = "Checklist Items"
                 current_section = {"title": current_section_title, "items": []}
                 sections.append(current_section)
 
-            response_type = infer_response_type(specified_value, "POKA YOKE" in current_section["title"].upper())
-            field = make_field(f"activity_{item_index:02d}", question, response_type)
-            current_section["items"].append(
-                {
-                    "id": field["id"],
-                    "serial_no": serial_value,
-                    "item": item_label,
-                    "question": question,
-                    "specified_value": specified_value,
-                    "answer_type": field["answer_type"],
-                    "input_type": field["input_type"],
-                    "options": field.get("options", []),
-                    "required": True,
-                }
-            )
-            item_index += 1
+            if current_section and "POKA YOKE" in current_section["title"].upper():
+                item_label, question, specified_value = extract_poka_yoke_data(row)
+                response_type = infer_response_type(specified_value, True)
+                current_section["items"].append(
+                    make_checklist_item(
+                        f"activity_{item_index:02d}",
+                        serial_value,
+                        item_label,
+                        question,
+                        response_type,
+                        specified_value,
+                    )
+                )
+                item_index += 1
+                continue
+
+            if not specified_values:
+                response_type = infer_response_type("", False)
+                current_section["items"].append(
+                    make_checklist_item(
+                        f"activity_{item_index:02d}",
+                        serial_value,
+                        item_label,
+                        question,
+                        response_type,
+                        "",
+                    )
+                )
+                item_index += 1
+                continue
+
+            for specified_value in specified_values:
+                response_type = infer_response_type(specified_value, False)
+                part_label = specified_value if len(specified_values) > 1 else item_label
+                current_section["items"].append(
+                    make_checklist_item(
+                        f"activity_{item_index:02d}",
+                        serial_value,
+                        part_label,
+                        question,
+                        response_type,
+                        specified_value,
+                    )
+                )
+                item_index += 1
             continue
 
         if (
             not serial_value
             and current_section is not None
             and current_section["items"]
-            and specified_value
+            and specified_values
             and not question
         ):
-            previous = current_section["items"][-1]
-            if previous.get("specified_value"):
-                previous["specified_value"] = f"{previous['specified_value']} | {specified_value}"
-            else:
-                previous["specified_value"] = specified_value
+            if len(specified_values) == 1:
+                previous = current_section["items"][-1]
+                specified_value = specified_values[0]
+                if previous.get("specified_value"):
+                    previous["specified_value"] = f"{previous['specified_value']} | {specified_value}"
+                else:
+                    previous["specified_value"] = specified_value
 
-            updated_type = infer_response_type(previous["specified_value"], "POKA YOKE" in current_section["title"].upper())
-            previous["answer_type"] = updated_type
-            previous["input_type"] = FIELD_TYPE_MAP.get(updated_type, "text")
-            if updated_type in SELECT_OPTION_MAP:
-                previous["input_type"] = "select"
-                previous["options"] = SELECT_OPTION_MAP[updated_type]
-            elif "options" in previous:
-                previous["options"] = []
+                updated_type = infer_response_type(previous["specified_value"], "POKA YOKE" in current_section["title"].upper())
+                previous["answer_type"] = updated_type
+                previous["input_type"] = FIELD_TYPE_MAP.get(updated_type, "text")
+                if updated_type in SELECT_OPTION_MAP:
+                    previous["input_type"] = "select"
+                    previous["options"] = SELECT_OPTION_MAP[updated_type]
+                elif "options" in previous:
+                    previous["options"] = []
             continue
 
         if any(token in normalized_row for token in ["FORMAT NO.", "FORMAT & REV", "DATE"]) or "CONDITION FOR START" in normalized_row:
-            current_note_key = note_key(non_empty_cells)
-            if current_note_key not in seen_notes:
-                notes.append([format_note_text(cell) for cell in non_empty_cells])
-                seen_notes.add(current_note_key)
+            append_unique_note(notes, seen_notes, non_empty_cells)
             continue
 
-        current_note_key = note_key(non_empty_cells)
-        if current_note_key not in seen_notes:
-            notes.append([format_note_text(cell) for cell in non_empty_cells])
-            seen_notes.add(current_note_key)
+        append_unique_note(notes, seen_notes, non_empty_cells)
 
     schema = {
         "slug": slug,

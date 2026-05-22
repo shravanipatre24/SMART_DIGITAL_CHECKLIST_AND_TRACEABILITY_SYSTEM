@@ -275,6 +275,13 @@
       "answer_type": "Text",
       "input_type": "text",
       "required": true
+    },
+    {
+      "id": "set_up_approved_time",
+      "label": "SET UP APPROVED TIME",
+      "answer_type": "Timestamp",
+      "input_type": "datetime-local",
+      "required": true
     }
   ],
   "notes": [

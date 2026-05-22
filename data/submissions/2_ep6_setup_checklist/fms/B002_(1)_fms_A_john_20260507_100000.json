@@ -82,6 +82,14 @@
     "set_up_done_by": "John Operator",
     "set_up_done_by_oe": "John Operator (OP001)",
     "submit_time": "2026-05-07 09:35:00",
-    "verify_status": "Pending"
+    "verify_status": "Approved",
+    "reviewed_by": "Demo Supervisor",
+    "set_up_approved_by_cc": "Demo Supervisor",
+    "set_up_approved_time": "2026-05-21T16:01:03"
+  },
+  "audit": {
+    "approval_status": "Approved",
+    "approved_by": "Demo Supervisor",
+    "approved_at": "2026-05-21T16:01:03"
   }
 }

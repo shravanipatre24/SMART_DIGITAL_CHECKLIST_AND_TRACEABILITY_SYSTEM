@@ -41,6 +41,9 @@ class Submission(db.Model):
     shift = db.Column(db.String(20), default='no_shift')
     payload = db.Column(db.Text, nullable=False)
     verify_status = db.Column(db.String(20), default='Pending')
+    rejection_reason = db.Column(db.Text, nullable=True)
+    reviewed_by = db.Column(db.String(100), nullable=True)
+    reviewed_at = db.Column(db.DateTime, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
     def to_dict(self):
@@ -55,5 +58,8 @@ class Submission(db.Model):
             'checklist_no': self.checklist_no,
             'shift': self.shift,
             'verify_status': self.verify_status,
+            'rejection_reason': self.rejection_reason,
+            'reviewed_by': self.reviewed_by,
+            'reviewed_at': self.reviewed_at.isoformat() if self.reviewed_at else None,
             'created_at': self.created_at.isoformat()
         }

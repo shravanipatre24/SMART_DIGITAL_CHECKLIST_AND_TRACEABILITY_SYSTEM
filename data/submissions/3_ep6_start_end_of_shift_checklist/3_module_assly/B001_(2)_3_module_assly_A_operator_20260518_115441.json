@@ -1,0 +1,166 @@
+{
+  "metadata": {
+    "shift": "A",
+    "condition": "02",
+    "date": "2026-05-18"
+  },
+  "sections": [
+    {
+      "title": "SHIFT START UP CHECK LIST :-",
+      "items": [
+        {
+          "id": "activity_01",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_02",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_03",
+          "value": "ON",
+          "specified_value": "ON/OFF",
+          "answer_type": "ON/OFF",
+          "status": ""
+        },
+        {
+          "id": "activity_04",
+          "value": "NOT OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": "not_ok"
+        },
+        {
+          "id": "activity_05",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_06",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_07",
+          "value": "NOT DONE",
+          "specified_value": "DONE / NOT DONE",
+          "answer_type": "DONE / NOT DONE",
+          "status": ""
+        },
+        {
+          "id": "activity_08",
+          "value": "5",
+          "specified_value": "5 To 7 BAR",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_09",
+          "value": "NO",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "title": "SHIFT START UP CHECK LIST :- - Poka Yoke Validation",
+      "items": [
+        {
+          "id": "activity_10",
+          "value": "OK",
+          "specified_value": "For NOT OK Condition : Barcode will not get generated if specified no.of Bolts/Screws are not tightened on Shroud/Assembly with required Torque.  \nFor OK Condition : Barcode will get generated if specified no.of Bolts/Screws are tightened on Shroud/Assembly with required Torque. | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_11",
+          "value": "OK",
+          "specified_value": "For NOT OK Condition :Put the part on fixture Press Cycle Start button Gun will not Start if Radiator&Condenser Barcode not scanned by Scanner.(Condenser Barcode-Only for W153/Altroz Rad)\nFor OK Condition :Put the part on fixture Press Cycle Start button Gun will Start if Radiator&Condenser Barcode scanned by Scanner.(Condenser Barcode-Only for W153/Altroz Rad) | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_12",
+          "value": "OK",
+          "specified_value": "Not ok Condition-Put the Without Grommet and Metal Sleeve part on Fixture and Start Cycle Start button Scanning Display not Showing in Scada and Gun will Not Activated\nok Condition-Put the With Grommet and Metal Sleeve part on Fixture and Start Cycle Start button Scanning Display Showing in Scada and After barcode Scanning  Gun will Not Activated and Cycle will Complete | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "title": "END OF SHIFT CHECK POINTS :-",
+      "items": [
+        {
+          "id": "activity_13",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_14",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_15",
+          "value": "ON",
+          "specified_value": "ON/OFF",
+          "answer_type": "ON/OFF",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "title": "END OF SHIFT CHECK POINTS :- - Poka Yoke Validation",
+      "items": [
+        {
+          "id": "activity_16",
+          "value": "OK",
+          "specified_value": "For NOT OK Condition : Barcode will not get generated if specified no.of Bolts/Screws are not tightened on Shroud/Assembly with required Torque.  \nFor OK Condition : Barcode will get generated if specified no.of Bolts/Screws are tightened on Shroud/Assembly with required Torque. | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_17",
+          "value": "OK",
+          "specified_value": "For NOT OK Condition :Put the part on fixture Press Cycle Start button Gun will not Start if Radiator&Condenser Barcode not scanned by Scanner.(Condenser Barcode-Only for W153/Altroz Rad)\nFor OK Condition :Put the part on fixture Press Cycle Start button Gun will Start if Radiator&Condenser Barcode scanned by Scanner.(Condenser Barcode-Only for W153/Altroz Rad) | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_18",
+          "value": "OK",
+          "specified_value": "Not ok Condition-Put the Without Grommet and Metal Sleeve part on Fixture and Start Cycle Start button Scanning Display not Showing in Scada and Gun will Not Activated\nok Condition-Put the With Grommet and Metal Sleeve part on Fixture and Start Cycle Start button Scanning Display Showing in Scada and After barcode Scanning  Gun will Not Activated and Cycle will Complete | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "summary_shift_start_up_check_list_name_sign_of_person_attending": "Hiba",
+    "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": "Hiba",
+    "summary_end_of_shift_check_points_name_sign_of_person_attending": "Sanika",
+    "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": "Sanika",
+    "set_up_done_by": "Operator",
+    "set_up_done_by_oe": "Operator (OP1001)",
+    "machine_id": "MACH002",
+    "submit_time": "2026-05-18 11:54:41",
+    "verify_status": "Pending"
+  }
+}

@@ -271,18 +271,6 @@
             "NOT OK"
           ],
           "required": true
-        },
-        {
-          "id": "activity_16",
-          "serial_no": "Created By",
-          "item": "",
-          "question": "Yogesh C"
-        },
-        {
-          "id": "activity_17",
-          "serial_no": "Approved By",
-          "item": "",
-          "question": "Samir D"
         }
       ]
     }
@@ -314,6 +302,13 @@
       "label": "SET UP DONE BY (OE)  :",
       "answer_type": "Text",
       "input_type": "text",
+      "required": true
+    },
+    {
+      "id": "set_up_approved_time",
+      "label": "SET UP APPROVED TIME",
+      "answer_type": "Timestamp",
+      "input_type": "datetime-local",
       "required": true
     }
   ],

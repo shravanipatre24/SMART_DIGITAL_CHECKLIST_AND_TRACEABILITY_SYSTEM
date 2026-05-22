@@ -425,34 +425,6 @@
             "NOT OK"
           ],
           "required": true
-        },
-        {
-          "id": "activity_27",
-          "serial_no": "Created By",
-          "item": "",
-          "question": "Rishabh G.",
-          "answer_type": "OK/NOT OK",
-          "input_type": "select",
-          "options": [
-            "",
-            "OK",
-            "NOT OK"
-          ],
-          "required": true
-        },
-        {
-          "id": "activity_28",
-          "serial_no": "Approved By",
-          "item": "",
-          "question": "Yogesh B.",
-          "answer_type": "OK/NOT OK",
-          "input_type": "select",
-          "options": [
-            "",
-            "OK",
-            "NOT OK"
-          ],
-          "required": true
         }
       ]
     }
@@ -482,13 +454,6 @@
     {
       "id": "set_up_done_by_oe",
       "label": "SET UP DONE BY (OE)  :",
-      "answer_type": "Text",
-      "input_type": "text",
-      "required": true
-    },
-    {
-      "id": "set_up_approved_by_cc",
-      "label": "SET UP APPROVED BY (CC) :",
       "answer_type": "Text",
       "input_type": "text",
       "required": true

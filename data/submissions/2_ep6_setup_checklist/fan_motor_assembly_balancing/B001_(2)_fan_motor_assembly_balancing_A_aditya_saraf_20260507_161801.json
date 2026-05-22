@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "date": "2026-05-08",
+    "condition": "ok",
+    "model_change_from": "ok",
+    "model_to": "ok",
+    "shift": "A"
+  },
+  "sections": [
+    {
+      "title": "OFFLINE ACTIVITY Please write 'OK' after the completion of each activity",
+      "items": [
+        {
+          "id": "activity_01",
+          "value": "OK"
+        },
+        {
+          "id": "activity_02",
+          "value": "OK"
+        },
+        {
+          "id": "activity_03",
+          "value": "OK"
+        },
+        {
+          "id": "activity_04",
+          "value": "OK"
+        },
+        {
+          "id": "activity_13",
+          "value": "OK"
+        },
+        {
+          "id": "activity_14",
+          "value": "OK"
+        },
+        {
+          "id": "activity_15",
+          "value": "OK"
+        },
+        {
+          "id": "activity_16",
+          "value": "OK"
+        }
+      ]
+    },
+    {
+      "title": "ON LINE ACTIVITY Please write 'OK' after the completion of each activity",
+      "items": [
+        {
+          "id": "activity_05",
+          "value": "OK"
+        },
+        {
+          "id": "activity_06",
+          "value": "OK"
+        },
+        {
+          "id": "activity_07",
+          "value": "OK"
+        },
+        {
+          "id": "activity_08",
+          "value": "OK"
+        },
+        {
+          "id": "activity_09",
+          "value": "OK"
+        },
+        {
+          "id": "activity_10",
+          "value": "OK"
+        },
+        {
+          "id": "activity_11",
+          "value": "OK"
+        },
+        {
+          "id": "activity_12",
+          "value": "OK"
+        }
+      ]
+    },
+    {
+      "title": "OFFLINE ACTIVITY Please write 'OK' after the completion of each activity",
+      "items": [
+        {
+          "id": "activity_01",
+          "value": "OK"
+        },
+        {
+          "id": "activity_02",
+          "value": "OK"
+        },
+        {
+          "id": "activity_03",
+          "value": "OK"
+        },
+        {
+          "id": "activity_04",
+          "value": "OK"
+        },
+        {
+          "id": "activity_13",
+          "value": "OK"
+        },
+        {
+          "id": "activity_14",
+          "value": "OK"
+        },
+        {
+          "id": "activity_15",
+          "value": "OK"
+        },
+        {
+          "id": "activity_16",
+          "value": "OK"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "set_up_start_time": "2026-05-13T16:17",
+    "set_up_end_time": "2026-05-15T16:17",
+    "total_set_up_time": "100",
+    "set_up_done_by": "aditya saraf",
+    "set_up_done_by_oe": "aditya saraf (ad001)",
+    "machine_id": "m001",
+    "submit_time": "2026-05-07 16:18:01",
+    "verify_status": "Pending"
+  }
+}

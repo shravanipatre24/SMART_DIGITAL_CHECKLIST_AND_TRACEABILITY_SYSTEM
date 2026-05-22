@@ -43,7 +43,6 @@
           "serial_no": "1",
           "item": "",
           "question": "Clean inside and outside the leak testing machine, Tool & Working area, oil spillage.",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -51,14 +50,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_02",
           "serial_no": "2",
           "item": "",
           "question": "OE Deploy as per skill matrix",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -66,14 +65,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_03",
           "serial_no": "3",
           "item": "",
           "question": "Switch on power supply",
-          "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "input_type": "select",
           "options": [
@@ -81,25 +80,25 @@
             "ON",
             "OFF"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "ON/OFF"
         },
         {
           "id": "activity_04",
           "serial_no": "4",
           "item": "",
           "question": "Check the line air pressure",
-          "specified_value": "5 TO 7 BAR",
           "answer_type": "Text",
           "input_type": "text",
           "options": [],
-          "required": true
+          "required": true,
+          "specified_value": "5 TO 7 BAR"
         },
         {
           "id": "activity_05",
           "serial_no": "5",
           "item": "",
           "question": "Check the calibration status of leak testing machine.",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -107,14 +106,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_06",
           "serial_no": "6",
           "item": "",
           "question": "Switch on the vaccum pump",
-          "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "input_type": "select",
           "options": [
@@ -122,14 +121,14 @@
             "ON",
             "OFF"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "ON/OFF"
         },
         {
           "id": "activity_07",
           "serial_no": "7",
           "item": "",
           "question": "Check PM status of Workstation/Machine (Cycle : Monthly)",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -137,14 +136,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_08",
           "serial_no": "8",
           "item": "",
           "question": "Check the running model tool / fixture condition & PM status. (Should be within due date mentioned)",
-          "specified_value": "DONE / NOT DONE",
           "answer_type": "DONE / NOT DONE",
           "input_type": "select",
           "options": [
@@ -152,14 +151,14 @@
             "DONE",
             "NOT DONE"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "DONE / NOT DONE"
         },
         {
           "id": "activity_09",
           "serial_no": "9",
           "item": "",
           "question": "Availability of rejection bin/Rework trolley/Identification tags ( Red/Yellow/Green)",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -167,14 +166,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_10",
           "serial_no": "10",
           "item": "",
           "question": "Calibration of instruments",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -182,14 +181,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_11",
           "serial_no": "11",
           "item": "",
           "question": "Wear personal protective equipments (PPE)",
-          "specified_value": "DONE / NOT DONE",
           "answer_type": "DONE / NOT DONE",
           "input_type": "select",
           "options": [
@@ -197,14 +196,14 @@
             "DONE",
             "NOT DONE"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "DONE / NOT DONE"
         },
         {
           "id": "activity_12",
           "serial_no": "12",
           "item": "",
           "question": "Check the master of OK /NOT OK masters for M/C validation leak testing 1&2",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -212,14 +211,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_13",
           "serial_no": "13",
           "item": "",
           "question": "Test pressure pipe condition. \n(Ensure no pneumatic pipe block/pinch)",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -227,14 +226,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_14",
           "serial_no": "14",
           "item": "",
           "question": "Master Ok/ not ok sample condition.\n(Ensure use of validated sample should be within due dates mentions.)",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -242,22 +241,38 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_15",
           "serial_no": "15",
-          "item": "",
-          "question": "Leak rate/Leak Testing Validation For OK & NOT OK",
-          "specified_value": "For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come. | LH side OK/NOK | RH side OK/NOK | OK / NOT OK | OK / NOT OK",
-          "answer_type": "OK / NOT OK",
+          "item": "LH side OK/NOK",
+          "question": "Leak rate/Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
+          "answer_type": "OK/NOK",
           "input_type": "select",
           "options": [
             "",
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "LH side OK/NOK"
+        },
+        {
+          "id": "activity_16",
+          "serial_no": "15",
+          "item": "RH side OK/NOK",
+          "question": "Leak rate/Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
+          "answer_type": "OK/NOK",
+          "input_type": "select",
+          "options": [
+            "",
+            "OK",
+            "NOT OK"
+          ],
+          "required": true,
+          "specified_value": "RH side OK/NOK"
         }
       ]
     },
@@ -265,11 +280,10 @@
       "title": "SHIFT START UP CHECK LIST :- - Poka Yoke Validation",
       "items": [
         {
-          "id": "activity_16",
+          "id": "activity_17",
           "serial_no": "1",
-          "item": "",
-          "question": "Drain Plug Tightning Torque",
-          "specified_value": "OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Require torque by Electric Gun till Auto shut off Again Press Cycle Start Button then cycle will start\nNOT OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Half torque by Electric Gun before Auto shut off Again Press Cycle Start Button then cycle will not start | OK / NOT OK",
+          "item": "Drain Plug Tightning Torque",
+          "question": "OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Require torque by Electric Gun till Auto shut off Again Press Cycle Start Button then cycle will start\nNOT OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Half torque by Electric Gun before Auto shut off Again Press Cycle Start Button then cycle will not start",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -285,11 +299,10 @@
       "title": "END OF SHIFT CHECK POINTS :-",
       "items": [
         {
-          "id": "activity_17",
+          "id": "activity_18",
           "serial_no": "1",
           "item": "",
           "question": "Clean inside and outside the leak testing machine, Tool & Working area, oil spillage.",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -297,29 +310,29 @@
             "YES",
             "NO"
           ],
-          "required": true
-        },
-        {
-          "id": "activity_18",
-          "serial_no": "2",
-          "item": "",
-          "question": "Removal and record of rejection",
-          "specified_value": "YES/NO",
-          "answer_type": "YES/NO",
-          "input_type": "select",
-          "options": [
-            "",
-            "YES",
-            "NO"
-          ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_19",
+          "serial_no": "2",
+          "item": "",
+          "question": "Removal and record of rejection",
+          "answer_type": "YES/NO",
+          "input_type": "select",
+          "options": [
+            "",
+            "YES",
+            "NO"
+          ],
+          "required": true,
+          "specified_value": "YES/NO"
+        },
+        {
+          "id": "activity_20",
           "serial_no": "3",
           "item": "",
           "question": "Switch off power supply",
-          "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "input_type": "select",
           "options": [
@@ -327,22 +340,38 @@
             "ON",
             "OFF"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "ON/OFF"
         },
         {
-          "id": "activity_20",
+          "id": "activity_21",
           "serial_no": "4",
-          "item": "",
-          "question": "Leak Testing Validation For OK & NOT OK",
-          "specified_value": "For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come. | LH side OK/NOK | RH side OK/NOK | OK / NOT OK | OK / NOT OK",
-          "answer_type": "OK / NOT OK",
+          "item": "LH side OK/NOK",
+          "question": "Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
+          "answer_type": "OK/NOK",
           "input_type": "select",
           "options": [
             "",
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "LH side OK/NOK"
+        },
+        {
+          "id": "activity_22",
+          "serial_no": "4",
+          "item": "RH side OK/NOK",
+          "question": "Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
+          "answer_type": "OK/NOK",
+          "input_type": "select",
+          "options": [
+            "",
+            "OK",
+            "NOT OK"
+          ],
+          "required": true,
+          "specified_value": "RH side OK/NOK"
         }
       ]
     },
@@ -350,11 +379,10 @@
       "title": "END OF SHIFT CHECK POINTS :- - Poka Yoke Validation",
       "items": [
         {
-          "id": "activity_21",
+          "id": "activity_23",
           "serial_no": "1",
-          "item": "",
-          "question": "Drain Plug Tightning Torque",
-          "specified_value": "OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Require torque by Electric Gun till Auto shut off Again Press Cycle Start Button then cycle will start\nNOT OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Half torque by Electric Gun before Auto shut off Again Press Cycle Start Button then cycle will not start | OK / NOT OK",
+          "item": "Drain Plug Tightning Torque",
+          "question": "OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Require torque by Electric Gun till Auto shut off Again Press Cycle Start Button then cycle will start\nNOT OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Half torque by Electric Gun before Auto shut off Again Press Cycle Start Button then cycle will not start",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [

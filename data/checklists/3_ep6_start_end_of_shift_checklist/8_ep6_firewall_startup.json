@@ -43,7 +43,6 @@
           "serial_no": "1",
           "item": "",
           "question": "Clean Fixtures ,Tool & working Area",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -51,14 +50,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_02",
           "serial_no": "2",
           "item": "",
           "question": "OE Deploy as per skill matrix",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -66,14 +65,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_03",
           "serial_no": "3",
           "item": "",
           "question": "Switch on Power supply",
-          "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "input_type": "select",
           "options": [
@@ -81,14 +80,14 @@
             "ON",
             "OFF"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "ON/OFF"
         },
         {
           "id": "activity_04",
           "serial_no": "4",
           "item": "",
           "question": "Check the availability of scanner & fire wall sticker",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -96,14 +95,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_05",
           "serial_no": "5",
           "item": "",
           "question": "Check the PM status of running model tool/fixture (Should be within due date mentioned)",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -111,14 +110,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_06",
           "serial_no": "6",
           "item": "",
           "question": "Check the Alarm working condition",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -126,14 +125,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_07",
           "serial_no": "7",
           "item": "",
           "question": "Wear personal protective equipments (PPE)",
-          "specified_value": "DONE / NOT DONE",
           "answer_type": "DONE / NOT DONE",
           "input_type": "select",
           "options": [
@@ -141,14 +140,14 @@
             "DONE",
             "NOT DONE"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "DONE / NOT DONE"
         },
         {
           "id": "activity_08",
           "serial_no": "8",
           "item": "",
           "question": "Calibration of Instruments",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -156,7 +155,8 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         }
       ]
     },
@@ -168,7 +168,6 @@
           "serial_no": "1",
           "item": "",
           "question": "Clean Fixtures ,Tool & working Area",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -176,14 +175,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_10",
           "serial_no": "2",
           "item": "",
           "question": "Switch off power supply",
-          "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "input_type": "select",
           "options": [
@@ -191,7 +190,8 @@
             "ON",
             "OFF"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "ON/OFF"
         }
       ]
     }

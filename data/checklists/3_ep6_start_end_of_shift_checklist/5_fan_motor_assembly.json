@@ -43,7 +43,6 @@
           "serial_no": "1",
           "item": "",
           "question": "Clean Fixtures ,Tool & working Area",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -51,14 +50,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_02",
           "serial_no": "2",
           "item": "",
           "question": "OE Deploy as per skill matrix",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -66,14 +65,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_03",
           "serial_no": "3",
           "item": "",
           "question": "Switch on power supply.",
-          "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "input_type": "select",
           "options": [
@@ -81,14 +80,14 @@
             "ON",
             "OFF"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "ON/OFF"
         },
         {
           "id": "activity_04",
           "serial_no": "4",
           "item": "",
           "question": "Check PM status of Workstation/Machine \n(Cycle : Monthly)",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -96,14 +95,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_05",
           "serial_no": "5",
           "item": "",
           "question": "Check the PM status of running model tool / fixture (Should be within due date mentioned)",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -111,14 +110,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_06",
           "serial_no": "6",
           "item": "",
           "question": "Availability of Identification tags on Station \n( Red/Yellow/Green)",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -126,14 +125,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_07",
           "serial_no": "7",
           "item": "",
           "question": "Motor & Fan Holding fixture condition\n(No fixture damage)",
-          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -141,14 +140,14 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         },
         {
           "id": "activity_08",
           "serial_no": "8",
           "item": "",
           "question": "Calibration of instruments",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -156,25 +155,25 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_09",
           "serial_no": "9",
           "item": "",
           "question": "Line Air pressure",
-          "specified_value": "5-7 Bar",
           "answer_type": "Text",
           "input_type": "text",
           "options": [],
-          "required": true
+          "required": true,
+          "specified_value": "5-7 Bar"
         },
         {
           "id": "activity_10",
           "serial_no": "10",
           "item": "",
           "question": "Wear personal protective equipments(PPE)",
-          "specified_value": "DONE / NOT DONE",
           "answer_type": "DONE / NOT DONE",
           "input_type": "select",
           "options": [
@@ -182,7 +181,8 @@
             "DONE",
             "NOT DONE"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "DONE / NOT DONE"
         }
       ]
     },
@@ -192,9 +192,8 @@
         {
           "id": "activity_11",
           "serial_no": "1",
-          "item": "",
-          "question": "Fan-Motor Locking nut torque achieving verification.      Torque (4.0 to 5.0) Nm\nNote down in startup & endup report For NOT OK Condition :- Do the Half Torqueing of Nut or Miss the Torqueing of Nut and Leave the Electric Gun. Fan Motor Assembly will not De-Clamp from Fixture.  \nFor OK Condition :- Now do the Full Torqueing of Nut, Fan Motor Assembly Will De-Clamp from Fixture. This means POKAYOKE is Working.",
-          "specified_value": "OK / NOT OK",
+          "item": "Fan-Motor Locking nut torque achieving verification.      Torque (4.0 to 5.0) Nm\nNote down in startup & endup report",
+          "question": "For NOT OK Condition :- Do the Half Torqueing of Nut or Miss the Torqueing of Nut and Leave the Electric Gun. Fan Motor Assembly will not De-Clamp from Fixture.  \nFor OK Condition :- Now do the Full Torqueing of Nut, Fan Motor Assembly Will De-Clamp from Fixture. This means POKAYOKE is Working.",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -202,7 +201,8 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         }
       ]
     },
@@ -214,7 +214,6 @@
           "serial_no": "1",
           "item": "",
           "question": "Clean fixtures ,Tool & Working area",
-          "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "input_type": "select",
           "options": [
@@ -222,14 +221,14 @@
             "YES",
             "NO"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "YES/NO"
         },
         {
           "id": "activity_13",
           "serial_no": "2",
           "item": "",
           "question": "Switch off power supply",
-          "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "input_type": "select",
           "options": [
@@ -237,7 +236,8 @@
             "ON",
             "OFF"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "ON/OFF"
         }
       ]
     },
@@ -247,9 +247,8 @@
         {
           "id": "activity_14",
           "serial_no": "1",
-          "item": "",
-          "question": "Fan-Motor Locking nut torque achieving verification.      Torque(4.0 to 5.0) Nm\nNote down in startup & endup report For NOT OK Condition :- Do the Half Torqueing of Nut or Miss the Torqueing of Nut and Leave the Electric Gun. Fan Motor Assembly will not De-Clamp from Fixture.  \nFor OK Condition :- Now do the Full Torqueing of Nut, Fan Motor Assembly Will De-Clamp from Fixture. This means POKAYOKE is Working.",
-          "specified_value": "OK / NOT OK",
+          "item": "Fan-Motor Locking nut torque achieving verification.      Torque(4.0 to 5.0) Nm\nNote down in startup & endup report",
+          "question": "For NOT OK Condition :- Do the Half Torqueing of Nut or Miss the Torqueing of Nut and Leave the Electric Gun. Fan Motor Assembly will not De-Clamp from Fixture.  \nFor OK Condition :- Now do the Full Torqueing of Nut, Fan Motor Assembly Will De-Clamp from Fixture. This means POKAYOKE is Working.",
           "answer_type": "OK / NOT OK",
           "input_type": "select",
           "options": [
@@ -257,7 +256,8 @@
             "OK",
             "NOT OK"
           ],
-          "required": true
+          "required": true,
+          "specified_value": "OK / NOT OK"
         }
       ]
     }

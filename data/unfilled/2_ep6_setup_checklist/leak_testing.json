@@ -144,22 +144,6 @@
           "question": "Check DLT barcode Condition - Barcode should be Readable, Should not cut and shift.",
           "answer_type": "OK/NOT OK",
           "value": ""
-        },
-        {
-          "id": "activity_16",
-          "serial_no": "Created By",
-          "item": "",
-          "question": "Yogesh C",
-          "answer_type": "OK/NOT OK",
-          "value": ""
-        },
-        {
-          "id": "activity_17",
-          "serial_no": "Approved By",
-          "item": "",
-          "question": "Samir D",
-          "answer_type": "OK/NOT OK",
-          "value": ""
         }
       ]
     }
@@ -169,7 +153,6 @@
     "set_up_end_time": "",
     "total_set_up_time": "",
     "set_up_done_by_oe": "",
-    "set_up_approved_by_cc": "",
     "set_up_approved_time": ""
   }
 }
