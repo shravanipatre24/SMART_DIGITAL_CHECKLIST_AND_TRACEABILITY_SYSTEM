@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "date": "2026-05-21",
-    "condition": "01",
-    "model_change_from": "01",
-    "model_to": "02",
-    "shift": "C"
+    "date": "2026-05-22",
+    "condition": "1",
+    "model_change_from": "w125",
+    "model_to": "S125",
+    "shift": "B"
   },
   "sections": [
     {
@@ -19,20 +19,27 @@
         },
         {
           "id": "activity_02",
-          "value": "NOT OK",
+          "value": "OK",
           "specified_value": "",
           "answer_type": "OK/NOT OK",
-          "status": "not_ok"
+          "status": ""
         },
         {
           "id": "activity_03",
-          "value": "NOT OK",
+          "value": "OK",
           "specified_value": "",
           "answer_type": "OK/NOT OK",
-          "status": "not_ok"
+          "status": ""
         },
         {
-          "id": "activity_04",
+          "id": "activity_11",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_12",
           "value": "OK",
           "specified_value": "",
           "answer_type": "OK/NOT OK",
@@ -44,26 +51,19 @@
           "specified_value": "",
           "answer_type": "OK/NOT OK",
           "status": ""
-        },
-        {
-          "id": "activity_14",
-          "value": "OK",
-          "specified_value": "",
-          "answer_type": "OK/NOT OK",
-          "status": ""
-        },
-        {
-          "id": "activity_15",
-          "value": "OK",
-          "specified_value": "",
-          "answer_type": "OK/NOT OK",
-          "status": ""
         }
       ]
     },
     {
       "title": "ON LINE ACTIVITY Please write 'OK' after the completion of each activity",
       "items": [
+        {
+          "id": "activity_04",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
         {
           "id": "activity_05",
           "value": "OK",
@@ -87,17 +87,17 @@
         },
         {
           "id": "activity_08",
-          "value": "NOT OK",
+          "value": "OK",
           "specified_value": "",
           "answer_type": "OK/NOT OK",
-          "status": "not_ok"
+          "status": ""
         },
         {
           "id": "activity_09",
-          "value": "NOT OK",
+          "value": "OK",
           "specified_value": "",
           "answer_type": "OK/NOT OK",
-          "status": "not_ok"
+          "status": ""
         },
         {
           "id": "activity_10",
@@ -105,20 +105,6 @@
           "specified_value": "",
           "answer_type": "OK/NOT OK",
           "status": ""
-        },
-        {
-          "id": "activity_11",
-          "value": "NOT OK",
-          "specified_value": "",
-          "answer_type": "OK/NOT OK",
-          "status": "not_ok"
-        },
-        {
-          "id": "activity_12",
-          "value": "NOT OK",
-          "specified_value": "",
-          "answer_type": "OK/NOT OK",
-          "status": "not_ok"
         }
       ]
     },
@@ -134,20 +120,27 @@
         },
         {
           "id": "activity_02",
-          "value": "NOT OK",
+          "value": "OK",
           "specified_value": "",
           "answer_type": "OK/NOT OK",
-          "status": "not_ok"
+          "status": ""
         },
         {
           "id": "activity_03",
-          "value": "NOT OK",
+          "value": "OK",
           "specified_value": "",
           "answer_type": "OK/NOT OK",
-          "status": "not_ok"
+          "status": ""
         },
         {
-          "id": "activity_04",
+          "id": "activity_11",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_12",
           "value": "OK",
           "specified_value": "",
           "answer_type": "OK/NOT OK",
@@ -159,33 +152,19 @@
           "specified_value": "",
           "answer_type": "OK/NOT OK",
           "status": ""
-        },
-        {
-          "id": "activity_14",
-          "value": "OK",
-          "specified_value": "",
-          "answer_type": "OK/NOT OK",
-          "status": ""
-        },
-        {
-          "id": "activity_15",
-          "value": "OK",
-          "specified_value": "",
-          "answer_type": "OK/NOT OK",
-          "status": ""
         }
       ]
     }
   ],
   "summary": {
-    "set_up_start_time": "2026-05-21T22:54",
-    "set_up_end_time": "2026-05-21T22:55",
+    "set_up_start_time": "2026-05-22T11:56",
+    "set_up_end_time": "2026-05-22T11:57",
     "total_set_up_time": "0.02",
     "set_up_done_by": "Demo Operator",
-    "set_up_approved_time": "2026-05-21T22:55:47",
+    "set_up_approved_time": "2026-05-22T12:01:16",
     "set_up_done_by_oe": "Demo Operator (OP001)",
     "machine_id": "MACH001",
-    "submit_time": "2026-05-21 22:55:09",
+    "submit_time": "2026-05-22 11:57:35",
     "verify_status": "Approved",
     "reviewed_by": "Demo Supervisor",
     "set_up_approved_by_cc": "Demo Supervisor"
@@ -193,10 +172,10 @@
   "audit": {
     "employee_id": "OP001",
     "machine_id": "MACH001",
-    "shift": "C",
-    "submitted_at": "2026-05-21T22:55:09",
+    "shift": "B",
+    "submitted_at": "2026-05-22T11:57:35",
     "approval_status": "Approved",
     "approved_by": "Demo Supervisor",
-    "approved_at": "2026-05-21T22:55:47"
+    "approved_at": "2026-05-22T12:01:16"
   }
 }

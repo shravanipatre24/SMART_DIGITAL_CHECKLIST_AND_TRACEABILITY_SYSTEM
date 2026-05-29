@@ -1,8 +1,8 @@
 {
   "metadata": {
     "shift": "A",
-    "condition": "02",
-    "date": "2026-05-21"
+    "condition": "1",
+    "date": "2026-05-22"
   },
   "sections": [
     {
@@ -24,79 +24,79 @@
         },
         {
           "id": "activity_03",
-          "value": "ON",
-          "specified_value": "ON/OFF",
-          "answer_type": "ON/OFF",
-          "status": ""
+          "value": "NOT DONE",
+          "specified_value": "DONE / NOT DONE",
+          "answer_type": "DONE / NOT DONE",
+          "status": "not_ok"
         },
         {
           "id": "activity_04",
-          "value": "5",
-          "specified_value": "5 TO 7 BAR",
-          "answer_type": "Text",
+          "value": "ON",
+          "specified_value": "ON/OFF",
+          "answer_type": "ON/OFF",
           "status": ""
         },
         {
           "id": "activity_05",
-          "value": "OK",
-          "specified_value": "OK / NOT OK",
-          "answer_type": "OK / NOT OK",
-          "status": ""
+          "value": "9",
+          "specified_value": "5-7 Bar",
+          "answer_type": "Text",
+          "status": "out_of_bound"
         },
         {
           "id": "activity_06",
-          "value": "ON",
-          "specified_value": "ON/OFF",
-          "answer_type": "ON/OFF",
+          "value": "80",
+          "specified_value": "50-100 Bar",
+          "answer_type": "Text",
           "status": ""
         },
         {
           "id": "activity_07",
-          "value": "OK",
-          "specified_value": "OK / NOT OK",
-          "answer_type": "OK / NOT OK",
-          "status": ""
+          "value": "72",
+          "specified_value": "50-70 Bar",
+          "answer_type": "Text",
+          "status": "out_of_bound"
         },
         {
           "id": "activity_08",
-          "value": "DONE",
-          "specified_value": "DONE / NOT DONE",
-          "answer_type": "DONE / NOT DONE",
+          "value": "60",
+          "specified_value": "50-70 Bar",
+          "answer_type": "Text",
           "status": ""
         },
         {
           "id": "activity_09",
-          "value": "YES",
-          "specified_value": "YES/NO",
-          "answer_type": "YES/NO",
-          "status": ""
+          "value": "75",
+          "specified_value": "50-70 Bar",
+          "answer_type": "Text",
+          "status": "out_of_bound"
         },
         {
           "id": "activity_10",
-          "value": "YES",
-          "specified_value": "YES/NO",
-          "answer_type": "YES/NO",
+          "value": "50",
+          "specified_value": "40-55 Bar",
+          "answer_type": "Text",
           "status": ""
         },
         {
           "id": "activity_11",
-          "value": "DONE",
-          "specified_value": "DONE / NOT DONE",
-          "answer_type": "DONE / NOT DONE",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
           "status": ""
         },
         {
           "id": "activity_12",
-          "value": "YES",
+          "value": "NO",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
-          "status": ""
+          "status": "not_ok"
         },
         {
           "id": "activity_13",
-          "value": "OK",
-          "specified_value": "OK / NOT OK",
-          "answer_type": "OK / NOT OK",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
           "status": ""
         },
         {
@@ -105,20 +105,6 @@
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "status": ""
-        },
-        {
-          "id": "activity_15",
-          "value": "OK",
-          "specified_value": "LH side OK/NOK",
-          "answer_type": "OK/NOK",
-          "status": ""
-        },
-        {
-          "id": "activity_16",
-          "value": "OK",
-          "specified_value": "RH side OK/NOK",
-          "answer_type": "OK/NOK",
-          "status": ""
         }
       ]
     },
@@ -126,16 +112,30 @@
       "title": "SHIFT START UP CHECK LIST :- - Poka Yoke Validation",
       "items": [
         {
+          "id": "activity_15",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_16",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
           "id": "activity_17",
           "value": "OK",
-          "specified_value": "",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "status": ""
         }
       ]
     },
     {
-      "title": "END OF SHIFT CHECK POINTS :-",
+      "title": "END OF SHIFT CHECK POINTS : -",
       "items": [
         {
           "id": "activity_18",
@@ -146,9 +146,9 @@
         },
         {
           "id": "activity_19",
-          "value": "YES",
-          "specified_value": "YES/NO",
-          "answer_type": "YES/NO",
+          "value": "DONE",
+          "specified_value": "DONE / NOT DONE",
+          "answer_type": "DONE / NOT DONE",
           "status": ""
         },
         {
@@ -157,30 +157,30 @@
           "specified_value": "ON/OFF",
           "answer_type": "ON/OFF",
           "status": ""
-        },
+        }
+      ]
+    },
+    {
+      "title": "END OF SHIFT CHECK POINTS : - - Poka Yoke Validation",
+      "items": [
         {
           "id": "activity_21",
           "value": "OK",
-          "specified_value": "LH side OK/NOK",
-          "answer_type": "OK/NOK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
           "status": ""
         },
         {
           "id": "activity_22",
           "value": "OK",
-          "specified_value": "RH side OK/NOK",
-          "answer_type": "OK/NOK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
           "status": ""
-        }
-      ]
-    },
-    {
-      "title": "END OF SHIFT CHECK POINTS :- - Poka Yoke Validation",
-      "items": [
+        },
         {
           "id": "activity_23",
           "value": "OK",
-          "specified_value": "",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "status": ""
         }
@@ -188,22 +188,26 @@
     }
   ],
   "summary": {
-    "summary_shift_start_up_check_list_name_sign_of_person_attending": "John Doe",
+    "summary_shift_start_up_check_list_name_sign_of_person_attending": "Demo Operator",
     "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": "",
-    "summary_end_of_shift_check_points_name_sign_of_person_attending": "John Doe",
+    "summary_end_of_shift_check_points_name_sign_of_person_attending": "Demo Operator",
     "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": "",
-    "set_up_done_by": "John Doe",
-    "set_up_done_by_oe": "John Doe (OP01)",
+    "set_up_done_by": "Demo Operator",
+    "set_up_done_by_oe": "Demo Operator (OP001)",
     "machine_id": "MACH001",
-    "submit_time": "2026-05-21 20:49:51",
-    "verify_status": "Approved",
+    "submit_time": "2026-05-22 11:27:25",
+    "verify_status": "Rejected",
     "reviewed_by": "Demo Supervisor",
-    "set_up_approved_by_cc": "Demo Supervisor",
-    "set_up_approved_time": "2026-05-21T15:57:40"
+    "rejection_reason": "Redo"
   },
   "audit": {
-    "approval_status": "Approved",
-    "approved_by": "Demo Supervisor",
-    "approved_at": "2026-05-21T15:57:40"
+    "employee_id": "OP001",
+    "machine_id": "MACH001",
+    "shift": "A",
+    "submitted_at": "2026-05-22T11:27:25",
+    "approval_status": "Rejected",
+    "approved_by": null,
+    "approved_at": null,
+    "rejection_reason": "Redo"
   }
 }

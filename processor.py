@@ -127,23 +127,34 @@ def process_submission_to_excel(relative_json_path):
                         target_cell.alignment = Alignment(horizontal='center', vertical='center')
 
                         # --- DYNAMIC STYLING ---
-                        if checklist_slug in ["1_ep6_crimping_startup", "1b_clinching", "2_dlt"]:
+                        # Signature / sign-off fields — always readable size regardless of checklist
+                        SIGNATURE_FIELDS = {
+                            "summary_shift_start_up_check_list_name_sign_of_person_attending",
+                            "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator",
+                            "summary_end_of_shift_check_points_name_sign_of_person_attending",
+                            "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator",
+                            "set_up_done_by", "set_up_done_by_oe",
+                            "set_up_approved_by_cc", "set_up_approved_time",
+                            "set_up_verified_by_setter",
+                        }
+
+                        if field_id in SIGNATURE_FIELDS:
+                            target_cell.font = Font(name='Times New Roman', size=12, bold=True)
+                        elif checklist_slug in ["1_ep6_crimping_startup", "1b_clinching", "2_dlt"]:
                             if field_id in ["shift", "condition", "date"]:
                                 target_cell.font = Font(name='Times New Roman', size=14, bold=True)
                             else:
                                 target_cell.font = Font(name='Times New Roman', size=12, bold=True)
-                        elif checklist_slug in ["3_module_assly","4_ep6_final_testing_startup","5_fan_motor_assembly","6_balancing","7_fms","8_ep6_firewall_startup"]:
+                        elif checklist_slug in ["3_module_assly", "4_ep6_final_testing_startup", "5_fan_motor_assembly", "6_balancing", "7_fms", "8_ep6_firewall_startup"]:
                             if field_id in ["shift", "condition", "date"]:
                                 target_cell.font = Font(name='Times New Roman', size=55, bold=True)
-                            elif field_id.startswith("summary_") or field_id in ["set_up_approved_by_cc","set_up_approved_time","set_up_done_by","set_up_done_by_oe"]:
-                                target_cell.font = Font(name='Times New Roman', size=11)
                             else:
                                 target_cell.font = Font(name='Times New Roman', size=55, bold=True)
-                        elif checklist_slug in ["wheel_crimping"]:
+                        elif checklist_slug == "wheel_crimping":
                             if field_id in ["shift", "condition", "date"]:
-                                target_cell.font = Font(name='Times New Roman', size=7, bold=True)
+                                target_cell.font = Font(name='Times New Roman', size=14, bold=True)
                             else:
-                                target_cell.font = Font(name='Times New Roman', size=5, bold=True)
+                                target_cell.font = Font(name='Times New Roman', size=11, bold=True)
                         else:
                             target_cell.font = Font(name='Times New Roman', size=11)
 
@@ -163,6 +174,16 @@ def process_submission_to_excel(relative_json_path):
             write_to_excel(data["summary"])
 
         wb.save(active_file)
+        # Ensure all rows are tall enough to display the filled values
+        wb2 = openpyxl.load_workbook(active_file)
+        for ws2 in wb2.worksheets:
+            for rd in ws2.row_dimensions.values():
+                if (rd.height or 0) < 18:
+                    rd.height = 18
+            if (ws2.sheet_format.defaultRowHeight or 0) < 18:
+                ws2.sheet_format.defaultRowHeight = 18
+                ws2.sheet_format.customHeight = True
+        wb2.save(active_file)
         print(f"--- Successfully saved to {active_file.name} ---")
         
     except Exception as e:

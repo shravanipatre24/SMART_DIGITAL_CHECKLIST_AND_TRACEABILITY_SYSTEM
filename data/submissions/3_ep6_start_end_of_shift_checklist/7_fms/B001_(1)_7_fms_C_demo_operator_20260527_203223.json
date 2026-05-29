@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "shift": "A",
-    "condition": "01",
-    "date": "2222-02-22"
+    "shift": "C",
+    "condition": "03",
+    "date": "2026-05-27"
   },
   "sections": [
     {
@@ -10,10 +10,10 @@
       "items": [
         {
           "id": "activity_01",
-          "value": "YES",
+          "value": "NO",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
-          "status": ""
+          "status": "not_ok"
         },
         {
           "id": "activity_02",
@@ -31,10 +31,10 @@
         },
         {
           "id": "activity_04",
-          "value": "5.6",
+          "value": "4",
           "specified_value": "5 To 7 BAR",
           "answer_type": "Text",
-          "status": ""
+          "status": "out_of_bound"
         },
         {
           "id": "activity_05",
@@ -45,10 +45,10 @@
         },
         {
           "id": "activity_06",
-          "value": "OK",
+          "value": "NOT OK",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
-          "status": ""
+          "status": "not_ok"
         },
         {
           "id": "activity_07",
@@ -66,7 +66,7 @@
         },
         {
           "id": "activity_09",
-          "value": "NO",
+          "value": "YES",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "status": ""
@@ -79,23 +79,23 @@
         {
           "id": "activity_10",
           "value": "OK",
-          "specified_value": "For NOT OK condition:- Do motor shroud locking screw half torque, FMS assembly will not get de-clamped and barcode will not Generate\nFor OK condiion:- Do motor shroud locking screw complete torque as per requirement, FMS assembly will not de-clamped and barcode will Generate | OK / NOT OK",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "status": ""
         },
         {
           "id": "activity_11",
-          "value": "NOT OK",
-          "specified_value": "For NOT OK condition:- Do resistor locking screw half torque fan motor shroud assembly will not get de-clamped and barcode will not Generate\nFor OK condition:-Do resistor locking screw complete torque as per requirement  fan motor shroud assembly will get de-clamped and barcode will Generate | OK / NOT OK",
-          "answer_type": "OK / NOT OK",
-          "status": "not_ok"
-        },
-        {
-          "id": "activity_12",
           "value": "OK",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "status": ""
+        },
+        {
+          "id": "activity_12",
+          "value": "NOT OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": "not_ok"
         },
         {
           "id": "activity_13",
@@ -107,7 +107,7 @@
         {
           "id": "activity_14",
           "value": "OK",
-          "specified_value": "For NOT OK Condition : FMS Assembly will not get clamped and Gun will not Active if Motor Barcode not scanned by Scanner. \nFor OK Condition : FMS Assembly will  get clamped and Gun will  Active if Motor Barcode scanned by Scanner. | OK / NOT OK",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "status": ""
         }
@@ -125,7 +125,7 @@
         },
         {
           "id": "activity_16",
-          "value": "NO",
+          "value": "YES",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "status": ""
@@ -144,53 +144,60 @@
       "items": [
         {
           "id": "activity_18",
-          "value": "OK",
-          "specified_value": "For NOT OK condition:- Do motor shroud locking screw half torque, FMS assembly will not get de-clamped and barcode will not Generate\nFor OK condiion:- Do motor shroud locking screw complete torque as per requirement, FMS assembly will not de-clamped and barcode will Generate | OK / NOT OK",
+          "value": "NOT OK",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
-          "status": ""
+          "status": "not_ok"
         },
         {
           "id": "activity_19",
           "value": "OK",
-          "specified_value": "For NOT OK condition:- Do resistor locking screw half torque fan motor shroud assembly will not get de-clamped and barcode will not Generate\nFor OK condition:-Do resistor locking screw complete torque as per requirement  fan motor shroud assembly will get de-clamped and barcode will Generate | OK / NOT OK",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "status": ""
         },
         {
           "id": "activity_20",
-          "value": "NOT OK",
-          "specified_value": "OK / NOT OK",
-          "answer_type": "OK / NOT OK",
-          "status": "not_ok"
-        },
-        {
-          "id": "activity_21",
           "value": "OK",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "status": ""
         },
         {
-          "id": "activity_22",
+          "id": "activity_21",
           "value": "NOT OK",
-          "specified_value": "For NOT OK Condition : FMS Assembly will not get clamped and Gun will not Active if Motor Barcode not scanned by Scanner. \nFor OK Condition : FMS Assembly will  get clamped and Gun will  Active if Motor Barcode scanned by Scanner. | OK / NOT OK",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "status": "not_ok"
+        },
+        {
+          "id": "activity_22",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
         }
       ]
     }
   ],
   "summary": {
-    "summary_shift_start_up_check_list_name_sign_of_person_attending": "SHRAAVNI",
-    "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": "HIBA",
-    "summary_end_of_shift_check_points_name_sign_of_person_attending": "SHRAVANI",
-    "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": "HIBA",
-    "set_up_done_by": "Shravani Sushil Patre",
-    "set_up_done_by_oe": "Shravani Sushil Patre (OP003)",
-    "machine_id": "MACH002",
-    "submit_time": "2026-05-20 23:24:49",
-    "verify_status": "Rejected",
-    "reviewed_by": "Demo Supervisor",
-    "rejection_reason": "BALBLA"
+    "summary_shift_start_up_check_list_name_sign_of_person_attending": "Demo Operator",
+    "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": "",
+    "summary_end_of_shift_check_points_name_sign_of_person_attending": "Demo Operator",
+    "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": "",
+    "set_up_done_by": "Demo Operator",
+    "set_up_done_by_oe": "Demo Operator (OP001)",
+    "machine_id": "MACH001",
+    "submit_time": "2026-05-27 20:32:23",
+    "verify_status": "Pending"
+  },
+  "audit": {
+    "employee_id": "OP001",
+    "machine_id": "MACH001",
+    "shift": "C",
+    "submitted_at": "2026-05-27T20:32:23",
+    "approval_status": "Pending",
+    "approved_by": null,
+    "approved_at": null
   }
 }

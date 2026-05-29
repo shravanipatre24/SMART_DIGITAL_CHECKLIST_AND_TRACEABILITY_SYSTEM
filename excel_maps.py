@@ -580,6 +580,10 @@ CHECKLIST_REGISTRY = {
     "8_ep6_firewall_startup": {
         "rows": FIREWALL_ROW_MAP,
         "cols": FIREWALL_COL_MAP
+    },
+    "2_dlt": {
+        "rows": DLT_ROW_MAP,
+        "cols": DLT_COL_MAP
     }
 }
 

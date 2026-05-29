@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "shift": "A",
-    "condition": "1",
-    "date": "2026-05-21"
+    "shift": "B",
+    "condition": "02",
+    "date": "2026-05-27"
   },
   "sections": [
     {
@@ -17,14 +17,14 @@
         },
         {
           "id": "activity_02",
-          "value": "YES",
+          "value": "NO",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
-          "status": ""
+          "status": "not_ok"
         },
         {
           "id": "activity_03",
-          "value": "NOT DONE",
+          "value": "DONE",
           "specified_value": "DONE / NOT DONE",
           "answer_type": "DONE / NOT DONE",
           "status": ""
@@ -38,42 +38,42 @@
         },
         {
           "id": "activity_05",
-          "value": "8",
+          "value": "6.2",
           "specified_value": "5-7 Bar",
           "answer_type": "Text",
-          "status": "out_of_bound"
+          "status": ""
         },
         {
           "id": "activity_06",
-          "value": "89",
+          "value": "99",
           "specified_value": "50-100 Bar",
           "answer_type": "Text",
           "status": ""
         },
         {
           "id": "activity_07",
-          "value": "79",
+          "value": "71",
           "specified_value": "50-70 Bar",
           "answer_type": "Text",
           "status": "out_of_bound"
         },
         {
           "id": "activity_08",
-          "value": "70",
+          "value": "64",
           "specified_value": "50-70 Bar",
           "answer_type": "Text",
           "status": ""
         },
         {
           "id": "activity_09",
-          "value": "60",
+          "value": "55",
           "specified_value": "50-70 Bar",
           "answer_type": "Text",
           "status": ""
         },
         {
           "id": "activity_10",
-          "value": "55",
+          "value": "44",
           "specified_value": "40-55 Bar",
           "answer_type": "Text",
           "status": ""
@@ -87,24 +87,24 @@
         },
         {
           "id": "activity_12",
-          "value": "NO",
-          "specified_value": "YES/NO",
-          "answer_type": "YES/NO",
-          "status": ""
-        },
-        {
-          "id": "activity_13",
           "value": "YES",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "status": ""
         },
         {
+          "id": "activity_13",
+          "value": "NO",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": "not_ok"
+        },
+        {
           "id": "activity_14",
-          "value": "OK",
+          "value": "NOT OK",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
-          "status": ""
+          "status": "not_ok"
         }
       ]
     },
@@ -113,17 +113,17 @@
       "items": [
         {
           "id": "activity_15",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_16",
           "value": "NOT OK",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "status": "not_ok"
-        },
-        {
-          "id": "activity_16",
-          "value": "OK",
-          "specified_value": "Not ok  Condition-Put the job inside the machine without checking of the sealing resting by levelling stick  press start button machine will not start \nok  Condition-Put the job inside the machine After checking of the sealing resting by levelling stick  press start button machine start | OK / NOT OK",
-          "answer_type": "OK / NOT OK",
-          "status": ""
         },
         {
           "id": "activity_17",
@@ -146,7 +146,7 @@
         },
         {
           "id": "activity_19",
-          "value": "NOT DONE",
+          "value": "DONE",
           "specified_value": "DONE / NOT DONE",
           "answer_type": "DONE / NOT DONE",
           "status": ""
@@ -172,10 +172,10 @@
         },
         {
           "id": "activity_22",
-          "value": "OK",
-          "specified_value": "Not ok  Condition-Put the job inside the machine without checking of the sealing resting by levelling stick  press start button machine will not start \nok  Condition-Put the job inside the machine After checking of the sealing resting by levelling stick  press start button machine start | OK / NOT OK",
+          "value": "NOT OK",
+          "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
-          "status": ""
+          "status": "not_ok"
         },
         {
           "id": "activity_23",
@@ -188,17 +188,23 @@
     }
   ],
   "summary": {
-    "summary_shift_start_up_check_list_name_sign_of_person_attending": "Test",
+    "summary_shift_start_up_check_list_name_sign_of_person_attending": "Demo Operator",
     "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": "",
-    "summary_end_of_shift_check_points_name_sign_of_person_attending": "Test",
+    "summary_end_of_shift_check_points_name_sign_of_person_attending": "Demo Operator",
     "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": "",
-    "set_up_done_by": "Test",
-    "set_up_done_by_oe": "Test (Test1)",
+    "set_up_done_by": "Demo Operator",
+    "set_up_done_by_oe": "Demo Operator (OP001)",
     "machine_id": "MACH001",
-    "submit_time": "2026-05-21 13:27:35",
-    "verify_status": "Approved",
-    "reviewed_by": "Supervisor",
-    "set_up_approved_time": "2026-05-21T13:52",
-    "set_up_approved_by_cc": "Supervisor"
+    "submit_time": "2026-05-27 20:26:05",
+    "verify_status": "Pending"
+  },
+  "audit": {
+    "employee_id": "OP001",
+    "machine_id": "MACH001",
+    "shift": "B",
+    "submitted_at": "2026-05-27T20:26:05",
+    "approval_status": "Pending",
+    "approved_by": null,
+    "approved_at": null
   }
 }

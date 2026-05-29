@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "shift": "B",
+    "shift": "A",
     "condition": "01",
-    "date": "2026-05-22"
+    "date": "2026-05-27"
   },
   "sections": [
     {
@@ -10,10 +10,10 @@
       "items": [
         {
           "id": "activity_01",
-          "value": "NO",
+          "value": "YES",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
-          "status": "not_ok"
+          "status": ""
         },
         {
           "id": "activity_02",
@@ -31,10 +31,10 @@
         },
         {
           "id": "activity_04",
-          "value": "YES",
+          "value": "NO",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
-          "status": ""
+          "status": "not_ok"
         },
         {
           "id": "activity_05",
@@ -94,19 +94,16 @@
     "set_up_done_by": "Demo Operator",
     "set_up_done_by_oe": "Demo Operator (OP001)",
     "machine_id": "MACH001",
-    "submit_time": "2026-05-22 00:33:25",
-    "verify_status": "Approved",
-    "reviewed_by": "Demo Supervisor",
-    "set_up_approved_by_cc": "Demo Supervisor",
-    "set_up_approved_time": "2026-05-22T00:34:42"
+    "submit_time": "2026-05-27 20:32:59",
+    "verify_status": "Pending"
   },
   "audit": {
     "employee_id": "OP001",
     "machine_id": "MACH001",
-    "shift": "B",
-    "submitted_at": "2026-05-22T00:33:25",
-    "approval_status": "Approved",
-    "approved_by": "Demo Supervisor",
-    "approved_at": "2026-05-22T00:34:42"
+    "shift": "A",
+    "submitted_at": "2026-05-27T20:32:59",
+    "approval_status": "Pending",
+    "approved_by": null,
+    "approved_at": null
   }
 }

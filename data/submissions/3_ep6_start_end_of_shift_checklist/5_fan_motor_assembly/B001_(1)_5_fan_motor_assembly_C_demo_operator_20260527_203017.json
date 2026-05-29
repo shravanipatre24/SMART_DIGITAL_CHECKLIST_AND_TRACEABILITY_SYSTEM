@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "shift": "A",
-    "condition": "01",
-    "date": "2026-05-20"
+    "shift": "C",
+    "condition": "02",
+    "date": "2026-05-27"
   },
   "sections": [
     {
@@ -17,10 +17,10 @@
         },
         {
           "id": "activity_02",
-          "value": "YES",
+          "value": "NO",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
-          "status": ""
+          "status": "not_ok"
         },
         {
           "id": "activity_03",
@@ -45,10 +45,10 @@
         },
         {
           "id": "activity_06",
-          "value": "YES",
+          "value": "NO",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
-          "status": ""
+          "status": "not_ok"
         },
         {
           "id": "activity_07",
@@ -66,10 +66,10 @@
         },
         {
           "id": "activity_09",
-          "value": "5",
+          "value": "9",
           "specified_value": "5-7 Bar",
           "answer_type": "Text",
-          "status": ""
+          "status": "out_of_bound"
         },
         {
           "id": "activity_10",
@@ -116,23 +116,32 @@
       "items": [
         {
           "id": "activity_14",
-          "value": "OK",
+          "value": "NOT OK",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
-          "status": ""
+          "status": "not_ok"
         }
       ]
     }
   ],
   "summary": {
-    "summary_shift_start_up_check_list_name_sign_of_person_attending": "Hiba",
-    "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": "Hiba",
-    "summary_end_of_shift_check_points_name_sign_of_person_attending": "Sanika",
-    "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": "Sanika",
-    "set_up_done_by": "Operator",
-    "set_up_done_by_oe": "Operator (OP1001)",
-    "machine_id": "MACH002",
-    "submit_time": "2026-05-18 11:42:53",
+    "summary_shift_start_up_check_list_name_sign_of_person_attending": "Demo Operator",
+    "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": "",
+    "summary_end_of_shift_check_points_name_sign_of_person_attending": "Demo Operator",
+    "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": "",
+    "set_up_done_by": "Demo Operator",
+    "set_up_done_by_oe": "Demo Operator (OP001)",
+    "machine_id": "MACH001",
+    "submit_time": "2026-05-27 20:30:17",
     "verify_status": "Pending"
+  },
+  "audit": {
+    "employee_id": "OP001",
+    "machine_id": "MACH001",
+    "shift": "C",
+    "submitted_at": "2026-05-27T20:30:17",
+    "approval_status": "Pending",
+    "approved_by": null,
+    "approved_at": null
   }
 }
