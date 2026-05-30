@@ -168,7 +168,8 @@ def create_app(config_name=None):
     app.user_service = create_user_service(app.config["USERS_FILE"])
     app.checklist_service = create_checklist_service(
         app.config["SCHEMA_DIR"],
-        app.config["TEMPLATE_DIR"]
+        app.config["TEMPLATE_DIR"],
+        app.config["MANIFEST_FILE"]
     )
     app.submission_service = create_submission_service(
         app.config["SUBMISSION_DIR"],
@@ -621,6 +622,7 @@ def register_routes(app, bcrypt):
         return jsonify({"available_shifts": available, "blocked_shifts": list(blocked)})
 
     @app.route("/forms/<slug>")
+    @app.route("/checklist/<slug>")
     @login_required
     def form_page(slug: str):
         from models import Submission
@@ -650,15 +652,25 @@ def register_routes(app, bcrypt):
                 # All shifts done today — show blocked page
                 latest = max(today_subs, key=lambda s: s.created_at)
                 status_label = "pending review" if latest.verify_status == "Pending" else "approved"
-                return render_template(
-                    "form_blocked.html",
-                    slug=slug,
-                    checklist=entry,
-                    status=latest.verify_status,
-                    status_label="all shifts completed for today"
-                ), 403
+                try:
+                    return render_template(
+                        "form_blocked.html",
+                        slug=slug,
+                        checklist=entry,
+                        status=latest.verify_status,
+                        status_label="all shifts completed for today"
+                    ), 403
+                except Exception:
+                    return "All shifts completed for today", 403
 
-        return render_template("form.html", checklist_slug=slug, checklist=entry,
+        template_name = entry.get("flask_template") or "form.html"
+        try:
+            app.jinja_env.get_or_select_template(template_name)
+        except Exception:
+            logger.error("Checklist template missing: %s", template_name)
+            return jsonify({"error": f"Template not found: {template_name}"}), 500
+
+        return render_template(template_name, checklist_slug=slug, checklist=entry,
                                preselect_shift=request.args.get("shift", ""))
 
     @app.route("/dashboard")
@@ -670,11 +682,11 @@ def register_routes(app, bcrypt):
 
     @app.route("/api/checklists")
     def api_all_checklists():
-        return jsonify(app.checklist_service.get_all_checklists())
+        return jsonify(app.checklist_service.get_all_checklists(active_only=True))
 
     @app.route("/api/manifest")
     def api_manifest():
-        return jsonify(app.checklist_service.get_all_checklists())
+        return jsonify(app.checklist_service.load_manifest())
 
     @app.route("/api/checklists/<slug>")
     def api_checklist(slug: str):
@@ -972,7 +984,7 @@ def register_routes(app, bcrypt):
                 logger.warning(f"processor.get_excel_preview failed, falling back: {e}")
 
         # --- Fallback: inline openpyxl logic (from original app.py) ---
-        template_name = workbook_map.get(slug, "FMS.xlsx")
+        template_name = app.checklist_service.get_excel_template_name(slug) or workbook_map.get(slug, "FMS.xlsx")
         active_file = active_dir / f"{batch_id}_{template_name}"
 
         logger.debug(f"Preview fallback: checking {active_file}")
@@ -1019,7 +1031,7 @@ def register_routes(app, bcrypt):
         workbook_map = app.config.get("WORKBOOK_MAP", WORKBOOK_MAP)
         active_dir = Path(app.config.get("ACTIVE_DIR", "data/active"))
 
-        template_name = workbook_map.get(slug, "FMS.xlsx")
+        template_name = app.checklist_service.get_excel_template_name(slug) or workbook_map.get(slug, "FMS.xlsx")
         active_file = active_dir / f"{batch_id}_{template_name}"
 
         if not active_file.exists():
@@ -1051,7 +1063,7 @@ def register_routes(app, bcrypt):
         slug = data.get("slug")
 
         workbook_map = app.config.get("WORKBOOK_MAP", WORKBOOK_MAP)
-        template_name = workbook_map.get(slug, "FMS.xlsx")
+        template_name = app.checklist_service.get_excel_template_name(slug) or workbook_map.get(slug, "FMS.xlsx")
 
         if not batch or not seq or not slug:
             return jsonify({"error": "Missing required fields"}), 400

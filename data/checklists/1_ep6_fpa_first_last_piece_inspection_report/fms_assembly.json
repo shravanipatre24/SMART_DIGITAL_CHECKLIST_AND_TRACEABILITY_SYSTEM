@@ -1,0 +1,217 @@
+{
+  "slug": "fms_assembly",
+  "title": "FORM:-First Piece Inspection & Last Piece Inspection",
+  "category": "1. EP6 FPA - First & last piece inspection report",
+  "machine_type": "Ep6 Shroud Assy 90x1 (2)",
+  "source_workbook": "FMS ASSEMBLY.xlsx",
+  "source_sheet": "Ep6 Shroud Assy 90x1 (2)",
+  "metadata_fields": [
+    {
+      "id": "model",
+      "label": "Model",
+      "answer_type": "Text",
+      "input_type": "text",
+      "required": true
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "answer_type": "A/B/C",
+      "input_type": "select",
+      "required": true,
+      "options": [
+        "",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "condition",
+      "label": "CONDITION",
+      "answer_type": "Text",
+      "input_type": "text",
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "DATE",
+      "answer_type": "Date",
+      "input_type": "date",
+      "required": true
+    }
+  ],
+  "sections": [
+    {
+      "title": "First and Last Piece Inspection",
+      "items": [
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curvv",
+          "serial_no": "1",
+          "item": "Fan Motor Assly",
+          "question": "S201/S215 GSL/DSL/W153/ALTROZ/Nexon (GSL/Curvv)",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "1",
+          "source_row": 10,
+          "measurement_method": "Visual",
+          "answer_hint": "Text",
+          "visual_path": "/static/checklist_visuals/fms_assembly/row_10_col_8_2.jpeg"
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curvv_2",
+          "serial_no": "2",
+          "item": "No. of Shroud",
+          "question": "S201/S215 GSL/DSL \n/W153/ALTROZ/Nexon (GSL/Curvv)",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "1",
+          "source_row": 11,
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_for_all_model",
+          "serial_no": "3",
+          "item": "Motor scanning",
+          "question": "For All model",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "Ensure motor should be as per model (Ref. motor part no. Matrix)",
+          "source_row": 12,
+          "measurement_method": "Scanner",
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl",
+          "serial_no": "4",
+          "item": "Fan should not touch to shroud",
+          "question": "S201/S215 GSL/DSL",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "Fan to Shroud Gap inspection by 2.7mm filler guage\n3 part-Start of the shift\n3 part-End of the shift",
+          "source_row": 13,
+          "measurement_method": "filler Guage",
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curve",
+          "serial_no": "5",
+          "item": "Screw for FMS Assly",
+          "question": "S201/S215 GSL/DSL\n/W153/ALTROZ/Nexon (GSL/Curve)",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "3",
+          "source_row": 14,
+          "measurement_method": "Visual",
+          "answer_hint": "Text",
+          "visual_path": "/static/checklist_visuals/fms_assembly/row_14_col_8_1.jpeg"
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curvv_3",
+          "serial_no": "6",
+          "item": "Torque for FMS Assly Screw",
+          "question": "S201/S215 GSL/DSL W153/ALTROZ\n\nNexon (GSL/Curvv)",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "2.6\u00b10.4Nm\n( 2.2 To 3.0 ) Nm\n\n4.5\u00b10.5Nm",
+          "source_row": 15,
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153",
+          "serial_no": "7",
+          "item": "No. Of Resistor",
+          "question": "S201/S215 GSL/DSL /W153",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "1",
+          "source_row": 16,
+          "answer_hint": "Text",
+          "visual_path": "/static/checklist_visuals/fms_assembly/row_16_col_8_3.png"
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curvv_4",
+          "serial_no": "8",
+          "item": "Screw For Resistor",
+          "question": "S201/S215 GSL/DSL /W153/ALTROZ/Nexon (GSL/Curvv)",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "1",
+          "source_row": 17,
+          "answer_hint": "Text",
+          "visual_path": "/static/checklist_visuals/fms_assembly/row_17_col_8_4.png"
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curvv_5",
+          "serial_no": "9",
+          "item": "Torque for resistor assly",
+          "question": "S201/S215 GSL/DSL/W153/ALTROZ/Nexon (GSL/Curvv)",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "1.5\u00b10.3Nm\n( 1.2 To 1.8) Nm",
+          "source_row": 18,
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_as_per_models",
+          "serial_no": "10",
+          "item": "Presence of Barcode",
+          "question": "As per Models",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "1",
+          "source_row": 19,
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_as_per_models_2",
+          "serial_no": "A) Condition for First Piece Inspection :-\n1] At Start of shift 2] End of shift or Model 3] Model &/or Set up change\n4] Pokayoke Failure, corrected & production resumed \n5] If poka yoke bypassed and production continued as per alternate poka yoke bypass document  \n6] More than 4 hour Planned shut down \n7) During Abnormal Situations (7a-Emergency Alarm / 7b-Power Failure / 7c-Machine or Tool Breakdown - more than 45 mins / 7d-Inspection Guage or Instrument breakdown or fallen down)\nB) Reactivity Rule :- If any NC is found inform to CC/ Shift Incharge , Initiate actions for correction  & After closure of NC treat the shift as a fresh shift , Start checking from the begining of the check points in the next column.\nC) Guideline for Supervisor's Approval: Supervisor need to do tick mark ( \u221a ) after verification of highlighted points.",
+          "item": "Presence of Barcode",
+          "question": "As per Models",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "source_row": 20,
+          "measurement_method": "Final Status",
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_as_per_models_3",
+          "serial_no": "12",
+          "item": "Presence of Barcode",
+          "question": "As per Models",
+          "answer_type": "Timestamp",
+          "input_type": "datetime-local",
+          "options": [],
+          "required": true,
+          "source_row": 23,
+          "measurement_method": "Time",
+          "answer_hint": "Timestamp"
+        }
+      ]
+    }
+  ],
+  "closing_fields": [],
+  "notes": []
+}

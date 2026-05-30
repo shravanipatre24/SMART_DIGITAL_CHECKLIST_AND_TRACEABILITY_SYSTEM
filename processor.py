@@ -32,6 +32,46 @@ WORKBOOK_MAP = {
 
 }
 
+
+def _load_manifest_entry(checklist_slug):
+    for manifest_path in (BASE_DIR / "data" / "manifest.json", TEMPLATE_DIR / "manifest.json"):
+        if not manifest_path.exists():
+            continue
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+
+        entries = manifest.get("checklists", manifest) if isinstance(manifest, dict) else manifest
+        if not isinstance(entries, list):
+            continue
+
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            if checklist_slug in {entry.get("id"), entry.get("slug")}:
+                return entry
+    return None
+
+
+def _resolve_workbook_template(checklist_slug):
+    entry = _load_manifest_entry(checklist_slug)
+    if entry:
+        excel_template = entry.get("excel_template") or entry.get("source_workbook")
+        if excel_template:
+            path = Path(excel_template)
+            candidates = []
+            if path.is_absolute():
+                candidates.append(path)
+            else:
+                candidates.extend([BASE_DIR / path, TEMPLATE_DIR / path.name])
+            for candidate in candidates:
+                if candidate.exists():
+                    return candidate
+
+    template_name = WORKBOOK_MAP.get(checklist_slug)
+    return TEMPLATE_DIR / template_name if template_name else None
+
 def process_submission_to_excel(relative_json_path):
     """
     Processes the operator's JSON submission into the Master Excel.
@@ -51,16 +91,16 @@ def process_submission_to_excel(relative_json_path):
     batch_id = batch_match.group(1) if batch_match else "B001"
     seq_num = seq_match.group(1) if seq_match else "1"
 
-    template_name = WORKBOOK_MAP.get(checklist_slug)
-    if not template_name:
+    template_file = _resolve_workbook_template(checklist_slug)
+    if not template_file:
         print(f"Error: No workbook mapped for slug '{checklist_slug}'")
         return None
 
+    template_name = template_file.name
     active_file = ACTIVE_DIR / f"{batch_id}_{template_name}"
     
     # Create active file from template if it doesn't exist
     if not active_file.exists():
-        template_file = TEMPLATE_DIR / template_name
         if template_file.exists():
             shutil.copy(template_file, active_file)
             print(f"Created new active file: {active_file.name}")
@@ -127,34 +167,23 @@ def process_submission_to_excel(relative_json_path):
                         target_cell.alignment = Alignment(horizontal='center', vertical='center')
 
                         # --- DYNAMIC STYLING ---
-                        # Signature / sign-off fields — always readable size regardless of checklist
-                        SIGNATURE_FIELDS = {
-                            "summary_shift_start_up_check_list_name_sign_of_person_attending",
-                            "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator",
-                            "summary_end_of_shift_check_points_name_sign_of_person_attending",
-                            "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator",
-                            "set_up_done_by", "set_up_done_by_oe",
-                            "set_up_approved_by_cc", "set_up_approved_time",
-                            "set_up_verified_by_setter",
-                        }
-
-                        if field_id in SIGNATURE_FIELDS:
-                            target_cell.font = Font(name='Times New Roman', size=12, bold=True)
-                        elif checklist_slug in ["1_ep6_crimping_startup", "1b_clinching", "2_dlt"]:
+                        if checklist_slug in ["1_ep6_crimping_startup", "1b_clinching", "2_dlt"]:
                             if field_id in ["shift", "condition", "date"]:
                                 target_cell.font = Font(name='Times New Roman', size=14, bold=True)
                             else:
                                 target_cell.font = Font(name='Times New Roman', size=12, bold=True)
-                        elif checklist_slug in ["3_module_assly", "4_ep6_final_testing_startup", "5_fan_motor_assembly", "6_balancing", "7_fms", "8_ep6_firewall_startup"]:
+                        elif checklist_slug in ["3_module_assly","4_ep6_final_testing_startup","5_fan_motor_assembly","6_balancing","7_fms","8_ep6_firewall_startup"]:
                             if field_id in ["shift", "condition", "date"]:
                                 target_cell.font = Font(name='Times New Roman', size=55, bold=True)
+                            elif field_id.startswith("summary_") or field_id in ["set_up_approved_by_cc","set_up_approved_time","set_up_done_by","set_up_done_by_oe"]:
+                                target_cell.font = Font(name='Times New Roman', size=11)
                             else:
                                 target_cell.font = Font(name='Times New Roman', size=55, bold=True)
-                        elif checklist_slug == "wheel_crimping":
+                        elif checklist_slug in ["wheel_crimping"]:
                             if field_id in ["shift", "condition", "date"]:
-                                target_cell.font = Font(name='Times New Roman', size=14, bold=True)
+                                target_cell.font = Font(name='Times New Roman', size=7, bold=True)
                             else:
-                                target_cell.font = Font(name='Times New Roman', size=11, bold=True)
+                                target_cell.font = Font(name='Times New Roman', size=5, bold=True)
                         else:
                             target_cell.font = Font(name='Times New Roman', size=11)
 
@@ -174,16 +203,6 @@ def process_submission_to_excel(relative_json_path):
             write_to_excel(data["summary"])
 
         wb.save(active_file)
-        # Ensure all rows are tall enough to display the filled values
-        wb2 = openpyxl.load_workbook(active_file)
-        for ws2 in wb2.worksheets:
-            for rd in ws2.row_dimensions.values():
-                if (rd.height or 0) < 18:
-                    rd.height = 18
-            if (ws2.sheet_format.defaultRowHeight or 0) < 18:
-                ws2.sheet_format.defaultRowHeight = 18
-                ws2.sheet_format.customHeight = True
-        wb2.save(active_file)
         print(f"--- Successfully saved to {active_file.name} ---")
         
     except Exception as e:

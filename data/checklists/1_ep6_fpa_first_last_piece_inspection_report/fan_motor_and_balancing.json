@@ -1,0 +1,262 @@
+{
+  "slug": "fan_motor_and_balancing",
+  "title": "FORM:-First Piece Inspection & Last Piece Inspection",
+  "category": "1. EP6 FPA - First & last piece inspection report",
+  "machine_type": "EP6 Fan Motor Assy & Bal 90 ",
+  "source_workbook": "FAN MOTOR AND BALANCING.xlsx",
+  "source_sheet": "EP6 Fan Motor Assy & Bal 90 ",
+  "metadata_fields": [
+    {
+      "id": "model",
+      "label": "Model",
+      "answer_type": "Text",
+      "input_type": "text",
+      "required": true
+    },
+    {
+      "id": "shift",
+      "label": "SHIFT",
+      "answer_type": "A/B/C",
+      "input_type": "select",
+      "required": true,
+      "options": [
+        "",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "condition",
+      "label": "CONDITION",
+      "answer_type": "Text",
+      "input_type": "text",
+      "required": true
+    },
+    {
+      "id": "date",
+      "label": "DATE",
+      "answer_type": "Date",
+      "input_type": "date",
+      "required": true
+    }
+  ],
+  "sections": [
+    {
+      "title": "First and Last Piece Inspection",
+      "items": [
+        {
+          "id": "activity_no_of_motor_all_model",
+          "serial_no": "1",
+          "item": "Fan Motor Assy",
+          "question": "NO. of Motor (All model)",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "1 no's as per model",
+          "source_row": 10,
+          "critical_parameter": "----",
+          "measurement_method": "Visual",
+          "answer_hint": "Text",
+          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_10_col_8_1.jpeg"
+        },
+        {
+          "id": "activity_no_of_fan_assly_all_model",
+          "serial_no": "2",
+          "item": "Fan Motor Assy",
+          "question": "No. of Fan Assly (All model)",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "1 no's as per model",
+          "source_row": 11,
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_no_of_nut_all_model",
+          "serial_no": "3",
+          "item": "Fan Motor Assy",
+          "question": "No. of Nut (All model)",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "1 no's as per model",
+          "source_row": 12,
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_nut_torque_applied_for_fan_motor_assly",
+          "serial_no": "4",
+          "item": "Fan Motor Assy",
+          "question": "Nut torque Applied for fan motor Assly",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "4.5\u00b10.5 Nm (4 to 5Nm)",
+          "source_row": 13,
+          "measurement_method": "Electric torque gun",
+          "answer_hint": "4-5 Nm"
+        },
+        {
+          "id": "activity_balancing_program_number_name",
+          "serial_no": "5",
+          "item": "Fan Motor  Balancing",
+          "question": "Balancing program Number & Name",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "source_row": 14,
+          "critical_parameter": "----",
+          "measurement_method": "Mention Programme number & Name",
+          "answer_hint": "Text",
+          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_14_col_8_2.jpeg"
+        },
+        {
+          "id": "activity_use_of_wrong_balancing_weight",
+          "serial_no": "6",
+          "item": "Fan Motor  Balancing",
+          "question": "Use of wrong balancing weight",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "No use of re-used balancing clip",
+          "source_row": 15,
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_balancing_weight",
+          "serial_no": "7",
+          "item": "Fan Motor  Balancing",
+          "question": "Balancing Weight",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "Use only 280 mg for balancing",
+          "source_row": 16,
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_balancing_weight_2",
+          "serial_no": "8",
+          "item": "Fan Motor  Balancing",
+          "question": "Balancing Weight",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "Ensure Balancing Weight Shall Not be in loose condition",
+          "source_row": 17,
+          "measurement_method": "Visual & Marking",
+          "answer_hint": "Text",
+          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_17_col_8_3.jpeg"
+        },
+        {
+          "id": "activity_test_rpm_w153",
+          "serial_no": "9",
+          "item": "Fan Motor  Balancing",
+          "question": "Test RPM - W153",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "(2025 To 2475) RPM",
+          "source_row": 18,
+          "model": "W153",
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_test_rpm_s201_s215_gsl_dsl",
+          "serial_no": "10",
+          "item": "Fan Motor  Balancing",
+          "question": "Test RPM - S201/S215 GSL/DSL",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "(1890 To 2310) RPM",
+          "source_row": 19,
+          "model": "S201/S215 GSL/DSL",
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_test_rpm_nexon_gsl_curvv",
+          "serial_no": "11",
+          "item": "Fan Motor  Balancing",
+          "question": "Test RPM - Nexon (GSL/Curvv)",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "(1850 To 2800)RPM",
+          "source_row": 20,
+          "model": "Nexon (GSL/Curvv)",
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_max_residual_unbalance_s201_s215_gsl_dsl_w153",
+          "serial_no": "12",
+          "item": "Fan Motor  Balancing",
+          "question": "Max.Residual unbalance - S201/S215 GSL/DSL\nW153",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "30gmm (194 mg) Max",
+          "source_row": 21,
+          "model": "S201/S215 GSL/DSL\nW153",
+          "answer_hint": "Text",
+          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_21_col_8_4.jpeg"
+        },
+        {
+          "id": "activity_max_residual_unbalance_nexon_gsl_curvv",
+          "serial_no": "13",
+          "item": "Fan Motor  Balancing",
+          "question": "Max.Residual unbalance - NEXON GSL/CURVV",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "specified_value": "\u226430 gmm (194 mg)",
+          "source_row": 22,
+          "model": "NEXON GSL/CURVV",
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_max_residual_unbalance",
+          "serial_no": "A) Condition for First Piece Inspection :-\n1] At Start of shift 2] End of shift or Model 3] Model &/or Set up change\n4] Pokayoke Failure, corrected & production resumed \n5] If poka yoke bypassed and production continued as per alternate poka yoke bypass document  \n6] More than 4 hour Planned shut down \n7) During Abnormal Situations (7a-Emergency Alarm / 7b-Power Failure / 7c-Machine or Tool Breakdown - more than 45 mins / 7d-Inspection Guage or Instrument breakdown or fallen down)\nB) Reactivity Rule :- If any NC is found inform to CC/ Shift Incharge , Initiate actions for correction  & After closure of NC treat the shift as a fresh shift , Start checking from the begining of the check points in the next column.\nC) Guidline for supervisor approvals: Superviser need to do tick mark( \u221a) after verification heighligted ponts.",
+          "item": "Fan Motor  Balancing",
+          "question": "Max.Residual unbalance",
+          "answer_type": "Text",
+          "input_type": "text",
+          "options": [],
+          "required": true,
+          "source_row": 23,
+          "measurement_method": "Final Status",
+          "answer_hint": "Text"
+        },
+        {
+          "id": "activity_max_residual_unbalance_2",
+          "serial_no": "15",
+          "item": "Fan Motor  Balancing",
+          "question": "Max.Residual unbalance",
+          "answer_type": "Timestamp",
+          "input_type": "datetime-local",
+          "options": [],
+          "required": true,
+          "source_row": 26,
+          "measurement_method": "Time",
+          "answer_hint": "Timestamp"
+        }
+      ]
+    }
+  ],
+  "closing_fields": [],
+  "notes": []
+}

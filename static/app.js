@@ -18,6 +18,16 @@ function $all(selector, root = document) {
   return [...root.querySelectorAll(selector)];
 }
 
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
 function showMessage(target, message, type = "success") {
   if (!target) return;
   target.className = `notice notice-${type}`;
@@ -171,7 +181,7 @@ function setupOperatorPage() {
                   <div><strong>Description:</strong> ${item.description || "Checklist ready to fill"}</div>
                 </div>
                 <div class="card-actions">
-                  <a class="btn btn-primary" href="/forms/${item.slug}">Open Form</a>
+                  <a class="btn btn-primary" href="/checklist/${item.id || item.slug}">Open Form</a>
                 </div>
               </article>
             `).join("")}
@@ -456,6 +466,7 @@ function buildSectionTable(section, initialValues) {
 
   const table = document.createElement("table");
   table.className = "sheet-table";
+  const hasVisuals = (section.items || []).some((item) => item.visual_path || item.visual_text);
 
   const thead = document.createElement("thead");
   thead.innerHTML = `
@@ -464,6 +475,8 @@ function buildSectionTable(section, initialValues) {
       <th>Item</th>
       <th>Check Point</th>
       <th>Reference</th>
+      ${hasVisuals ? "<th>Visual</th>" : ""}
+      ${hasVisuals ? "<th>Method</th>" : ""}
       <th>Answer</th>
     </tr>
   `;
@@ -474,11 +487,16 @@ function buildSectionTable(section, initialValues) {
   section.items.forEach((item, index) => {
     const row = document.createElement("tr");
     row.dataset.fieldId = item.id;
+    const visualHtml = item.visual_path
+      ? `<img class="visual-cell-image" src="${escapeHtml(item.visual_path)}" alt="${escapeHtml(item.question || item.label || "Visual reference")}">`
+      : escapeHtml(item.visual_text || "-");
     row.innerHTML = `
-      <td>${item.serial_no || index + 1}</td>
-      <td>${item.item || "-"}</td>
-      <td>${item.label || item.question || "-"}</td>
-      <td>${item.specified_value || item.reference || "-"}</td>
+      <td>${escapeHtml(item.serial_no || index + 1)}</td>
+      <td>${escapeHtml(item.item || "-")}</td>
+      <td>${escapeHtml(item.label || item.question || "-")}</td>
+      <td>${escapeHtml(item.specified_value || item.reference || "-")}</td>
+      ${hasVisuals ? `<td class="visual-cell">${visualHtml}</td>` : ""}
+      ${hasVisuals ? `<td>${escapeHtml(item.measurement_method || "-")}</td>` : ""}
       <td></td>
     `;
 

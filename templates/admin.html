@@ -407,7 +407,28 @@
     printWindow.print();
   }
 
-  loadAll();
+  async function loadManifestTemplates() {
+    try {
+      const res = await fetch(`${API}/api/checklists`, { credentials: 'include' });
+      if (!res.ok) return;
+      const manifest = await res.json();
+      const cats = new Set(manifest.map(item => item.category || 'General Checklist'));
+
+      document.getElementById('stat-templates').textContent = manifest.length;
+      document.getElementById('stat-categories').textContent = cats.size;
+      document.getElementById('templates-grid').innerHTML = manifest.map(item => `
+        <div class="manifest-card">
+          <div class="manifest-slug">${item.id || item.slug}</div>
+          <div class="manifest-title">${item.title}</div>
+          <div class="manifest-cat">${item.category || 'General Checklist'}</div>
+        </div>`).join('');
+    } catch (e) {
+      document.getElementById('templates-grid').innerHTML =
+        `<div style="color:#dc2626;padding:20px;">Failed to load manifest templates.</div>`;
+    }
+  }
+
+  loadAll().then(loadManifestTemplates);
 </script>
 </body>
 </html>

@@ -147,7 +147,7 @@
     const container = document.getElementById('checklists-container');
     try {
       const [manifestRes, subsRes] = await Promise.all([
-        fetch('/api/manifest', { credentials: 'include' }),
+        fetch('/api/checklists', { credentials: 'include' }),
         fetch('/api/my-submissions', { credentials: 'include' })
       ]);
       if (manifestRes.status === 401) { window.location.href = '/login'; return; }
@@ -174,7 +174,7 @@
 
       const ALL_SHIFTS = ['A', 'B', 'C'];
       const assigned = user?.assigned_checklists || [];
-      const checklists = assigned.length ? allChecklists.filter(c => assigned.includes(c.slug)) : [];
+      const checklists = assigned.length ? allChecklists.filter(c => assigned.includes(c.id) || assigned.includes(c.slug)) : [];
 
       if (!checklists.length) {
         container.innerHTML = `<div class="empty-state"><h3>No checklists assigned</h3><p>Contact your administrator.</p></div>`;
@@ -267,7 +267,7 @@
     const sel = document.getElementById(`shift-sel-${slug}`);
     const shift = sel ? sel.value : '';
     // Pass selected shift as query param so the form can pre-fill it
-    window.location.href = `/forms/${slug}?shift=${encodeURIComponent(shift)}`;
+    window.location.href = `/checklist/${slug}?shift=${encodeURIComponent(shift)}`;
   }
 
   // ── My Submissions ──
