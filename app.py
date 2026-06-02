@@ -64,6 +64,8 @@ WORKBOOK_MAP = {
     "4_ep6_final_testing_startup": "4. EP6 FINAL TESTING STARTUP.xlsx",
     "6_balancing": "6. BALANCING.xlsx",
     "8_ep6_firewall_startup": "8. EP6 FIREWALL STARTUP.xlsx",
+    "fan_motor_and_balancing1": "FAN MOTOR AND BALANCING.xlsx",
+    "fms_assembly": "FMS ASSEMBLY.xlsx"
 }
 
 

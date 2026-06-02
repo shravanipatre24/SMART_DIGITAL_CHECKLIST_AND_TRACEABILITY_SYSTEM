@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "model": "23",
+    "shift": "A",
+    "condition": "02",
+    "date": "2026-06-02"
+  },
+  "sections": [
+    {
+      "title": "First and Last Piece Inspection",
+      "items": [
+        {
+          "id": "activity_no_of_motor_all_model",
+          "value": "1",
+          "specified_value": "1 no's as per model",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_no_of_fan_assly_all_model",
+          "value": "1",
+          "specified_value": "1 no's as per model",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_no_of_nut_all_model",
+          "value": "1",
+          "specified_value": "1 no's as per model",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_nut_torque_applied_for_fan_motor_assly",
+          "value": "4.56",
+          "specified_value": "4.5\u00b10.5 Nm (4 to 5Nm)",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_balancing_program_number_name",
+          "value": "5",
+          "specified_value": "",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_use_of_wrong_balancing_weight",
+          "value": "4",
+          "specified_value": "No use of re-used balancing clip",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_balancing_weight",
+          "value": "3",
+          "specified_value": "Use only 280 mg for balancing",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_balancing_weight_2",
+          "value": "5",
+          "specified_value": "Ensure Balancing Weight Shall Not be in loose condition",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_test_rpm_w153",
+          "value": "4",
+          "specified_value": "(2025 To 2475) RPM",
+          "answer_type": "Text",
+          "status": "out_of_bound"
+        },
+        {
+          "id": "activity_test_rpm_s201_s215_gsl_dsl",
+          "value": "5",
+          "specified_value": "(1890 To 2310) RPM",
+          "answer_type": "Text",
+          "status": "out_of_bound"
+        },
+        {
+          "id": "activity_test_rpm_nexon_gsl_curvv",
+          "value": "6",
+          "specified_value": "(1850 To 2800)RPM",
+          "answer_type": "Text",
+          "status": "out_of_bound"
+        },
+        {
+          "id": "activity_max_residual_unbalance_s201_s215_gsl_dsl_w153",
+          "value": "4",
+          "specified_value": "30gmm (194 mg) Max",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_max_residual_unbalance_nexon_gsl_curvv",
+          "value": "1",
+          "specified_value": "\u226430 gmm (194 mg)",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_max_residual_unbalance",
+          "value": "1",
+          "specified_value": "",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_max_residual_unbalance_2",
+          "value": "2026-06-02T21:22",
+          "specified_value": "",
+          "answer_type": "Timestamp",
+          "status": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "set_up_done_by": "operator",
+    "set_up_done_by_oe": "operator (OP2002)",
+    "machine_id": "MACH001",
+    "submit_time": "2026-06-02 21:22:21",
+    "verify_status": "Pending"
+  },
+  "audit": {
+    "employee_id": "OP2002",
+    "machine_id": "MACH001",
+    "shift": "A",
+    "submitted_at": "2026-06-02T21:22:21",
+    "approval_status": "Pending",
+    "approved_by": null,
+    "approved_at": null
+  }
+}

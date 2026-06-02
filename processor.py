@@ -28,7 +28,9 @@ WORKBOOK_MAP = {
     "5_fan_motor_assembly": "5. FAN MOTOR ASSEMBLY.xlsx",
     "6_balancing": "6. BALANCING.xlsx",
     "7_fms": "7. FMS.xlsx",
-    "8_ep6_firewall_startup": "8. EP6 FIREWALL STARTUP.xlsx"
+    "8_ep6_firewall_startup": "8. EP6 FIREWALL STARTUP.xlsx",
+    "fan_motor_and_balancing1": "FAN MOTOR AND BALANCING.xlsx",
+    "fms_assembly": "FMS ASSEMBLY.xlsx"
 
 }
 
@@ -172,7 +174,7 @@ def process_submission_to_excel(relative_json_path):
                                 target_cell.font = Font(name='Times New Roman', size=14, bold=True)
                             else:
                                 target_cell.font = Font(name='Times New Roman', size=12, bold=True)
-                        elif checklist_slug in ["3_module_assly","4_ep6_final_testing_startup","5_fan_motor_assembly","6_balancing","7_fms","8_ep6_firewall_startup"]:
+                        elif checklist_slug in ["3_module_assly","4_ep6_final_testing_startup","5_fan_motor_assembly","6_balancing","7_fms","8_ep6_firewall_startup","fan_motor_and_balancing1"]:
                             if field_id in ["shift", "condition", "date"]:
                                 target_cell.font = Font(name='Times New Roman', size=55, bold=True)
                             elif field_id.startswith("summary_") or field_id in ["set_up_approved_by_cc","set_up_approved_time","set_up_done_by","set_up_done_by_oe"]:
