@@ -493,6 +493,11 @@ th {
   border-collapse: collapse;
 }
 
+.workbook-table {
+  table-layout: fixed;
+  min-width: 1120px;
+}
+
 .sheet-table th,
 .sheet-table td {
   border: 1px solid #e3e8f3;
@@ -505,6 +510,23 @@ th {
 .sheet-table thead th {
   background: #eef3ff;
   color: var(--primary);
+}
+
+.workbook-table th,
+.workbook-table td {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.workbook-table th:first-child,
+.workbook-table td:first-child {
+  width: 72px;
+  text-align: center;
+}
+
+.workbook-table .answer-column,
+.workbook-table td:last-child {
+  width: 190px;
 }
 
 .sheet-table tr.row-alert > th,
@@ -521,7 +543,7 @@ tr.preview-alert > td {
 }
 
 .visual-cell {
-  min-width: 150px;
+  width: 150px;
   text-align: center;
   vertical-align: middle;
 }
@@ -538,7 +560,8 @@ tr.preview-alert > td {
 }
 
 .sheet-input {
-  min-width: 160px;
+  min-width: 150px;
+  width: 100%;
 }
 
 .row-status {

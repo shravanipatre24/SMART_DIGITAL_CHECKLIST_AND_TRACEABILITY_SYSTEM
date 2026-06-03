@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-05-30T21:45:56",
+  "generated_at": "2026-06-04T00:08:57",
   "checklists": [
     {
-      "id": "fan_motor_and_balancing1",
-      "slug": "fan_motor_and_balancing1",
+      "id": "fan_motor_and_balancing",
+      "slug": "fan_motor_and_balancing",
       "category": "1. EP6 FPA - First & last piece inspection report",
       "title": "EP6 Fan Motor Assy & Bal 90 ",
       "machine_type": "EP6 Fan Motor Assy & Bal 90 ",
-      "json_path": "data/checklists/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing1.json",
-      "unfilled_path": "data/unfilled/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing1.json",
-      "excel_template": "workbooks/1. EP6 FPA - First & last piece inspection report/FAN MOTOR AND BALANCING1.xlsx",
-      "source_workbook": "FAN MOTOR AND BALANCING1.xlsx",
+      "json_path": "data/checklists/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing.json",
+      "unfilled_path": "data/unfilled/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing.json",
+      "excel_template": "workbooks/1. EP6 FPA - First & last piece inspection report/FAN MOTOR AND BALANCING.xlsx",
+      "source_workbook": "FAN MOTOR AND BALANCING.xlsx",
       "template": "dynamic_form.html",
       "flask_template": "form.html",
-      "form_path": "/checklist/fan_motor_and_balancing1",
+      "form_path": "/checklist/fan_motor_and_balancing",
       "active": true,
-      "schema_path": "data/checklists/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing1.json",
-      "template_path": "data/unfilled/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing1.json"
+      "schema_path": "data/checklists/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing.json",
+      "template_path": "data/unfilled/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing.json"
     },
     {
       "id": "fms_assembly",

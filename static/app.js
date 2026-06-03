@@ -64,10 +64,27 @@ function getItemStatus(item, value) {
     return "not_ok";
   }
 
+  const rule = item.validation_rule || {};
+  const numericValue = Number.parseFloat(String(value).replace(/,/g, ""));
+  if (rule.type === "range" && Number.isFinite(numericValue)) {
+    return numericValue < Number(rule.min) || numericValue > Number(rule.max) ? "out_of_bound" : "";
+  }
+  if (rule.type === "min" && Number.isFinite(numericValue)) {
+    return numericValue < Number(rule.min) ? "out_of_bound" : "";
+  }
+  if (rule.type === "max" && Number.isFinite(numericValue)) {
+    return numericValue > Number(rule.max) ? "out_of_bound" : "";
+  }
+  if (rule.type === "exact_number" && Number.isFinite(numericValue)) {
+    return numericValue !== Number(rule.value) ? "invalid_value" : "";
+  }
+  if (rule.type === "exact_text" && normalizedValue !== normalizeStatusText(rule.value)) {
+    return "invalid_value";
+  }
+
   const range = parseNumericRange(item.specified_value || item.reference || "");
   if (!range) return "";
 
-  const numericValue = Number.parseFloat(String(value).replace(/,/g, ""));
   if (!Number.isFinite(numericValue)) return "";
   return numericValue < range.min || numericValue > range.max ? "out_of_bound" : "";
 }
@@ -75,6 +92,7 @@ function getItemStatus(item, value) {
 function getStatusMessage(status) {
   if (status === "not_ok") return "Not OK";
   if (status === "out_of_bound") return "Out of bounds";
+  if (status === "invalid_value") return "Invalid value";
   return "";
 }
 
@@ -461,6 +479,10 @@ function buildSheetFieldTable(title, fields, initialValues, groupName) {
 }
 
 function buildSectionTable(section, initialValues) {
+  if (section.table_columns && section.table_columns.length) {
+    return buildWorkbookSectionTable(section, initialValues);
+  }
+
   const wrapper = document.createElement("div");
   wrapper.className = "sheet-table-wrap";
 
@@ -522,6 +544,73 @@ function buildSectionTable(section, initialValues) {
     answerCell.appendChild(input);
     answerCell.appendChild(status);
     updateRowStatus();
+
+    tbody.appendChild(row);
+  });
+
+  table.appendChild(tbody);
+  wrapper.appendChild(table);
+  return wrapper;
+}
+
+function buildWorkbookSectionTable(section, initialValues) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "sheet-table-wrap";
+
+  const table = document.createElement("table");
+  table.className = "sheet-table workbook-table";
+
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+  section.table_columns.forEach((column) => {
+    const th = document.createElement("th");
+    th.textContent = column.label || column.key;
+    if (column.type === "input") th.className = "answer-column";
+    headerRow.appendChild(th);
+  });
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  (section.items || []).forEach((item, index) => {
+    const row = document.createElement("tr");
+    row.dataset.fieldId = item.id;
+
+    section.table_columns.forEach((column) => {
+      const td = document.createElement("td");
+      const values = item.display_values || {};
+      if (column.type === "input") {
+        const input = createInput(item, initialValues[item.id] || "");
+        input.dataset.group = section.title;
+        input.dataset.fieldId = item.id;
+        input.dataset.specifiedValue = item.specified_value || item.reference || "";
+        input.dataset.answerType = item.answer_type || "";
+        input.classList.add("sheet-input");
+        const status = document.createElement("div");
+        status.className = "row-status";
+
+        function updateRowStatus() {
+          const currentStatus = getItemStatus(item, input.value);
+          row.classList.toggle("row-alert", !!currentStatus);
+          row.dataset.status = currentStatus;
+          status.textContent = getStatusMessage(currentStatus);
+        }
+
+        input.addEventListener("input", updateRowStatus);
+        input.addEventListener("change", updateRowStatus);
+        td.appendChild(input);
+        td.appendChild(status);
+        updateRowStatus();
+      } else if (column.type === "visual" && item.visual_path) {
+        td.className = "visual-cell";
+        td.innerHTML = `<img class="visual-cell-image" src="${escapeHtml(item.visual_path)}" alt="${escapeHtml(item.question || "Visual reference")}">`;
+      } else {
+        const hasDisplayValue = Object.prototype.hasOwnProperty.call(values, column.key);
+        const displayValue = hasDisplayValue ? values[column.key] : item[column.key];
+        td.textContent = displayValue || (hasDisplayValue ? "" : "-");
+      }
+      row.appendChild(td);
+    });
 
     tbody.appendChild(row);
   });

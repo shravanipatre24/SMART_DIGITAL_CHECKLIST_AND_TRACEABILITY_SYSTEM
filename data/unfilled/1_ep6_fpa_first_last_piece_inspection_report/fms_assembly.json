@@ -40,7 +40,7 @@
         },
         {
           "id": "activity_s201_s215_gsl_dsl",
-          "serial_no": "4",
+          "serial_no": "1",
           "item": "Fan should not touch to shroud",
           "question": "S201/S215 GSL/DSL",
           "answer_type": "Text",
@@ -72,7 +72,7 @@
         },
         {
           "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curvv_4",
-          "serial_no": "8",
+          "serial_no": "7",
           "item": "Screw For Resistor",
           "question": "S201/S215 GSL/DSL /W153/ALTROZ/Nexon (GSL/Curvv)",
           "answer_type": "Text",
@@ -93,25 +93,14 @@
           "question": "As per Models",
           "answer_type": "Text",
           "value": ""
-        },
-        {
-          "id": "activity_as_per_models_2",
-          "serial_no": "A) Condition for First Piece Inspection :-\n1] At Start of shift 2] End of shift or Model 3] Model &/or Set up change\n4] Pokayoke Failure, corrected & production resumed \n5] If poka yoke bypassed and production continued as per alternate poka yoke bypass document  \n6] More than 4 hour Planned shut down \n7) During Abnormal Situations (7a-Emergency Alarm / 7b-Power Failure / 7c-Machine or Tool Breakdown - more than 45 mins / 7d-Inspection Guage or Instrument breakdown or fallen down)\nB) Reactivity Rule :- If any NC is found inform to CC/ Shift Incharge , Initiate actions for correction  & After closure of NC treat the shift as a fresh shift , Start checking from the begining of the check points in the next column.\nC) Guideline for Supervisor's Approval: Supervisor need to do tick mark ( \u221a ) after verification of highlighted points.",
-          "item": "Presence of Barcode",
-          "question": "As per Models",
-          "answer_type": "Text",
-          "value": ""
-        },
-        {
-          "id": "activity_as_per_models_3",
-          "serial_no": "12",
-          "item": "Presence of Barcode",
-          "question": "As per Models",
-          "answer_type": "Timestamp",
-          "value": ""
         }
       ]
     }
   ],
-  "summary": {}
+  "summary": {
+    "summary_final_status": "",
+    "summary_checked_by_oe": "",
+    "summary_approved_by_cc": "",
+    "summary_time": ""
+  }
 }
