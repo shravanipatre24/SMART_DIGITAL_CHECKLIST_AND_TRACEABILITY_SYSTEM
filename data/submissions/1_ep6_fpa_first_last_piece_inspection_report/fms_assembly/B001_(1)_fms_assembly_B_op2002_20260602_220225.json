@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "model": "2",
+    "shift": "B",
+    "condition": "02",
+    "date": "2026-06-02"
+  },
+  "sections": [
+    {
+      "title": "First and Last Piece Inspection",
+      "items": [
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curvv",
+          "value": "23",
+          "specified_value": "1",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curvv_2",
+          "value": "44",
+          "specified_value": "1",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_for_all_model",
+          "value": "5",
+          "specified_value": "Ensure motor should be as per model (Ref. motor part no. Matrix)",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl",
+          "value": "5",
+          "specified_value": "Fan to Shroud Gap inspection by 2.7mm filler guage\n3 part-Start of the shift\n3 part-End of the shift",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curve",
+          "value": "5",
+          "specified_value": "3",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curvv_3",
+          "value": "5",
+          "specified_value": "2.6\u00b10.4Nm\n( 2.2 To 3.0 ) Nm\n\n4.5\u00b10.5Nm",
+          "answer_type": "Text",
+          "status": "out_of_bound"
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153",
+          "value": "5",
+          "specified_value": "1",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curvv_4",
+          "value": "5",
+          "specified_value": "1",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_s201_s215_gsl_dsl_w153_altroz_nexon_gsl_curvv_5",
+          "value": "5",
+          "specified_value": "1.5\u00b10.3Nm\n( 1.2 To 1.8) Nm",
+          "answer_type": "Text",
+          "status": "out_of_bound"
+        },
+        {
+          "id": "activity_as_per_models",
+          "value": "5",
+          "specified_value": "1",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_as_per_models_2",
+          "value": "5",
+          "specified_value": "",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_as_per_models_3",
+          "value": "2026-06-02T22:02",
+          "specified_value": "",
+          "answer_type": "Timestamp",
+          "status": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "set_up_done_by": "OP2002",
+    "set_up_done_by_oe": "OP2002 (OP2002)",
+    "machine_id": "MACH001",
+    "submit_time": "2026-06-02 22:02:25",
+    "verify_status": "Pending"
+  },
+  "audit": {
+    "employee_id": "OP2002",
+    "machine_id": "MACH001",
+    "shift": "B",
+    "submitted_at": "2026-06-02T22:02:25",
+    "approval_status": "Pending",
+    "approved_by": null,
+    "approved_at": null
+  }
+}
