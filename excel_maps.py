@@ -597,6 +597,7 @@ FMS_ASSEMBLY_90_ROW_MAP = {
 # 3. MASTER REGISTRY
 # ---------------------------------------------------------
 
+
 CHECKLIST_REGISTRY = {
     "fms": {
         "rows": FS_ROW_MAP,
@@ -662,7 +663,6 @@ CHECKLIST_REGISTRY = {
         "rows": FMS_ASSEMBLY_90_ROW_MAP,
         "cols": FMS_ASSEMBLY_90_COL_MAP
     }
-
 }
 
 

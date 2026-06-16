@@ -305,11 +305,13 @@ const OPERATOR_NAME_IDS = new Set([
   "set_up_done_by_oe",
   "summary_shift_start_up_check_list_name_sign_of_person_attending",
   "summary_end_of_shift_check_points_name_sign_of_person_attending",
+  "summary_checked_by_oe",   // FPA — checked by operator
 ]);
 const SUPERVISOR_NAME_IDS = new Set([
   "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator",
   "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator",
   "set_up_approved_by_cc",
+  "summary_approved_by_cc",  // FPA — approved by supervisor/CC
 ]);
 
 // ── Date/time helpers ──

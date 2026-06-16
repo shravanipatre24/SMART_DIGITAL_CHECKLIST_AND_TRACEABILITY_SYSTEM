@@ -25,6 +25,10 @@ Thumbs.db
 # Generated Excel files (active data)
 data/active/*.xlsx
 data/active/~$*
+data/active/A38B4A00
+
+# Submission data (runtime data, not source)
+data/submissions/
 
 # Temp files
 tempCodeRunnerFile.py

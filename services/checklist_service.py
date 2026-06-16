@@ -289,6 +289,7 @@ class ChecklistService:
             "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator",
             "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator",
             "set_up_approved_by_cc", "set_up_approved_time",
+            "summary_approved_by_cc",  # FPA — filled by supervisor on approval
         }
         for idx, section in enumerate(sections):
             if not isinstance(section, dict):

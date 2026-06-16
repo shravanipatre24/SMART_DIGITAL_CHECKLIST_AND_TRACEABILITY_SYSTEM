@@ -30,8 +30,7 @@ WORKBOOK_MAP = {
     "7_fms": "7. FMS.xlsx",
     "8_ep6_firewall_startup": "8. EP6 FIREWALL STARTUP.xlsx",
     "fan_motor_and_balancing1": "FAN MOTOR AND BALANCING.xlsx",
-    "fms_assembly": "FMS ASSEMBLY.xlsx"
-
+    "fms_assembly": "FMS ASSEMBLY.xlsx",
 }
 
 
@@ -143,7 +142,6 @@ def process_submission_to_excel(relative_json_path):
                             row_num = cell_address[1:]
                             val_up = display_val.upper()
                             
-                            # Determine offset within the 4-column block (EFGH or IJKL etc.)
                             if "LH" in val_up:
                                 offset = 0 if "OK" in val_up and "NOT" not in val_up else 1
                             elif "RH" in val_up:
@@ -165,29 +163,9 @@ def process_submission_to_excel(relative_json_path):
                                     target_cell = ws.cell(merged_range.min_row, merged_range.min_col)
                                     break
                         
+                        # Write value — let the Excel template's own cell formatting handle font/size
                         target_cell.value = display_val
                         target_cell.alignment = Alignment(horizontal='center', vertical='center')
-
-                        # --- DYNAMIC STYLING ---
-                        if checklist_slug in ["1_ep6_crimping_startup", "1b_clinching", "2_dlt"]:
-                            if field_id in ["shift", "condition", "date"]:
-                                target_cell.font = Font(name='Times New Roman', size=14, bold=True)
-                            else:
-                                target_cell.font = Font(name='Times New Roman', size=12, bold=True)
-                        elif checklist_slug in ["3_module_assly","4_ep6_final_testing_startup","5_fan_motor_assembly","6_balancing","7_fms","8_ep6_firewall_startup","fan_motor_and_balancing1"]:
-                            if field_id in ["shift", "condition", "date"]:
-                                target_cell.font = Font(name='Times New Roman', size=55, bold=True)
-                            elif field_id.startswith("summary_") or field_id in ["set_up_approved_by_cc","set_up_approved_time","set_up_done_by","set_up_done_by_oe"]:
-                                target_cell.font = Font(name='Times New Roman', size=11)
-                            else:
-                                target_cell.font = Font(name='Times New Roman', size=55, bold=True)
-                        elif checklist_slug in ["wheel_crimping"]:
-                            if field_id in ["shift", "condition", "date"]:
-                                target_cell.font = Font(name='Times New Roman', size=7, bold=True)
-                            else:
-                                target_cell.font = Font(name='Times New Roman', size=5, bold=True)
-                        else:
-                            target_cell.font = Font(name='Times New Roman', size=11)
 
                     except Exception as e:
                         print(f"Mapping Error for {field_id}: {e}")
@@ -240,10 +218,18 @@ def add_supervisor_approval(batch_id, sequence, approver_name, checklist_slug, t
         "fms", "fan_motor_assembly_balancing", "leak_testing",
         "wheel_crimping", "module_assembly_testing",
     }
+    FPA_SLUGS = {
+        "fan_motor_and_balancing", "fan_motor_and_balancing1",
+        "fms_assembly",
+    }
     if checklist_slug in SETUP_SLUGS:
         approvals = {
             "set_up_approved_by_cc": approver_name,
             "set_up_approved_time":  approval_time,
+        }
+    elif checklist_slug in FPA_SLUGS:
+        approvals = {
+            "summary_approved_by_cc": approver_name,
         }
     else:
         # Shift-start / end-of-shift checklists — write to both startup and

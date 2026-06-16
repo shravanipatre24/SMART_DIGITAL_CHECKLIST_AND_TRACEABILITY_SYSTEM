@@ -65,7 +65,7 @@ WORKBOOK_MAP = {
     "6_balancing": "6. BALANCING.xlsx",
     "8_ep6_firewall_startup": "8. EP6 FIREWALL STARTUP.xlsx",
     "fan_motor_and_balancing1": "FAN MOTOR AND BALANCING.xlsx",
-    "fms_assembly": "FMS ASSEMBLY.xlsx"
+    "fms_assembly": "FMS ASSEMBLY.xlsx",
 }
 
 
@@ -270,6 +270,7 @@ def _update_submission_file_status(submission, action, reviewer, reason, reviewe
         data["summary"]["rejection_reason"] = reason
     if action == "approve":
         data["summary"]["set_up_approved_by_cc"] = reviewer
+        data["summary"]["summary_approved_by_cc"] = reviewer   # FPA checklists
         data["summary"]["set_up_approved_time"]  = approved_at_str
 
     # ── audit block (structured, server-only) ──
@@ -282,6 +283,81 @@ def _update_submission_file_status(submission, action, reviewer, reason, reviewe
         data["audit"]["rejection_reason"] = reason
 
     filepath.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def _patch_workbook_map(py_file, slug, xlsx_filename):
+    """Add slug→xlsx_filename entry to WORKBOOK_MAP dict in a Python source file."""
+    from pathlib import Path
+    text = Path(py_file).read_text(encoding="utf-8")
+    entry = f'    "{slug}": "{xlsx_filename}",'
+    # Check if already present
+    if f'"{slug}"' in text:
+        return  # already registered
+    # Find the closing brace of WORKBOOK_MAP
+    # Look for the pattern: last line before the closing }
+    import re as _re
+    # Insert before the closing } of WORKBOOK_MAP
+    pattern = r'(WORKBOOK_MAP\s*=\s*\{[^}]*?)(^\s*\})'
+    match = _re.search(pattern, text, _re.MULTILINE | _re.DOTALL)
+    if match:
+        new_text = text[:match.end(1)] + f"\n{entry}\n" + text[match.start(2):]
+        Path(py_file).write_text(new_text, encoding="utf-8")
+
+
+def _patch_excel_maps(excel_maps_file, slug, col_map, row_map):
+    """Append a new CHECKLIST_REGISTRY entry to excel_maps.py."""
+    from pathlib import Path
+    text = Path(excel_maps_file).read_text(encoding="utf-8")
+    if f'"{slug}"' in text:
+        return  # already present
+    # Build Python dict literals
+    col_lines = "\n".join(f'    "{k}": "{v}",' for k, v in sorted(col_map.items(), key=lambda x: int(x[0])))
+    row_lines = "\n".join(f'    "{k}": {v},' for k, v in row_map.items())
+    addition = f'''
+# Auto-registered: {slug}
+{slug.upper()}_COL_MAP = {{
+{col_lines}
+}}
+{slug.upper()}_ROW_MAP = {{
+{row_lines}
+}}
+'''
+    # Add to CHECKLIST_REGISTRY before the closing brace
+    registry_entry = f'''    "{slug}": {{
+        "rows": {slug.upper()}_ROW_MAP,
+        "cols": {slug.upper()}_COL_MAP,
+    }},'''
+
+    import re as _re
+    # Find last } of CHECKLIST_REGISTRY
+    match = _re.search(r'(CHECKLIST_REGISTRY\s*=\s*\{.*?)(^\})', text, _re.MULTILINE | _re.DOTALL)
+    if match:
+        new_text = (
+            text[:match.start()]
+            + addition
+            + text[match.start():match.end(1)]
+            + f"\n{registry_entry}\n"
+            + text[match.start(2):]
+        )
+        Path(excel_maps_file).write_text(new_text, encoding="utf-8")
+
+
+def _patch_processor_styling(processor_file, slug, checklist_type, font_size=12):
+    """
+    Add the new slug to the appropriate styling branch in processor.py write_to_excel.
+    'setup' checklists → no extra handling (fallback size=11 is fine)
+    'shift' checklists → add to the size=55 group or a custom size group
+    """
+    from pathlib import Path
+    text = Path(processor_file).read_text(encoding="utf-8")
+
+    if checklist_type == "shift" and font_size == 55:
+        # Add slug to the existing size=55 shift checklist group
+        old = '"8_ep6_firewall_startup"'
+        new = f'"8_ep6_firewall_startup", "{slug}"'
+        if old in text and slug not in text:
+            Path(processor_file).write_text(text.replace(old, new, 1), encoding="utf-8")
+    # For other font sizes we leave the fallback (size=11) which is correct
 
 
 def register_routes(app, bcrypt):
@@ -862,6 +938,240 @@ def register_routes(app, bcrypt):
         except Exception as e:
             logger.error(f"Delete user error: {e}")
             return jsonify({"error": "Failed to delete user"}), 500
+
+    # ============ CHECKLIST UPLOAD / REGISTRATION APIs ============
+
+    @app.route("/api/admin/upload-checklist", methods=["POST"])
+    @login_required
+    @role_required("Admin")
+    def upload_checklist():
+        """
+        Upload a new Excel checklist template and register it system-wide.
+
+        Form fields:
+          file        — .xlsx upload
+          slug        — unique identifier e.g. "new_machine_startup"
+          title       — human-readable title
+          category    — e.g. "3. EP6 START & End of shift checklist"
+          machine_type — e.g. "New Machine"
+          col_map     — JSON string: {"1":"E","2":"F",...}
+          row_map     — JSON string: {"shift":3,"date":5,"activity_01":7,...}
+          checklist_type — "setup" | "shift"  (controls font/approval logic)
+        """
+        import re as _re
+        from pathlib import Path
+        from datetime import datetime as _dt
+
+        # ── Validate inputs ──────────────────────────────────────────────
+        if "file" not in request.files:
+            return jsonify({"error": "No file uploaded"}), 400
+        xlsx_file = request.files["file"]
+        if not xlsx_file.filename.endswith(".xlsx"):
+            return jsonify({"error": "Only .xlsx files are accepted"}), 400
+
+        slug         = request.form.get("slug", "").strip().lower()
+        title        = request.form.get("title", "").strip()
+        category     = request.form.get("category", "General Checklist").strip()
+        machine_type = request.form.get("machine_type", title).strip()
+        col_map_raw  = request.form.get("col_map", "{}").strip()
+        row_map_raw  = request.form.get("row_map", "{}").strip()
+        checklist_type = request.form.get("checklist_type", "shift").strip()  # "setup" | "shift"
+        font_size_str  = request.form.get("font_size", "12").strip()
+
+        if not slug:
+            return jsonify({"error": "slug is required"}), 400
+        if not _re.match(r'^[a-z0-9_]+$', slug):
+            return jsonify({"error": "slug must be lowercase letters, numbers and underscores only"}), 400
+        if not title:
+            return jsonify({"error": "title is required"}), 400
+
+        try:
+            col_map = json.loads(col_map_raw)
+            row_map = {k: int(v) for k, v in json.loads(row_map_raw).items()}
+        except (json.JSONDecodeError, ValueError) as e:
+            return jsonify({"error": f"Invalid col_map or row_map JSON: {e}"}), 400
+
+        try:
+            font_size = int(font_size_str)
+        except ValueError:
+            font_size = 12
+
+        base_dir   = Path(app.config.get("BASE_DIR", "."))
+        schema_dir = Path(app.config.get("SCHEMA_DIR",  "data/checklists"))
+        unfilled_dir = base_dir / "data" / "unfilled"
+        workbooks_dir = base_dir / "workbooks"
+
+        # ── Derive category folder slug ───────────────────────────────────
+        cat_slug = _re.sub(r'[^a-z0-9]+', '_', category.lower()).strip('_')
+
+        # ── Save xlsx to workbooks/<category>/<filename> ──────────────────
+        xlsx_filename = xlsx_file.filename
+        workbook_category_dir = workbooks_dir / category
+        workbook_category_dir.mkdir(parents=True, exist_ok=True)
+        xlsx_dest = workbook_category_dir / xlsx_filename
+        xlsx_file.save(str(xlsx_dest))
+
+        # Also copy to data/checklists/ so processor can find it as template
+        checklists_xlsx_dest = schema_dir / xlsx_filename
+        import shutil as _shutil
+        _shutil.copy(str(xlsx_dest), str(checklists_xlsx_dest))
+
+        # ── Try to auto-parse the Excel via generate_checklists ───────────
+        schema_json = None
+        try:
+            import generate_checklists as _gc
+            schema_json = _gc.parse_checklist(str(xlsx_dest))
+        except Exception as e:
+            logger.warning(f"Auto-parse from generate_checklists failed: {e}. Building minimal schema.")
+
+        # ── Build schema JSON (merge auto-parsed with user-supplied meta) ─
+        if schema_json is None:
+            schema_json = {}
+
+        schema_json.update({
+            "slug":           slug,
+            "title":          title,
+            "category":       category,
+            "machine_type":   machine_type,
+            "source_workbook": xlsx_filename,
+        })
+        if "metadata_fields" not in schema_json:
+            # Provide sensible defaults based on checklist type
+            if checklist_type == "setup":
+                schema_json["metadata_fields"] = [
+                    {"id":"date","label":"Date","answer_type":"Date","input_type":"date","required":True},
+                    {"id":"condition","label":"Condition","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"model_change_from","label":"Model Change From","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"model_to","label":"Model To","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"shift","label":"Shift","answer_type":"A/B/C","input_type":"select","required":True,"options":["","A","B","C"]},
+                ]
+                schema_json.setdefault("closing_fields", [
+                    {"id":"set_up_start_time","label":"SET UP START TIME","answer_type":"Timestamp","input_type":"datetime-local","required":True},
+                    {"id":"set_up_end_time","label":"SET UP END TIME","answer_type":"Timestamp","input_type":"datetime-local","required":True},
+                    {"id":"total_set_up_time","label":"TOTAL SET UP TIME","answer_type":"Hours","input_type":"number","required":True},
+                    {"id":"set_up_done_by","label":"SET UP DONE BY","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"set_up_approved_time","label":"SET UP APPROVED TIME","answer_type":"Timestamp","input_type":"datetime-local","required":True},
+                ])
+            else:  # shift
+                schema_json["metadata_fields"] = [
+                    {"id":"shift","label":"Shift","answer_type":"A/B/C","input_type":"select","required":True,"options":["","A","B","C"]},
+                    {"id":"condition","label":"Condition","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"date","label":"Date","answer_type":"Date","input_type":"date","required":True},
+                ]
+                schema_json.setdefault("closing_fields", [
+                    {"id":"summary_shift_start_up_check_list_name_sign_of_person_attending","label":"Startup — Name & Sign of Person Attending","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator","label":"Startup — Name & Sign of Approving Cell Coordinator","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"summary_end_of_shift_check_points_name_sign_of_person_attending","label":"End of Shift — Name & Sign of Person Attending","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator","label":"End of Shift — Name & Sign of Approving Cell Coordinator","answer_type":"Text","input_type":"text","required":True},
+                ])
+
+        schema_json.setdefault("sections", [])
+        schema_json.setdefault("notes", [])
+
+        # ── Write schema JSON ─────────────────────────────────────────────
+        schema_category_dir = schema_dir / cat_slug
+        schema_category_dir.mkdir(parents=True, exist_ok=True)
+        schema_path = schema_category_dir / f"{slug}.json"
+        schema_path.write_text(json.dumps(schema_json, indent=2), encoding="utf-8")
+
+        # ── Write unfilled template JSON ──────────────────────────────────
+        unfilled_category_dir = unfilled_dir / cat_slug
+        unfilled_category_dir.mkdir(parents=True, exist_ok=True)
+        unfilled_path = unfilled_category_dir / f"{slug}.json"
+        unfilled = {
+            "metadata": {f["id"]: "" for f in schema_json.get("metadata_fields", [])},
+            "sections": [
+                {"title": s["title"], "items": [{**item, "value": ""} for item in s.get("items", [])]}
+                for s in schema_json.get("sections", [])
+            ],
+            "summary": {f["id"]: "" for f in schema_json.get("closing_fields", [])},
+        }
+        unfilled_path.write_text(json.dumps(unfilled, indent=2), encoding="utf-8")
+
+        # ── Register in manifest ──────────────────────────────────────────
+        rel_schema   = f"data/checklists/{cat_slug}/{slug}.json"
+        rel_unfilled = f"data/unfilled/{cat_slug}/{slug}.json"
+        rel_workbook = f"workbooks/{category}/{xlsx_filename}"
+
+        manifest_entry = {
+            "id":              slug,
+            "slug":            slug,
+            "title":           title,
+            "category":        category,
+            "machine_type":    machine_type,
+            "source_workbook": xlsx_filename,
+            "json_path":       rel_schema,
+            "unfilled_path":   rel_unfilled,
+            "schema_path":     rel_schema,
+            "template_path":   rel_unfilled,
+            "excel_template":  rel_workbook,
+            "template":        "dynamic_form.html",
+            "flask_template":  "form.html",
+            "form_path":       f"/forms/{slug}",
+            "active":          True,
+        }
+        app.checklist_service.register_checklist(manifest_entry)
+        app.checklist_service.invalidate_cache()
+
+        # ── Patch WORKBOOK_MAP in processor.py ───────────────────────────
+        try:
+            _patch_workbook_map(base_dir / "processor.py", slug, xlsx_filename)
+        except Exception as e:
+            logger.warning(f"Could not patch processor.py WORKBOOK_MAP: {e}")
+
+        # ── Patch WORKBOOK_MAP in app.py ──────────────────────────────────
+        try:
+            _patch_workbook_map(base_dir / "app.py", slug, xlsx_filename)
+        except Exception as e:
+            logger.warning(f"Could not patch app.py WORKBOOK_MAP: {e}")
+
+        # ── Patch excel_maps.py CHECKLIST_REGISTRY ───────────────────────
+        if col_map and row_map:
+            try:
+                _patch_excel_maps(base_dir / "excel_maps.py", slug, col_map, row_map)
+                # Also register in runtime CHECKLIST_REGISTRY
+                from excel_maps import CHECKLIST_REGISTRY
+                CHECKLIST_REGISTRY[slug] = {"rows": row_map, "cols": col_map}
+            except Exception as e:
+                logger.warning(f"Could not patch excel_maps.py: {e}")
+
+        # ── Store font_size and checklist_type hints ──────────────────────
+        try:
+            _patch_processor_styling(base_dir / "processor.py", slug, checklist_type, font_size)
+        except Exception as e:
+            logger.warning(f"Could not patch processor.py styling: {e}")
+
+        # ── Reload WORKBOOK_MAP in running app ────────────────────────────
+        app.config["WORKBOOK_MAP"][slug] = xlsx_filename
+        if processor_module:
+            processor_module.WORKBOOK_MAP[slug] = xlsx_filename
+
+        return jsonify({
+            "message": f"Checklist '{title}' registered successfully.",
+            "slug":           slug,
+            "schema_path":    rel_schema,
+            "unfilled_path":  rel_unfilled,
+            "workbook_path":  rel_workbook,
+            "excel_map_patched": bool(col_map and row_map),
+            "sections_parsed": len(schema_json.get("sections", [])),
+        })
+
+    @app.route("/api/admin/checklists/<slug>", methods=["DELETE"])
+    @login_required
+    @role_required("Admin")
+    def delete_checklist(slug):
+        """Remove a checklist from the manifest (does not delete files)."""
+        manifest = app.checklist_service.load_manifest(regenerate_on_error=False)
+        before = len(manifest.get("checklists", []))
+        manifest["checklists"] = [
+            c for c in manifest.get("checklists", [])
+            if c.get("id") != slug and c.get("slug") != slug
+        ]
+        if len(manifest["checklists"]) == before:
+            return jsonify({"error": "Checklist not found"}), 404
+        app.checklist_service.save_manifest(manifest)
+        app.checklist_service.invalidate_cache()
+        return jsonify({"message": f"Checklist '{slug}' removed from manifest."})
 
     @app.route("/api/submissions")
     @login_required
