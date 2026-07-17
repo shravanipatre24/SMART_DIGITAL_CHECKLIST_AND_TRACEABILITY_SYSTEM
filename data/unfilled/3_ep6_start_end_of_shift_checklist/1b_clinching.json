@@ -1,7 +1,7 @@
 {
   "checklist_type": "1b_clinching",
   "category": "3. EP6 START & End of shift checklist",
-  "machine_type": "Altroz Clinching",
+  "machine_type": "EP-6 Clinching",
   "title": "FORM:-  START UP & END OF SHIFT CHECKLIST",
   "source_workbook": "1B. CLINCHING.xlsx",
   "metadata": {
@@ -54,7 +54,7 @@
           "serial_no": "5",
           "item": "",
           "question": "Check the line air pressure",
-          "specified_value": "5-7 Bar",
+          "specified_value": "(0.50 TO 0.70) kPa",
           "answer_type": "Text",
           "value": ""
         },
@@ -62,8 +62,8 @@
           "id": "activity_06",
           "serial_no": "6",
           "item": "",
-          "question": "Main hydraulic pressure",
-          "specified_value": "50-100 Bar",
+          "question": "Main hydraulic pressure  \n(70 to 90) kg-cm-2    \nAltroz rad -50-100(bar)",
+          "specified_value": "70-90 kg-cm-2 / 50-100 Bar",
           "answer_type": "Text",
           "value": ""
         },
@@ -71,8 +71,8 @@
           "id": "activity_07",
           "serial_no": "7",
           "item": "",
-          "question": "Top tank pressure (Inlet Tank)",
-          "specified_value": "50-70 Bar",
+          "question": "Top tank pressure (Inlet Tank)\n(60 to 70) kg-cm-2 For All Radiator\n (50 to 60) kg-cm-2 For All CAC",
+          "specified_value": "50-70 kg-cm-2",
           "answer_type": "Text",
           "value": ""
         },
@@ -80,8 +80,8 @@
           "id": "activity_08",
           "serial_no": "8",
           "item": "",
-          "question": "Top tank pressure (Outlet Tank)",
-          "specified_value": "50-70 Bar",
+          "question": "Top tank pressure (Outlet Tank)  \n(60 to 70) kg-cm-2 For All Radiator \n(50 to 60) kg-cm-2 For All CAC",
+          "specified_value": "50-70 kg-cm-2",
           "answer_type": "Text",
           "value": ""
         },
@@ -89,8 +89,8 @@
           "id": "activity_09",
           "serial_no": "9",
           "item": "",
-          "question": "L/R Clinch pressure",
-          "specified_value": "50-70 Bar",
+          "question": "L/R Clinch pressure \n(40 to 55) kg-cm-2  for M300 Radiator \n(60 to 70) kg-cm-2  for Sumo gold Radiator/Xenon Radiator/Altroz\n(15-20) For All cac",
+          "specified_value": "15-70 kg-cm-2",
           "answer_type": "Text",
           "value": ""
         },
@@ -98,8 +98,8 @@
           "id": "activity_10",
           "serial_no": "10",
           "item": "",
-          "question": "End  Clinch Pressure",
-          "specified_value": "40-55 Bar",
+          "question": "End  Clinch Pressure\n(40 to 55) kg-cm-2  for All Radiator\n(65-80) kg-cm-2  for All CAC",
+          "specified_value": "40-80 kg-cm-2",
           "answer_type": "Text",
           "value": ""
         },
@@ -157,7 +157,7 @@
           "id": "activity_16",
           "serial_no": "2",
           "item": "Sealing Frame No Fold In Header",
-          "question": "Not ok  Condition-Put the job inside the machine without checking of the sealing resting by levelling stick  press start button machine will not start \nok  Condition-Put the job inside the machine After checking of the sealing resting by levelling stick  press start button machine start",
+          "question": "Put the job inside the machine without checking of the crimping sealing resting by levelling stick  press start button machine will not start Remove the job and check sealing resting by levelling stick and again put the complete assembly job inside of the machine press start button machine will run.",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
@@ -221,7 +221,7 @@
           "id": "activity_22",
           "serial_no": "2",
           "item": "Sealing Frame No Fold In Header",
-          "question": "Not ok  Condition-Put the job inside the machine without checking of the sealing resting by levelling stick  press start button machine will not start \nok  Condition-Put the job inside the machine After checking of the sealing resting by levelling stick  press start button machine start",
+          "question": "Put the job inside the machine without checking of the crimping sealing resting by levelling stick  press start button machine will not start Remove the job and check sealing resting by levelling stick and again put the complete assembly job inside of the machine press start button machine will run.",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""

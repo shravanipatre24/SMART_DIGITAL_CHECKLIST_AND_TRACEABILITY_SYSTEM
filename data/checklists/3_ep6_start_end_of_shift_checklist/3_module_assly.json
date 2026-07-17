@@ -359,14 +359,10 @@
       "NAME OF MACHINE/STATION :- Radiator Assembly Cell 4- MODULE ASSEMBLY"
     ],
     [
-      "FORM:- START UP & END OF SHIFT CHECKLIST",
-      "EP-Assembly line"
+      "FORM:- START UP & END OF SHIFT CHECKLIST"
     ],
     [
       "A)Condition for StartUp :-\n1] At Start of shift /End of shift\n2] Model &/or Set up change\n3] Pokayoke Failure, corrected & production resumed\n4] If poka yoke bypassed and production continued as per alternate poka yoke bypass document\n5] More than 4 hour Planned shut down\n6) During Abnormal Situations (6a-Emergency Alarm / 6b-Power Failure / 6c-Machine or Tool Breakdown - more than 45 mins / 6d-Inspection Guage or Instrument breakdown or fallen down)\nB)Reactivity Rule:- If any NC is found inform to CC/ Shift Incharge , Initiate actions for correction & After closure of NC treat the shift as a fresh shift , Start checking from the begining of the check points in the next column.\nC) Guideline for Supervisor's Approval: Supervisor need to do tick mark ( \u221a ) after verification of highlighted points."
-    ],
-    [
-      "28/03/2019"
     ]
   ]
 }

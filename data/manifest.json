@@ -1,5 +1,7 @@
 {
-  "generated_at": "2026-06-12T18:47:35",
+ "generated_at": "2026-06-12T18:47:35",
+
+  "generated_at": "2026-07-18T00:54:44",
   "checklists": [
     {
       "id": "fan_motor_and_balancing",
@@ -123,8 +125,8 @@
     {
       "slug": "1b_clinching",
       "category": "3. EP6 START & End of shift checklist",
-      "title": "Altroz Clinching",
-      "machine_type": "Altroz Clinching",
+      "title": "EP-6 Clinching",
+      "machine_type": "EP-6 Clinching",
       "source_workbook": "1B. CLINCHING.xlsx",
       "form_path": "/checklist/1b_clinching",
       "schema_path": "data/checklists/3_ep6_start_end_of_shift_checklist/1b_clinching.json",
@@ -133,23 +135,6 @@
       "json_path": "data/checklists/3_ep6_start_end_of_shift_checklist/1b_clinching.json",
       "unfilled_path": "data/unfilled/3_ep6_start_end_of_shift_checklist/1b_clinching.json",
       "excel_template": "workbooks/3. EP6 START & End of shift checklist/1B. CLINCHING.xlsx",
-      "template": "dynamic_form.html",
-      "active": true,
-      "flask_template": "form.html"
-    },
-    {
-      "slug": "2_dlt",
-      "category": "3. EP6 START & End of shift checklist",
-      "title": "Altroz Leak Testing",
-      "machine_type": "Altroz Leak Testing",
-      "source_workbook": "2. DLT.xlsx",
-      "form_path": "/checklist/2_dlt",
-      "schema_path": "data/checklists/3_ep6_start_end_of_shift_checklist/2_dlt.json",
-      "template_path": "data/unfilled/3_ep6_start_end_of_shift_checklist/2_dlt.json",
-      "id": "2_dlt",
-      "json_path": "data/checklists/3_ep6_start_end_of_shift_checklist/2_dlt.json",
-      "unfilled_path": "data/unfilled/3_ep6_start_end_of_shift_checklist/2_dlt.json",
-      "excel_template": "workbooks/3. EP6 START & End of shift checklist/2. DLT.xlsx",
       "template": "dynamic_form.html",
       "active": true,
       "flask_template": "form.html"
@@ -235,6 +220,23 @@
       "json_path": "data/checklists/3_ep6_start_end_of_shift_checklist/7_fms.json",
       "unfilled_path": "data/unfilled/3_ep6_start_end_of_shift_checklist/7_fms.json",
       "excel_template": "workbooks/3. EP6 START & End of shift checklist/7. FMS.xlsx",
+      "template": "dynamic_form.html",
+      "active": true,
+      "flask_template": "form.html"
+    },
+    {
+      "slug": "2_dlt",
+      "category": "3. EP6 START & End of shift checklist",
+      "title": "EP6 leak testing (2)",
+      "machine_type": "EP6 leak testing (2)",
+      "source_workbook": "2. DLT.xlsx",
+      "form_path": "/checklist/2_dlt",
+      "schema_path": "data/checklists/3_ep6_start_end_of_shift_checklist/2_dlt.json",
+      "template_path": "data/unfilled/3_ep6_start_end_of_shift_checklist/2_dlt.json",
+      "id": "2_dlt",
+      "json_path": "data/checklists/3_ep6_start_end_of_shift_checklist/2_dlt.json",
+      "unfilled_path": "data/unfilled/3_ep6_start_end_of_shift_checklist/2_dlt.json",
+      "excel_template": "workbooks/3. EP6 START & End of shift checklist/2. DLT.xlsx",
       "template": "dynamic_form.html",
       "active": true,
       "flask_template": "form.html"

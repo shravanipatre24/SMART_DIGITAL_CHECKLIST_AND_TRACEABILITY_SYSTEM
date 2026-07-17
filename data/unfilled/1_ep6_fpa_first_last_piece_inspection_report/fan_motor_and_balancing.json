@@ -40,7 +40,7 @@
         },
         {
           "id": "activity_nut_torque_applied_for_fan_motor_assly",
-          "serial_no": "1",
+          "serial_no": "4",
           "item": "Fan Motor Assy",
           "question": "Nut torque Applied for fan motor Assly",
           "answer_type": "Text",
@@ -72,7 +72,7 @@
         },
         {
           "id": "activity_balancing_weight_2",
-          "serial_no": "7",
+          "serial_no": "8",
           "item": "Fan Motor  Balancing",
           "question": "Balancing Weight",
           "answer_type": "Text",

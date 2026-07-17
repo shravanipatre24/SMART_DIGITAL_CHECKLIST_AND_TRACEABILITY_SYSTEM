@@ -95,9 +95,9 @@
           "options": [],
           "required": true,
           "specified_value": "1 no's as per model",
-          "source_row": 10,
+          "source_row": 9,
           "display_values": {
-            "serial_no": "",
+            "serial_no": "1",
             "station": "Fan Motor Assy",
             "characteristic": "NO. of Motor (All model)",
             "model": "",
@@ -105,12 +105,12 @@
             "critical_parameter": "----",
             "measurement_method": "Visual",
             "answer": "Text",
-            "visual": "/static/checklist_visuals/fan_motor_and_balancing/row_10_col_8_1.jpeg"
+            "visual": "/static/checklist_visuals/fan_motor_and_balancing/row_9_col_8_1.jpeg"
           },
           "critical_parameter": "----",
           "measurement_method": "Visual",
           "answer_hint": "Text",
-          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_10_col_8_1.jpeg"
+          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_9_col_8_1.jpeg"
         },
         {
           "id": "activity_no_of_fan_assly_all_model",
@@ -122,9 +122,9 @@
           "options": [],
           "required": true,
           "specified_value": "1 no's as per model",
-          "source_row": 11,
+          "source_row": 10,
           "display_values": {
-            "serial_no": "",
+            "serial_no": "2",
             "station": "Fan Motor Assy",
             "characteristic": "No. of Fan Assly (All model)",
             "model": "",
@@ -145,9 +145,9 @@
           "options": [],
           "required": true,
           "specified_value": "1 no's as per model",
-          "source_row": 12,
+          "source_row": 11,
           "display_values": {
-            "serial_no": "",
+            "serial_no": "3",
             "station": "Fan Motor Assy",
             "characteristic": "No. of Nut (All model)",
             "model": "",
@@ -160,7 +160,7 @@
         },
         {
           "id": "activity_nut_torque_applied_for_fan_motor_assly",
-          "serial_no": "1",
+          "serial_no": "4",
           "item": "Fan Motor Assy",
           "question": "Nut torque Applied for fan motor Assly",
           "answer_type": "Text",
@@ -168,9 +168,9 @@
           "options": [],
           "required": true,
           "specified_value": "4.5\u00b10.5 Nm (4 to 5Nm)",
-          "source_row": 13,
+          "source_row": 12,
           "display_values": {
-            "serial_no": "1",
+            "serial_no": "4",
             "station": "Fan Motor Assy",
             "characteristic": "Nut torque Applied for fan motor Assly",
             "model": "",
@@ -196,9 +196,9 @@
           "input_type": "text",
           "options": [],
           "required": true,
-          "source_row": 14,
+          "source_row": 13,
           "display_values": {
-            "serial_no": "",
+            "serial_no": "5",
             "station": "Fan Motor  Balancing",
             "characteristic": "Balancing program Number & Name",
             "model": "",
@@ -206,12 +206,12 @@
             "critical_parameter": "----",
             "measurement_method": "Mention Programme number & Name",
             "answer": "Text",
-            "visual": "/static/checklist_visuals/fan_motor_and_balancing/row_14_col_8_2.jpeg"
+            "visual": "/static/checklist_visuals/fan_motor_and_balancing/row_13_col_8_2.jpeg"
           },
           "critical_parameter": "----",
           "measurement_method": "Mention Programme number & Name",
           "answer_hint": "Text",
-          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_14_col_8_2.jpeg"
+          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_13_col_8_2.jpeg"
         },
         {
           "id": "activity_use_of_wrong_balancing_weight",
@@ -223,7 +223,7 @@
           "options": [],
           "required": true,
           "specified_value": "No use of re-used balancing clip",
-          "source_row": 15,
+          "source_row": 14,
           "display_values": {
             "serial_no": "6",
             "station": "Fan Motor  Balancing",
@@ -246,9 +246,9 @@
           "options": [],
           "required": true,
           "specified_value": "Use only 280 mg for balancing",
-          "source_row": 16,
+          "source_row": 15,
           "display_values": {
-            "serial_no": "",
+            "serial_no": "7",
             "station": "Fan Motor  Balancing",
             "characteristic": "Balancing Weight",
             "model": "",
@@ -261,7 +261,7 @@
         },
         {
           "id": "activity_balancing_weight_2",
-          "serial_no": "7",
+          "serial_no": "8",
           "item": "Fan Motor  Balancing",
           "question": "Balancing Weight",
           "answer_type": "Text",
@@ -269,9 +269,9 @@
           "options": [],
           "required": true,
           "specified_value": "Ensure Balancing Weight Shall Not be in loose condition",
-          "source_row": 17,
+          "source_row": 16,
           "display_values": {
-            "serial_no": "7",
+            "serial_no": "8",
             "station": "Fan Motor  Balancing",
             "characteristic": "Balancing Weight",
             "model": "",
@@ -279,11 +279,11 @@
             "critical_parameter": "",
             "measurement_method": "Visual & Marking",
             "answer": "Text",
-            "visual": "/static/checklist_visuals/fan_motor_and_balancing/row_17_col_8_3.jpeg"
+            "visual": "/static/checklist_visuals/fan_motor_and_balancing/row_16_col_8_3.jpeg"
           },
           "measurement_method": "Visual & Marking",
           "answer_hint": "Text",
-          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_17_col_8_3.jpeg"
+          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_16_col_8_3.jpeg"
         },
         {
           "id": "activity_test_rpm_w153",
@@ -295,7 +295,7 @@
           "options": [],
           "required": true,
           "specified_value": "(2025 To 2475) RPM",
-          "source_row": 18,
+          "source_row": 17,
           "display_values": {
             "serial_no": "9",
             "station": "Fan Motor  Balancing",
@@ -319,9 +319,9 @@
           "options": [],
           "required": true,
           "specified_value": "(1890 To 2310) RPM",
-          "source_row": 19,
+          "source_row": 18,
           "display_values": {
-            "serial_no": "",
+            "serial_no": "10",
             "station": "Fan Motor  Balancing",
             "characteristic": "Test RPM",
             "model": "S201/S215 GSL/DSL",
@@ -343,7 +343,7 @@
           "options": [],
           "required": true,
           "specified_value": "(1850 To 2800)RPM",
-          "source_row": 20,
+          "source_row": 19,
           "display_values": {
             "serial_no": "11",
             "station": "Fan Motor  Balancing",
@@ -367,9 +367,9 @@
           "options": [],
           "required": true,
           "specified_value": "30gmm (194 mg) Max",
-          "source_row": 21,
+          "source_row": 20,
           "display_values": {
-            "serial_no": "",
+            "serial_no": "12",
             "station": "Fan Motor  Balancing",
             "characteristic": "Max.Residual unbalance",
             "model": "S201/S215 GSL/DSL\nW153",
@@ -377,11 +377,11 @@
             "critical_parameter": "",
             "measurement_method": "",
             "answer": "Text",
-            "visual": "/static/checklist_visuals/fan_motor_and_balancing/row_21_col_8_4.jpeg"
+            "visual": "/static/checklist_visuals/fan_motor_and_balancing/row_20_col_8_4.jpeg"
           },
           "model": "S201/S215 GSL/DSL\nW153",
           "answer_hint": "Text",
-          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_21_col_8_4.jpeg"
+          "visual_path": "/static/checklist_visuals/fan_motor_and_balancing/row_20_col_8_4.jpeg"
         },
         {
           "id": "activity_max_residual_unbalance_nexon_gsl_curvv",
@@ -393,9 +393,9 @@
           "options": [],
           "required": true,
           "specified_value": "\u226430 gmm (194 mg)",
-          "source_row": 22,
+          "source_row": 21,
           "display_values": {
-            "serial_no": "",
+            "serial_no": "13",
             "station": "Fan Motor  Balancing",
             "characteristic": "Max.Residual unbalance",
             "model": "NEXON GSL/CURVV",
