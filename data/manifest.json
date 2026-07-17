@@ -2,41 +2,8 @@
  "generated_at": "2026-06-12T18:47:35",
 
   "generated_at": "2026-07-18T00:54:44",
+  "generated_at": "2026-07-18T01:53:53",
   "checklists": [
-    {
-      "id": "fan_motor_and_balancing",
-      "slug": "fan_motor_and_balancing",
-      "category": "1. EP6 FPA - First & last piece inspection report",
-      "title": "EP6 Fan Motor Assy & Bal 90 ",
-      "machine_type": "EP6 Fan Motor Assy & Bal 90 ",
-      "json_path": "data/checklists/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing.json",
-      "unfilled_path": "data/unfilled/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing.json",
-      "excel_template": "workbooks/1. EP6 FPA - First & last piece inspection report/FAN MOTOR AND BALANCING.xlsx",
-      "source_workbook": "FAN MOTOR AND BALANCING.xlsx",
-      "template": "dynamic_form.html",
-      "flask_template": "form.html",
-      "form_path": "/checklist/fan_motor_and_balancing",
-      "active": true,
-      "schema_path": "data/checklists/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing.json",
-      "template_path": "data/unfilled/1_ep6_fpa_first_last_piece_inspection_report/fan_motor_and_balancing.json"
-    },
-    {
-      "id": "fms_assembly",
-      "slug": "fms_assembly",
-      "category": "1. EP6 FPA - First & last piece inspection report",
-      "title": "Ep6 Shroud Assy 90x1 (2)",
-      "machine_type": "Ep6 Shroud Assy 90x1 (2)",
-      "json_path": "data/checklists/1_ep6_fpa_first_last_piece_inspection_report/fms_assembly.json",
-      "unfilled_path": "data/unfilled/1_ep6_fpa_first_last_piece_inspection_report/fms_assembly.json",
-      "excel_template": "workbooks/1. EP6 FPA - First & last piece inspection report/FMS ASSEMBLY.xlsx",
-      "source_workbook": "FMS ASSEMBLY.xlsx",
-      "template": "dynamic_form.html",
-      "flask_template": "form.html",
-      "form_path": "/checklist/fms_assembly",
-      "active": true,
-      "schema_path": "data/checklists/1_ep6_fpa_first_last_piece_inspection_report/fms_assembly.json",
-      "template_path": "data/unfilled/1_ep6_fpa_first_last_piece_inspection_report/fms_assembly.json"
-    },
     {
       "slug": "module_assembly_testing",
       "category": "2. EP6 SETUP Checklist",
