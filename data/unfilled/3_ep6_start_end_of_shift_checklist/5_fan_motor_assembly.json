@@ -111,8 +111,8 @@
         {
           "id": "activity_11",
           "serial_no": "1",
-          "item": "",
-          "question": "Fan-Motor Locking nut torque achieving verification.      Torque (4.0 to 5.0) Nm\nNote down in startup & endup report For NOT OK Condition :- Do the Half Torqueing of Nut or Miss the Torqueing of Nut and Leave the Electric Gun. Fan Motor Assembly will not De-Clamp from Fixture.  \nFor OK Condition :- Now do the Full Torqueing of Nut, Fan Motor Assembly Will De-Clamp from Fixture. This means POKAYOKE is Working.",
+          "item": "Fan-Motor Locking nut torque achieving verification.      Torque (4.0 to 5.0) Nm\nNote down in startup & endup report",
+          "question": "For NOT OK Condition :- Do the Half Torqueing of Nut or Miss the Torqueing of Nut and Leave the Electric Gun. Fan Motor Assembly will not De-Clamp from Fixture.  \nFor OK Condition :- Now do the Full Torqueing of Nut, Fan Motor Assembly Will De-Clamp from Fixture. This means POKAYOKE is Working.",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
@@ -148,8 +148,8 @@
         {
           "id": "activity_14",
           "serial_no": "1",
-          "item": "",
-          "question": "Fan-Motor Locking nut torque achieving verification.      Torque(4.0 to 5.0) Nm\nNote down in startup & endup report For NOT OK Condition :- Do the Half Torqueing of Nut or Miss the Torqueing of Nut and Leave the Electric Gun. Fan Motor Assembly will not De-Clamp from Fixture.  \nFor OK Condition :- Now do the Full Torqueing of Nut, Fan Motor Assembly Will De-Clamp from Fixture. This means POKAYOKE is Working.",
+          "item": "Fan-Motor Locking nut torque achieving verification.      Torque(4.0 to 5.0) Nm\nNote down in startup & endup report",
+          "question": "For NOT OK Condition :- Do the Half Torqueing of Nut or Miss the Torqueing of Nut and Leave the Electric Gun. Fan Motor Assembly will not De-Clamp from Fixture.  \nFor OK Condition :- Now do the Full Torqueing of Nut, Fan Motor Assembly Will De-Clamp from Fixture. This means POKAYOKE is Working.",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""

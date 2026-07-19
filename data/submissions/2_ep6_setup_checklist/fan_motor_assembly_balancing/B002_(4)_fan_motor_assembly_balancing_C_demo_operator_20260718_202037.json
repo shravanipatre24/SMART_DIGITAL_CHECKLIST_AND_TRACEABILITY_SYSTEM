@@ -1,0 +1,200 @@
+{
+  "metadata": {
+    "date": "2026-07-18",
+    "condition": "02",
+    "model_change_from": "123",
+    "model_to": "W124",
+    "shift": "C"
+  },
+  "sections": [
+    {
+      "title": "OFFLINE ACTIVITY Please write 'OK' after the completion of each activity",
+      "items": [
+        {
+          "id": "activity_01",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_02",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_03",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_04",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_13",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_14",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_15",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "title": "ON LINE ACTIVITY Please write 'OK' after the completion of each activity",
+      "items": [
+        {
+          "id": "activity_05",
+          "value": "NOT OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": "not_ok"
+        },
+        {
+          "id": "activity_06",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_07",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_08",
+          "value": "NOT OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": "not_ok"
+        },
+        {
+          "id": "activity_09",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_10",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_11",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_12",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "title": "OFFLINE ACTIVITY Please write 'OK' after the completion of each activity",
+      "items": [
+        {
+          "id": "activity_01",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_02",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_03",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_04",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_13",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_14",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_15",
+          "value": "OK",
+          "specified_value": "",
+          "answer_type": "OK/NOT OK",
+          "status": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "set_up_start_time": "2026-07-18T20:20",
+    "set_up_end_time": "2026-07-18T20:20",
+    "total_set_up_time": "0.00",
+    "set_up_done_by": "Demo Operator",
+    "set_up_approved_time": "",
+    "set_up_done_by_oe": "Demo Operator (OP001)",
+    "machine_id": "MACH001",
+    "submit_time": "2026-07-18 20:20:37",
+    "verify_status": "Pending"
+  },
+  "audit": {
+    "employee_id": "OP001",
+    "machine_id": "MACH001",
+    "shift": "C",
+    "submitted_at": "2026-07-18T20:20:37",
+    "approval_status": "Pending",
+    "approved_by": null,
+    "approved_at": null
+  }
+}

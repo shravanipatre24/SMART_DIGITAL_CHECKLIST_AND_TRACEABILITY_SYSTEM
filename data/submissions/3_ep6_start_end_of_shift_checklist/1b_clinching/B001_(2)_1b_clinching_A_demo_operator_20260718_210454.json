@@ -1,0 +1,210 @@
+{
+  "metadata": {
+    "shift": "A",
+    "condition": "01",
+    "date": "2026-07-18"
+  },
+  "sections": [
+    {
+      "title": "SHIFT START UP CHECK LIST :-",
+      "items": [
+        {
+          "id": "activity_01",
+          "value": "NO",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": "not_ok"
+        },
+        {
+          "id": "activity_02",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_03",
+          "value": "DONE",
+          "specified_value": "DONE / NOT DONE",
+          "answer_type": "DONE / NOT DONE",
+          "status": ""
+        },
+        {
+          "id": "activity_04",
+          "value": "ON",
+          "specified_value": "ON/OFF",
+          "answer_type": "ON/OFF",
+          "status": ""
+        },
+        {
+          "id": "activity_05",
+          "value": "5",
+          "specified_value": "5-7 Bar",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_06",
+          "value": "50",
+          "specified_value": "50-100 Bar",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_07",
+          "value": "50",
+          "specified_value": "50-70 Bar",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_08",
+          "value": "5",
+          "specified_value": "50-70 Bar",
+          "answer_type": "Text",
+          "status": "out_of_bound"
+        },
+        {
+          "id": "activity_09",
+          "value": "70",
+          "specified_value": "50-70 Bar",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_10",
+          "value": "55",
+          "specified_value": "40-55 Bar",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_11",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_12",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_13",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_14",
+          "value": "NOT OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": "not_ok"
+        }
+      ]
+    },
+    {
+      "title": "SHIFT START UP CHECK LIST :- - Poka Yoke Validation",
+      "items": [
+        {
+          "id": "activity_15",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_16",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_17",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "title": "END OF SHIFT CHECK POINTS : -",
+      "items": [
+        {
+          "id": "activity_18",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_19",
+          "value": "DONE",
+          "specified_value": "DONE / NOT DONE",
+          "answer_type": "DONE / NOT DONE",
+          "status": ""
+        },
+        {
+          "id": "activity_20",
+          "value": "ON",
+          "specified_value": "ON/OFF",
+          "answer_type": "ON/OFF",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "title": "END OF SHIFT CHECK POINTS : - - Poka Yoke Validation",
+      "items": [
+        {
+          "id": "activity_21",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_22",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_23",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "summary_shift_start_up_check_list_name_sign_of_person_attending": "Demo Operator",
+    "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": "",
+    "summary_end_of_shift_check_points_name_sign_of_person_attending": "Demo Operator",
+    "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": "",
+    "set_up_done_by": "Demo Operator",
+    "set_up_done_by_oe": "Demo Operator (OP001)",
+    "machine_id": "MACH001",
+    "submit_time": "2026-07-18 21:04:54",
+    "verify_status": "Pending"
+  },
+  "audit": {
+    "employee_id": "OP001",
+    "machine_id": "MACH001",
+    "shift": "A",
+    "submitted_at": "2026-07-18T21:04:54",
+    "approval_status": "Pending",
+    "approved_by": null,
+    "approved_at": null
+  }
+}

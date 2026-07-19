@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAHLE — Review Queue</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAHLE — Review Queue</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #1a2940; min-height: 100vh; }
@@ -33,34 +33,402 @@
   .stat-value { font-size: 2.2rem; font-weight: 700; line-height: 1; }
   .stat-value.orange { color: #d97706; }
   .stat-value.green  { color: #16a34a; }
-  .stat-value.red    { color: #dc2626; }
-  .toolbar { display: flex; gap: 12px; margin-bottom: 16px; align-items: center; }
-  .search-wrap { position: relative; flex: 1; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+  .toolbar-row2 { display: none; }
+  .search-wrap { position: relative; flex: 1; min-width: 160px; }
   .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #5a6e87; width: 15px; height: 15px; }
-  .search-input { width: 100%; padding: 10px 12px 10px 36px; border: 1.5px solid #dde4ee; border-radius: 7px; font-size: 0.875rem; font-family: inherit; background: #fff; color: #1a2940; outline: none; }
+  .search-input { width: 100%; padding: 9px 12px 9px 36px; border: 1.5px solid #dde4ee; border-radius: 7px; font-size: 0.82rem; font-family: inherit; background: #fff; color: #1a2940; outline: none; }
   .search-input:focus { border-color: #1e5fad; }
-  .filter-select { padding: 10px 14px; border: 1.5px solid #dde4ee; border-radius: 7px; font-size: 0.875rem; font-family: inherit; background: #fff; color: #1a2940; outline: none; }
+  .filter-select { padding: 9px 10px; border: 1.5px solid #dde4ee; border-radius: 7px; font-size: 0.82rem; font-family: inherit; background: #fff; color: #1a2940; outline: none; max-width: 150px; }
+  .filter-date { padding: 9px 10px; border: 1.5px solid #dde4ee; border-radius: 7px; font-size: 0.82rem; font-family: inherit; background: #fff; color: #1a2940; outline: none; width: 130px; }
+  .filter-date:focus { border-color: #1e5fad; }
+  .filter-label { font-size: 0.78rem; font-weight: 600; color: #5a6e87; white-space: nowrap; }
+  .btn-clear-filters { background: #f0f2f5; color: #5a6e87; padding: 9px 12px; border-radius: 7px; font-size: 0.82rem; font-weight: 600; cursor: pointer; border: 1.5px solid #dde4ee; font-family: inherit; white-space: nowrap; }
+  .btn-clear-filters:hover { background: #e2e8f0; }
   .table-wrap { background: #fff; border: 1px solid #dde4ee; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
   table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
   thead th { background: #f6f8fb; padding: 13px 16px; text-align: left; font-weight: 600; font-size: 0.78rem; color: #5a6e87; border-bottom: 1px solid #dde4ee; text-transform: uppercase; letter-spacing: 0.04em; }
-  tbody td { padding: 15px 16px; border-bottom: 1px solid #f0f2f5; vertical-align: middle; }
+  tbody td { padding: 14px 16px; border-bottom: 1px solid #f0f2f5; vertical-align: middle; }
   tbody tr:last-child td { border-bottom: none; }
-  tbody tr:hover { background: #fafbfd; }
+  tbody tr:hover { background: #fafbfd; cursor: pointer; }
   .checklist-name { font-weight: 600; font-size: 0.875rem; }
   .checklist-shift { font-size: 0.75rem; color: #5a6e87; margin-top: 3px; }
   .op-name { font-weight: 500; }
-  .op-id { font-size: 0.75rem; color: #5a6e87; }
   .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
   .badge-pending  { background: #fef3c7; color: #b45309; }
   .badge-approved { background: #dcfce7; color: #15803d; }
   .badge-rejected { background: #fee2e2; color: #b91c1c; }
-  .btn-review { display: inline-flex; align-items: center; gap: 6px; background: #0d2a4a; color: #fff; padding: 7px 16px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; border: none; font-family: inherit; transition: background 0.15s; text-decoration: none; }
-  .btn-review:hover { background: #1e5fad; }
+  .btn-sm { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; border: none; font-family: inherit; transition: background 0.15s; }
+  .btn-primary { background: #0d2a4a; color: #fff; }
+  .btn-primary:hover { background: #1e5fad; }
+  .btn-refresh { background: #1e5fad; color: #fff; padding: 9px 18px; border-radius: 7px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; font-family: inherit; }
   .empty-state { text-align: center; padding: 60px 20px; color: #5a6e87; }
+
+  /* ── AI Maintenance Alerts Widget ── */
+  .ai-alerts-card { background: #fff; border: 1px solid #dde4ee; border-radius: 10px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); margin-bottom: 24px; }
+  .ai-alerts-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .ai-alerts-title { display: flex; align-items: center; gap: 10px; }
+  .ai-alerts-title h2 { font-size: 1.05rem; font-weight: 700; color: #0d2a4a; }
+  .ai-alerts-icon { width: 36px; height: 36px; background: #0d2a4a; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .btn-run-ai { background: #0d2a4a; color: #fff; border: none; padding: 9px 20px; border-radius: 7px; font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; transition: background 0.15s; }
+  .btn-run-ai:hover { background: #1e5fad; }
+  .btn-run-ai:disabled { opacity: 0.6; cursor: not-allowed; }
+  .ai-alerts-spinner { display: none; text-align: center; padding: 40px; color: #5a6e87; }
+  .ai-alerts-spinner.show { display: block; }
+  .ai-alerts-ring { width: 40px; height: 40px; border: 3px solid #dde4ee; border-top-color: #1e5fad; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 14px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ai-alerts-empty { text-align: center; padding: 40px; color: #5a6e87; font-size: 0.9rem; }
+  .ai-alerts-list { display: flex; flex-direction: column; gap: 12px; }
+  .ai-alert-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+  .ai-alert-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .ai-alert-machine { font-size: 0.95rem; font-weight: 700; color: #1a2940; }
+  .ai-alert-badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
+  .ai-alert-badge.high { background: #fee2e2; color: #dc2626; }
+  .ai-alert-badge.medium { background: #fef3c7; color: #d97706; }
+  .ai-alert-badge.low { background: #dcfce7; color: #16a34a; }
+  .ai-alert-pattern { font-size: 0.85rem; color: #5a6e87; margin-bottom: 8px; }
+  .ai-alert-recommendation { font-size: 0.875rem; color: #1a2940; line-height: 1.5; }
+  .ai-alerts-summary { margin-top: 16px; padding: 12px 16px; background: #edf3ff; border-radius: 8px; font-size: 0.85rem; color: #1e5fad; }
+  .ai-alerts-meta { margin-top: 12px; font-size: 0.75rem; color: #5a6e87; }
+  .ai-alerts-error { background: #fee2e2; color: #b91c1c; border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; }
 </style>
 </head>
-<script src="{{ url_for('static', filename='app.js') }}"></script>
+<!-- Review Modal Overlay styles -->
+<style>
+  /* ── Modal backdrop ── */
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(10,20,40,0.6);
+    backdrop-filter: blur(2px);
+    z-index: 100;
+  }
+  .overlay.open { display: block; }
+
+  /* ── Modal container ── */
+  .review-modal {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -48%) scale(0.97);
+    opacity: 0;
+    width: min(1440px, 98vw);
+    height: min(96vh, 980px);
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.28);
+    z-index: 101;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(.4,0,.2,1), opacity 0.25s ease;
+    pointer-events: none;
+  }
+  .review-modal.open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ── Modal header ── */
+  .modal-header {
+    background: #0d2a4a;
+    color: #fff;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 16px;
+  }
+  .modal-header-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .modal-title { font-size: 1.1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .modal-meta  { font-size: 0.78rem; color: rgba(255,255,255,0.55); }
+  .modal-header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .btn-close {
+    background: rgba(255,255,255,0.1); border: none; color: #fff;
+    width: 32px; height: 32px; border-radius: 6px;
+    font-size: 1.1rem; cursor: pointer; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+  .btn-close:hover { background: rgba(255,255,255,0.2); }
+
+  /* ── Two-column body ── */
+  .modal-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    overflow: hidden;
+  }
+
+  /* Left column — submission info + checklist items */
+  .modal-left {
+    border-right: 1px solid #e8ecf2;
+    overflow-y: auto;
+    background: #f8fafc;
+  }
+
+  /* Right column — Excel preview (main focus) */
+  .modal-right {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Sections inside left column ── */
+  .panel-section { padding: 18px 22px; border-bottom: 1px solid #eef0f5; }
+  .panel-section:last-child { border-bottom: none; }
+  .panel-section-title {
+    font-size: 0.72rem; font-weight: 700; color: #5a6e87;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .info-item label { font-size: 0.72rem; color: #5a6e87; display: block; margin-bottom: 1px; }
+  .info-item span  { font-size: 0.82rem; font-weight: 600; }
+
+  /* Checklist items table */
+  .checklist-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  .checklist-table th {
+    background: #f0f3f8; padding: 7px 10px; text-align: left;
+    font-weight: 600; font-size: 0.7rem; color: #5a6e87;
+    border-bottom: 1px solid #dde4ee;
+  }
+  .checklist-table td { padding: 7px 10px; border-bottom: 1px solid #f0f2f5; vertical-align: top; }
+  .checklist-table tr:last-child td { border-bottom: none; }
+  .val-ok    { color: #15803d; font-weight: 700; }
+  .val-notok { 
+    color: #991b1b; font-weight: 700;
+    background: #fee2e2;
+    border-radius: 4px;
+    padding: 2px 7px !important;
+    display: inline-block;
+  }
+
+  /* ── Excel preview (right column) ── */
+  .excel-header {
+    padding: 14px 20px 11px;
+    border-bottom: 1px solid #e8ecf2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .excel-header-title { font-size: 0.78rem; font-weight: 700; color: #5a6e87; text-transform: uppercase; letter-spacing: 0.06em; }
+  .excel-body { flex: 1; padding: 10px 12px 20px; overflow: auto; background: #eceff5; }
+
+  /* Table wrapper */
+  .excel-table-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+    box-shadow: 0 3px 16px rgba(30,50,90,0.13);
+    background: #fff;
+    display: inline-block;   /* shrink-wrap so it doesn't stretch past content */
+    min-width: 100%;
+  }
+
+  /* Main table */
+  .excel-table {
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    table-layout: auto;
+  }
+
+  /* Column header row (A, B, C … letters) */
+  .excel-table thead tr.col-header th {
+    background: #1e40af;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 7px 10px;
+    border: 1px solid #1e3a8a;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    min-width: 90px;
+  }
+  /* Row-number corner cell */
+  .excel-table thead tr.col-header th.row-num-header {
+    background: #0f172a;
+    min-width: 40px;
+    width: 40px;
+    position: sticky;
+    left: 0;
+    z-index: 4;
+  }
+  /* Sticky col headers */
+  .excel-table thead tr.col-header th:not(.row-num-header) {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+
+  /* Row number cells */
+  .excel-table td.row-num {
+    background: #e2e8f4;
+    color: #5a6e87;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-align: center;
+    padding: 6px 8px;
+    border: 1px solid #c8d3e8;
+    min-width: 40px;
+    width: 40px;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+
+  /* Data cells */
+  .excel-table tbody tr td {
+    border: 1px solid #d4dced;
+    padding: 7px 12px;
+    white-space: nowrap;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    color: #1a2940;
+    height: 32px;
+  }
+
+  /* Alternating row tints */
+  .excel-table tbody tr:nth-child(odd)  td:not(.row-num) { background: #ffffff; }
+  .excel-table tbody tr:nth-child(even) td:not(.row-num) { background: #f0f4fb; }
+
+  /* Hover highlight */
+  .excel-table tbody tr:hover td:not(.row-num) { background: #dbeafe; }
+
+  /* ── Value colour-coding (Excel grid — date/time only) ── */
+
+  /* Filled cell baseline */
+  .excel-table td.has-value {
+    color: #0f2d6b;
+    font-weight: 600;
+  }
+
+  /* Date / time values */
+  .excel-table td.val-date {
+    color: #6d28d9;
+    font-weight: 600;
+  }
+
+  /* Sparse rows — slightly de-emphasised row number */
+  .excel-table tbody tr.sparse-row td.row-num { color: #b0bcd4; }
+
+  /* ── Active (current submission) column highlight ── */
+  .excel-table thead tr.col-header th.col-active {
+    background: #f59e0b;
+    color: #1a2940;
+    font-weight: 800;
+  }
+  .excel-table td.col-active-cell {
+    background: #fef9c3 !important;
+    border-left: 2px solid #f59e0b;
+    border-right: 2px solid #f59e0b;
+    font-weight: 600;
+  }
+  .excel-table tbody tr:hover td.col-active-cell {
+    background: #fef08a !important;
+  }
+
+  /* Legend strip under table */
+  .excel-legend {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    margin-top: 10px; padding: 8px 4px;
+    font-size: 0.74rem; font-family: 'Segoe UI', sans-serif; color: #4b5563;
+  }
+  .excel-legend-item { display: flex; align-items: center; gap: 5px; }
+  .excel-legend-dot {
+    width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0;
+  }
+
+  /* ── Modal footer — action bar ── */
+  .modal-footer {
+    padding: 16px 28px;
+    border-top: 2px solid #e8ecf2;
+    background: #fff;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .reviewed-banner {
+    flex: 1; padding: 10px 16px; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 600;
+  }
+  .reviewed-banner.approved { background: #dcfce7; color: #15803d; }
+  .reviewed-banner.rejected { background: #fee2e2; color: #b91c1c; }
+
+  .action-row { display: flex; gap: 10px; align-items: center; margin-left: auto; }
+  .btn-approve {
+    background: #16a34a; color: #fff;
+    padding: 11px 32px; border: none; border-radius: 8px;
+    font-size: 0.95rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: background 0.15s;
+  }
+  .btn-approve:hover    { background: #15803d; }
+  .btn-approve:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-reject {
+    background: #fff; color: #dc2626;
+    padding: 11px 28px; border: 2px solid #dc2626; border-radius: 8px;
+    font-size: 0.95rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: all 0.15s;
+  }
+  .btn-reject:hover    { background: #fee2e2; }
+  .btn-reject:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Reject reason — inline in footer */
+  .reject-reason-wrap {
+    display: none; flex-direction: column; gap: 8px;
+    width: 100%; margin-top: 4px;
+  }
+  .reject-reason-wrap.show { display: flex; }
+  .reject-reason-wrap textarea {
+    width: 100%; padding: 10px 12px;
+    border: 1.5px solid #dde4ee; border-radius: 7px;
+    font-size: 0.875rem; font-family: inherit;
+    resize: vertical; min-height: 72px; outline: none;
+  }
+  .reject-reason-wrap textarea:focus { border-color: #dc2626; }
+  .reject-reason-actions { display: flex; gap: 10px; justify-content: flex-end; }
+  .btn-confirm-reject {
+    background: #dc2626; color: #fff;
+    padding: 9px 22px; border: none; border-radius: 7px;
+    font-size: 0.875rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn-cancel-reject {
+    background: #f0f2f5; border: none; padding: 9px 18px;
+    border-radius: 7px; font-size: 0.875rem; cursor: pointer; font-family: inherit;
+  }
+
+  .panel-msg {
+    padding: 9px 14px; border-radius: 7px; font-size: 0.83rem;
+    display: none; width: 100%;
+  }
+  .panel-msg.success { background: #dcfce7; color: #15803d; display: block; }
+  .panel-msg.error   { background: #fee2e2; color: #b91c1c; display: block; }
+
+  .loading-spinner { text-align: center; padding: 40px; color: #5a6e87; }
+
+  /* ── Download button ── */
+  .btn-download {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #0d2a4a; color: #fff;
+    padding: 7px 16px; border-radius: 6px;
+    font-size: 0.78rem; font-weight: 600; text-decoration: none;
+    transition: background 0.15s;
+  }
+  .btn-download:hover { background: #1e5fad; }
+</style>
+<script src="{{ url_for('static', filename='app.js') }}?v={{ cache_bust }}"></script>
 <body>
+
 <nav class="topnav">
   <div class="nav-brand"><span class="logo">MAHLE</span><span class="tagline">Smart Digital Checklists</span></div>
   <div class="nav-right">
@@ -78,13 +446,9 @@
 <div class="shell">
   <aside class="sidebar">
     <ul class="sidebar-nav">
-      <li><a href="#" class="active" onclick="showSection('queue',this)">
+      <li><a href="#" class="active">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         Review Queue
-      </a></li>
-      <li><a href="http://127.0.0.1:5000/dashboard" target="_blank">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Excel Preview ↗
       </a></li>
     </ul>
   </aside>
@@ -92,7 +456,7 @@
   <main class="main">
     <div class="page-hdr">
       <h1>Review Queue</h1>
-      <p>Review and approve checklist submissions from operators</p>
+      <p>Click any row to review the submission and approve or reject it</p>
     </div>
 
     <div class="stat-row">
@@ -101,18 +465,57 @@
       <div class="stat-card"><div class="stat-label">Last Updated</div><div class="stat-value" style="font-size:1rem;padding-top:8px;" id="stat-time">—</div></div>
     </div>
 
+    <!-- AI Maintenance Alerts Widget -->
+    <div class="ai-alerts-card">
+      <div class="ai-alerts-header">
+        <div class="ai-alerts-title">
+          <div class="ai-alerts-icon">🤖</div>
+          <h2>AI Maintenance Alerts</h2>
+        </div>
+        <button class="btn-run-ai" id="btn-run-ai" onclick="runAIAnalysis()">
+          <span>▶</span> Run Analysis
+        </button>
+      </div>
+      <div class="ai-alerts-spinner" id="ai-alerts-spinner">
+        <div class="ai-alerts-ring"></div>
+        <div>Analyzing maintenance patterns...</div>
+      </div>
+      <div class="ai-alerts-empty" id="ai-alerts-empty">
+        Click "Run Analysis" to generate AI-powered maintenance alerts based on NOT OK patterns.
+      </div>
+      <div class="ai-alerts-list" id="ai-alerts-list" style="display:none;"></div>
+      <div class="ai-alerts-error" id="ai-alerts-error" style="display:none;"></div>
+    </div>
+
     <div class="toolbar">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input class="search-input" id="search-input" placeholder="Search by checklist or operator..." oninput="renderTable()">
+        <input class="search-input" id="search-input" placeholder="Search checklist, operator, batch..." oninput="renderTable()">
       </div>
+      <select class="filter-select" id="filter-checklist" onchange="renderTable()">
+        <option value="">All Checklists</option>
+      </select>
+      <select class="filter-select" id="filter-machine" onchange="renderTable()">
+        <option value="">All Machines</option>
+      </select>
       <select class="filter-select" id="filter-shift" onchange="renderTable()">
         <option value="">All Shifts</option>
         <option value="A">Shift A</option>
         <option value="B">Shift B</option>
         <option value="C">Shift C</option>
       </select>
-      <button class="btn-review" style="background:#1e5fad;" onclick="loadSubmissions()">↻ Refresh</button>
+      <select class="filter-select" id="filter-status" onchange="renderTable()">
+        <option value="">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <span class="filter-label">From:</span>
+      <input type="date" class="filter-date" id="filter-date-from" onchange="renderTable()">
+      <span class="filter-label">To:</span>
+      <input type="date" class="filter-date" id="filter-date-to" onchange="renderTable()">
+      <button class="btn-clear-filters" onclick="clearFilters()">✕ Clear</button>
+      <button class="btn-refresh" onclick="loadSubmissions()">↻ Refresh</button>
     </div>
 
     <div class="table-wrap">
@@ -121,91 +524,594 @@
           <tr>
             <th>Checklist</th>
             <th>Operator</th>
-            <th>Batch</th>
+            <th>Machine</th>
+            <th>Batch / Seq</th>
             <th>Shift</th>
-            <th>Submitted</th>
-            <th>Action</th>
+            <th>Date</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody id="submissions-tbody">
-          <tr><td colspan="6" style="text-align:center;padding:30px;color:#5a6e87;">Loading submissions...</td></tr>
+          <tr><td colspan="7" style="text-align:center;padding:30px;color:#5a6e87;">Loading submissions...</td></tr>
         </tbody>
       </table>
     </div>
   </main>
 </div>
 
-<script>
-  const API = 'http://127.0.0.1:5000';
-  let allSubmissions = [];
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="closePanel()"></div>
 
-  // Auth guard
+<!-- Review Modal -->
+<div class="review-modal" id="review-panel">
+
+  <!-- Header -->
+  <div class="modal-header">
+    <div class="modal-header-left">
+      <div class="modal-title" id="panel-title">Submission Review</div>
+      <div class="modal-meta"  id="panel-meta"></div>
+    </div>
+    <div class="modal-header-right">
+      <span id="modal-status-badge"></span>
+      <button class="btn-close" onclick="closePanel()" title="Close">✕</button>
+    </div>
+  </div>
+
+  <!-- Two-column body -->
+  <div class="modal-body">
+
+    <!-- Left: submission info + checklist items -->
+    <div class="modal-left" id="panel-body">
+      <div class="loading-spinner">Loading...</div>
+    </div>
+
+    <!-- Right: Excel preview (main focus) -->
+    <div class="modal-right">
+      <div class="excel-header">
+        <span class="excel-header-title">Excel Sheet Preview</span>
+        <a id="excel-download-btn" href="#" target="_blank" class="btn-download">⬇ Download Excel</a>
+      </div>
+      <div class="excel-body">
+        <div id="excel-preview-content"><div class="loading-spinner">Loading preview...</div></div>
+      </div>
+    </div>
+
+  </div><!-- /modal-body -->
+
+  <!-- Footer — action bar -->
+  <div class="modal-footer" id="panel-footer">
+    <div id="reviewed-banner" class="reviewed-banner" style="display:none;"></div>
+    <div class="panel-msg" id="panel-msg"></div>
+
+    <div class="reject-reason-wrap" id="reject-reason-wrap">
+      <label style="font-size:0.85rem;font-weight:600;color:#1a2940;">
+        Reason for rejection <span style="color:#dc2626;">*</span>
+      </label>
+      <textarea id="reject-reason-input" placeholder="Describe what needs to be corrected..."></textarea>
+      <div class="reject-reason-actions">
+        <button class="btn-cancel-reject" onclick="hideRejectForm()">Cancel</button>
+        <button class="btn-confirm-reject" onclick="doReject()">Confirm Rejection</button>
+      </div>
+    </div>
+
+    <div class="action-row" id="action-row">
+      <button class="btn-reject"  id="btn-reject"  onclick="showRejectForm()">✗ Reject</button>
+      <button class="btn-approve" id="btn-approve" onclick="doApprove()">✓ Approve</button>
+    </div>
+  </div>
+
+</div><!-- /review-modal -->
+
+
+<script>
+  const API = window.location.origin;
+  let allSubmissions = [];
+  let currentSubmission = null;
+
   const user = JSON.parse(localStorage.getItem('mahle_user') || 'null');
-  if (!user || user.role !== 'Supervisor') window.location.href = 'login.html';
+  if (!user || (user.role !== 'Supervisor' && user.role !== 'Admin')) window.location.href = '/login';
 
   document.getElementById('nav-name').textContent = user?.name || 'Supervisor';
   const initials = (user?.name || 'SV').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
   document.getElementById('nav-avatar').textContent = initials;
 
+  // ── Server-injected initial data (avoids a fetch on first load) ──
+  const _serverData = {{ initial_submissions | safe }};
+
   async function loadSubmissions() {
     try {
-      const res  = await fetch(`${API}/api/supervisor/pending`, { credentials: 'include' });
-      allSubmissions = await res.json();
-
-      document.getElementById('stat-total').textContent   = allSubmissions.length;
-      document.getElementById('stat-pending').textContent = allSubmissions.length;
-      document.getElementById('stat-time').textContent    = new Date().toLocaleTimeString('en-IN');
-
-      renderTable();
+      const res = await fetch(`${API}/api/supervisor/pending`, { credentials: 'include' });
+      if (res.status === 401) { window.location.href = '/login'; return; }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error('Unexpected response');
+      allSubmissions = data;
     } catch (e) {
-      document.getElementById('submissions-tbody').innerHTML =
-        `<tr><td colspan="6" style="text-align:center;padding:30px;color:#dc2626;">Cannot connect to Flask server on port 5000.</td></tr>`;
+      // If fetch fails but we already have data, keep it
+      if (!allSubmissions.length) {
+        document.getElementById('submissions-tbody').innerHTML =
+          `<tr><td colspan="7" style="text-align:center;padding:30px;color:#dc2626;">Failed to load submissions. ${e.message}</td></tr>`;
+        return;
+      }
     }
+    const pending = allSubmissions.filter(s => s.status === 'Pending').length;
+    document.getElementById('stat-total').textContent   = allSubmissions.length;
+    document.getElementById('stat-pending').textContent = pending;
+    document.getElementById('stat-time').textContent    = new Date().toLocaleTimeString('en-IN');
+    populateFilterDropdowns();
+    renderTable();
+  }
+
+  function populateFilterDropdowns() {
+    const slugs = [...new Set(allSubmissions.map(s => s.slug))].sort();
+    const checklistSel = document.getElementById('filter-checklist');
+    const prevChecklist = checklistSel.value;
+    checklistSel.innerHTML = '<option value="">All Checklists</option>' +
+      slugs.map(sl => `<option value="${sl}"${sl === prevChecklist ? ' selected' : ''}>${sl.replace(/_/g,' ').toUpperCase()}</option>`).join('');
+
+    const machines = [...new Set(allSubmissions.map(s => s.machine_id).filter(Boolean))].sort();
+    const machineSel = document.getElementById('filter-machine');
+    const prevMachine = machineSel.value;
+    machineSel.innerHTML = '<option value="">All Machines</option>' +
+      machines.map(m => `<option value="${m}"${m === prevMachine ? ' selected' : ''}>${m}</option>`).join('');
+  }
+
+  function clearFilters() {
+    document.getElementById('search-input').value = '';
+    document.getElementById('filter-checklist').value = '';
+    document.getElementById('filter-machine').value = '';
+    document.getElementById('filter-shift').value = '';
+    document.getElementById('filter-status').value = '';
+    document.getElementById('filter-date-from').value = '';
+    document.getElementById('filter-date-to').value = '';
+    renderTable();
   }
 
   function renderTable() {
-    const query    = document.getElementById('search-input').value.toLowerCase();
-    const shiftFil = document.getElementById('filter-shift').value;
+    const query        = document.getElementById('search-input').value.toLowerCase();
+    const checklistFil = document.getElementById('filter-checklist').value;
+    const machineFil   = document.getElementById('filter-machine').value;
+    const shiftFil     = document.getElementById('filter-shift').value;
+    const statusFil    = document.getElementById('filter-status').value;
+    const dateFrom     = document.getElementById('filter-date-from').value;
+    const dateTo       = document.getElementById('filter-date-to').value;
 
     const filtered = allSubmissions.filter(s => {
-      const matchQ = !query || s.slug.includes(query) || s.operator.toLowerCase().includes(query) || s.batch.toLowerCase().includes(query);
-      const matchS = !shiftFil || s.shift === shiftFil;
-      return matchQ && matchS;
+      const matchQ  = !query || s.slug.includes(query) || s.operator.toLowerCase().includes(query) || s.batch.toLowerCase().includes(query) || (s.machine_id || '').toLowerCase().includes(query);
+      const matchCL = !checklistFil || s.slug === checklistFil;
+      const matchM  = !machineFil   || s.machine_id === machineFil;
+      const matchS  = !shiftFil     || s.shift === shiftFil;
+      const matchSt = !statusFil    || s.status === statusFil;
+      const matchDF = !dateFrom     || (s.date && s.date >= dateFrom);
+      const matchDT = !dateTo       || (s.date && s.date <= dateTo);
+      return matchQ && matchCL && matchM && matchS && matchSt && matchDF && matchDT;
     });
 
     const tbody = document.getElementById('submissions-tbody');
-
     if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state">No submissions found.</div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state">No submissions found.</div></td></tr>`;
       return;
     }
-
-    tbody.innerHTML = filtered.map(s => `
-      <tr>
-        <td>
-          <div class="checklist-name">${s.slug.replace(/_/g, ' ').toUpperCase()}</div>
-          <div class="checklist-shift">Seq: ${s.sequence}</div>
-        </td>
-        <td>
-          <div class="op-name">${s.operator}</div>
-        </td>
-        <td><span style="font-weight:600;">${s.batch}</span></td>
+    tbody.innerHTML = filtered.map(s => {
+      const sc = s.status === 'Approved' ? 'badge-approved' : s.status === 'Rejected' ? 'badge-rejected' : 'badge-pending';
+      return `<tr onclick="openReview(${s.id})" title="Click to review">
+        <td><div class="checklist-name">${s.slug.replace(/_/g,' ').toUpperCase()}</div><div class="checklist-shift">Seq: ${s.sequence}</div></td>
+        <td><div class="op-name">${s.operator}</div><div style="font-size:0.75rem;color:#5a6e87;">${s.operator_id}</div></td>
+        <td style="font-size:0.82rem;font-weight:600;">${s.machine_id || '—'}</td>
+        <td><strong>${s.batch}</strong> / #${s.sequence}</td>
         <td><span class="badge badge-pending">Shift ${s.shift}</span></td>
-        <td style="font-size:0.8rem;">${s.time}</td>
-        <td>
-          <a href="${API}/dashboard" target="_blank" class="btn-review">👁 Review in Excel</a>
-        </td>
-      </tr>`).join('');
+        <td style="font-size:0.8rem;">${s.date || s.time}</td>
+        <td><span class="badge ${sc}">${s.status}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function openReview(id) {
+    currentSubmission = allSubmissions.find(s => s.id === id);
+    if (!currentSubmission) return;
+
+    document.getElementById('panel-title').textContent = currentSubmission.slug.replace(/_/g,' ').toUpperCase();
+    document.getElementById('panel-meta').textContent  =
+      `${currentSubmission.operator} · Batch ${currentSubmission.batch} · Shift ${currentSubmission.shift} · ${currentSubmission.time}`;
+    document.getElementById('panel-body').innerHTML = '<div class="loading-spinner">Loading submission data...</div>';
+    document.getElementById('excel-preview-content').innerHTML = '<div class="loading-spinner">Loading preview...</div>';
+
+    document.getElementById('excel-download-btn').href =
+      `${API}/api/supervisor/download/${currentSubmission.batch}/${currentSubmission.slug}`;
+
+    document.getElementById('overlay').classList.add('open');
+    document.getElementById('review-panel').classList.add('open');
+
+    const alreadyReviewed = currentSubmission.status !== 'Pending';
+    document.getElementById('action-row').style.display = alreadyReviewed ? 'none' : 'flex';
+    hideRejectForm();
+    hidePanelMsg();
+
+    const badgeEl = document.getElementById('modal-status-badge');
+    const sc = currentSubmission.status === 'Approved' ? 'badge-approved'
+             : currentSubmission.status === 'Rejected' ? 'badge-rejected' : 'badge-pending';
+    badgeEl.innerHTML = `<span class="badge ${sc}" style="font-size:0.78rem;">${currentSubmission.status}</span>`;
+
+    const banner = document.getElementById('reviewed-banner');
+    if (alreadyReviewed) {
+      banner.style.display = 'block';
+      banner.className = `reviewed-banner ${currentSubmission.status.toLowerCase()}`;
+      let txt = `${currentSubmission.status} by ${currentSubmission.reviewed_by || 'Supervisor'}`;
+      if (currentSubmission.status === 'Rejected' && currentSubmission.rejection_reason)
+        txt += ` — "${currentSubmission.rejection_reason}"`;
+      banner.textContent = txt;
+    } else {
+      banner.style.display = 'none';
+    }
+
+    try {
+      const res = await fetch(`${API}/api/submissions/${id}`, { credentials: 'include' });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        document.getElementById('panel-body').innerHTML =
+          `<div class="panel-section" style="color:#dc2626;padding:24px;">Failed to load detail: ${err.error || res.status}</div>`;
+        return;
+      }
+      const data = await res.json();
+      renderPanelBody(data, currentSubmission);
+    } catch (e) {
+      document.getElementById('panel-body').innerHTML =
+        `<div class="panel-section" style="color:#dc2626;padding:24px;">Connection error loading submission.</div>`;
+    }
+
+    loadExcelPreview(currentSubmission.batch, currentSubmission.slug, currentSubmission.sequence);
+  }
+
+  function renderPanelBody(data, queueRow) {
+    const operatorName = data.operator_name || queueRow?.operator || '—';
+    const operatorId   = data.operator_id   || queueRow?.operator_id || '—';
+    const batchNo      = data.batch_no      || queueRow?.batch || '—';
+    const checklistNo  = data.checklist_no  || queueRow?.sequence || '—';
+    const shift        = data.shift         || queueRow?.shift || '—';
+    const createdAt    = data.created_at    || queueRow?.time || '—';
+    const machineId    = data.machine_id    || queueRow?.machine_id || '—';
+
+    const payload  = data.payload || {};
+    const meta     = payload.metadata || {};
+    const summary  = payload.summary  || {};
+    const sections = payload.sections || [];
+
+    let html = '';
+
+    html += `<div class="panel-section">
+      <div class="panel-section-title">Submission Info</div>
+      <div class="info-grid">
+        <div class="info-item"><label>Operator</label><span>${operatorName}</span></div>
+        <div class="info-item"><label>Employee ID</label><span>${operatorId}</span></div>
+        <div class="info-item"><label>Machine</label><span>${machineId}</span></div>
+        <div class="info-item"><label>Shift</label><span>${shift}</span></div>
+        <div class="info-item"><label>Batch / Seq</label><span>${batchNo} / #${checklistNo}</span></div>
+        <div class="info-item"><label>Date</label><span>${meta.date || '—'}</span></div>
+        <div class="info-item"><label>Submitted</label><span>${typeof createdAt === 'string' ? createdAt.replace('T',' ').slice(0,16) : '—'}</span></div>
+      </div>
+    </div>`;
+
+    sections.forEach(section => {
+      if (!section.items || !section.items.length) return;
+      html += `<div class="panel-section">
+        <div class="panel-section-title">${section.title}</div>
+        <table class="checklist-table">
+          <thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead>
+          <tbody>`;
+      section.items.forEach((item, i) => {
+        const val = item.value || '—';
+        const specified = (item.specified_value || '').trim().toUpperCase();
+        const v = val.trim().toUpperCase();
+
+        // Determine pass/fail
+        const FAIL_VALUES = ['NOT OK', 'NO', 'NOT DONE', 'OFF', 'FAIL', 'NOK', 'FAILED', 'NG'];
+        const OK_VALUES   = ['OK', 'YES', 'DONE', 'ON', 'PASS', '✓', '✔', 'ACCEPTABLE'];
+
+        let cls = '';
+        if (v === '—' || v === '') {
+          cls = '';
+        } else if (FAIL_VALUES.includes(v) || v.includes('NOT OK') || v.includes('NOT DONE') || v.includes('NOK')) {
+          cls = 'val-notok';
+        } else if (OK_VALUES.includes(v) || v.includes('RH OK') || v.includes('LH OK')) {
+          cls = 'val-ok';
+        } else if (specified && !['TEXT', 'DATE', 'YES/NO', 'ON/OFF', 'OK / NOT OK', 'DONE / NOT DONE'].includes(specified)) {
+          // Out-of-bounds check for numeric/range answers (e.g. specified "5 TO 7 BAR", answer "3")
+          // If the answer is a number and specified contains a range, flag it
+          const numVal = parseFloat(val);
+          const rangeMatch = specified.match(/(\d+\.?\d*)\s*TO\s*(\d+\.?\d*)/);
+          if (!isNaN(numVal) && rangeMatch) {
+            const lo = parseFloat(rangeMatch[1]), hi = parseFloat(rangeMatch[2]);
+            cls = (numVal >= lo && numVal <= hi) ? 'val-ok' : 'val-notok';
+          }
+        }
+        const question = item.question || item.label || item.id;
+        html += `<tr>
+          <td style="color:#5a6e87;width:32px;text-align:center;">${item.serial_no || i+1}</td>
+          <td>${question}</td>
+          <td class="${cls}" style="white-space:nowrap;">${val}</td>
+        </tr>`;
+      });
+      html += `</tbody></table></div>`;
+    });
+
+    const SKIP_SUMMARY = new Set([
+      'verify_status','reviewed_by','rejection_reason',
+      'set_up_done_by_oe','machine_id','submit_time',
+      'set_up_approved_by_cc','set_up_approved_time'
+    ]);
+    const summaryEntries = Object.entries(summary).filter(([k]) => !SKIP_SUMMARY.has(k));
+    if (summaryEntries.length) {
+      html += `<div class="panel-section">
+        <div class="panel-section-title">Summary / Sign-off</div>
+        <div class="info-grid">`;
+      summaryEntries.forEach(([k, v]) => {
+        html += `<div class="info-item"><label>${k.replace(/_/g,' ')}</label><span>${v || '—'}</span></div>`;
+      });
+      html += `</div></div>`;
+    }
+
+    document.getElementById('panel-body').innerHTML = html;
+  }
+
+  async function loadExcelPreview(batch, slug, seq) {
+    const container = document.getElementById('excel-preview-content');
+    if (!container) return;
+    try {
+      const seqParam = seq ? `?seq=${encodeURIComponent(seq)}` : '';
+      const res = await fetch(`${API}/api/supervisor/preview/${encodeURIComponent(batch)}/${encodeURIComponent(slug)}${seqParam}`, { credentials: 'include' });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        container.innerHTML = `<p style="color:#5a6e87;font-size:0.83rem;padding:8px 0;">${err.error || 'Preview unavailable.'}</p>`;
+        return;
+      }
+      const data = await res.json();
+      if (data.error) {
+        container.innerHTML = `<p style="color:#5a6e87;font-size:0.83rem;padding:8px 0;">${data.error}</p>`;
+        return;
+      }
+
+      // Filter out entirely empty rows
+      const rows = (data.rows || []).filter(r => r.cells.some(c => c.trim() !== ''));
+      if (!rows.length) {
+        container.innerHTML = `<p style="color:#5a6e87;font-size:0.83rem;padding:8px 0;">No data in Excel file yet.</p>`;
+        return;
+      }
+
+      // Determine which columns actually have data (skip fully-empty columns)
+      // First find the rightmost used column
+      let maxCols = 0;
+      rows.forEach(r => {
+        for (let i = r.cells.length - 1; i >= 0; i--) {
+          if (r.cells[i].trim() !== '') { maxCols = Math.max(maxCols, i + 1); break; }
+        }
+      });
+      maxCols = Math.max(maxCols, 1);
+
+      // Build a set of column indices that have at least one non-empty cell
+      const usedColIndices = [];
+      for (let c = 0; c < maxCols; c++) {
+        const hasData = rows.some(r => (r.cells[c] || '').trim() !== '');
+        if (hasData) usedColIndices.push(c);
+      }
+
+      // Map used column index → original Excel letter (A, B, C…)
+      function idxToLetter(i) {
+        let n = i, s = '';
+        do { s = String.fromCharCode(65 + (n % 26)) + s; n = Math.floor(n / 26) - 1; } while (n >= 0);
+        return s;
+      }
+      const colLetters = usedColIndices.map(idxToLetter);
+
+      // Helper: classify cell value for colour-coding (Excel grid — neutral display only)
+      function classifyCell(val) {
+        if (!val || val.trim() === '' || val === 'None' || val === 'null') return '';
+        // Date patterns — purple tint for readability
+        if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}/.test(val) || /^\d{4}-\d{2}-\d{2}/.test(val)) return 'val-date has-value';
+        if (/^\d{1,2}:\d{2}/.test(val.trim())) return 'val-date has-value';
+        return 'has-value';
+      }
+
+      // Build table HTML
+      let html = `<div class="excel-table-wrap"><table class="excel-table">`;
+
+      // active_col is 1-based; convert to 0-based index for our cells array
+      const activeColIdx = (data.active_col != null) ? data.active_col - 1 : null;
+      // Find where activeColIdx lands in usedColIndices
+      const activeUsedPos = (activeColIdx !== null) ? usedColIndices.indexOf(activeColIdx) : -1;
+
+      // Column-letter header row — highlight the active column header
+      html += `<thead><tr class="col-header">`;
+      html += `<th class="row-num-header">#</th>`;
+      colLetters.forEach((l, i) => {
+        const isActive = i === activeUsedPos;
+        html += `<th${isActive ? ' class="col-active"' : ''}>${l}${isActive ? ' ◀' : ''}</th>`;
+      });
+      html += `</tr></thead>`;
+
+      // Data rows — only render used columns
+      html += `<tbody>`;
+      rows.forEach(r => {
+        const activeCells = usedColIndices.map(c => (r.cells[c] || ''));
+        const filledCount = activeCells.filter(c => c.trim() !== '' && c !== 'None').length;
+        const isSparse = filledCount <= 1;
+        html += `<tr${isSparse ? ' class="sparse-row"' : ''}>`;
+        html += `<td class="row-num">${r.index}</td>`;
+        activeCells.forEach((c, i) => {
+          const display = (c === 'None' || c === 'null') ? '' : c;
+          const cls = classifyCell(display);
+          const isActive = i === activeUsedPos;
+          const escaped = display.replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          const cellCls = [cls, isActive ? 'col-active-cell' : ''].filter(Boolean).join(' ');
+          html += `<td${cellCls ? ` class="${cellCls}"` : ''} title="${escaped}">${escaped}</td>`;
+        });
+        html += `</tr>`;
+      });
+      html += `</tbody></table></div>`;
+
+      container.innerHTML = html;
+    } catch (e) {
+      container.innerHTML = `<p style="color:#5a6e87;font-size:0.83rem;padding:8px 0;">Excel preview unavailable: ${e.message}</p>`;
+    }
+  }
+
+  function closePanel() {
+    document.getElementById('overlay').classList.remove('open');
+    document.getElementById('review-panel').classList.remove('open');
+    currentSubmission = null;
+  }
+
+  function showRejectForm() {
+    document.getElementById('reject-reason-wrap').classList.add('show');
+    document.getElementById('reject-reason-input').focus();
+  }
+  function hideRejectForm() {
+    document.getElementById('reject-reason-wrap').classList.remove('show');
+    document.getElementById('reject-reason-input').value = '';
+  }
+  function showPanelMsg(msg, type) {
+    const el = document.getElementById('panel-msg');
+    el.textContent = msg;
+    el.className = `panel-msg ${type}`;
+  }
+  function hidePanelMsg() {
+    const el = document.getElementById('panel-msg');
+    el.className = 'panel-msg';
+    el.textContent = '';
+  }
+
+  async function doApprove() {
+    if (!currentSubmission) return;
+    document.getElementById('btn-approve').disabled = true;
+    document.getElementById('btn-reject').disabled  = true;
+    try {
+      const res  = await fetch(`${API}/api/supervisor/review`, {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ submission_id: currentSubmission.id, action: 'approve' })
+      });
+      const data = await res.json();
+      if (!res.ok) { showPanelMsg(data.error || 'Approval failed.', 'error'); return; }
+      showPanelMsg('Submission approved successfully.', 'success');
+      document.getElementById('action-row').style.display = 'none';
+      const banner = document.getElementById('reviewed-banner');
+      banner.style.display = 'block';
+      banner.className = 'reviewed-banner approved';
+      banner.textContent = `Approved by ${user.name}`;
+      document.getElementById('modal-status-badge').innerHTML =
+        `<span class="badge badge-approved" style="font-size:0.78rem;">Approved</span>`;
+      await loadSubmissions();
+    } catch (e) {
+      showPanelMsg('Connection error.', 'error');
+    } finally {
+      document.getElementById('btn-approve').disabled = false;
+      document.getElementById('btn-reject').disabled  = false;
+    }
+  }
+
+  async function doReject() {
+    if (!currentSubmission) return;
+    const reason = document.getElementById('reject-reason-input').value.trim();
+    if (!reason) { document.getElementById('reject-reason-input').focus(); return; }
+    try {
+      const res  = await fetch(`${API}/api/supervisor/review`, {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ submission_id: currentSubmission.id, action: 'reject', reason })
+      });
+      const data = await res.json();
+      if (!res.ok) { showPanelMsg(data.error || 'Rejection failed.', 'error'); return; }
+      showPanelMsg('Submission rejected.', 'success');
+      hideRejectForm();
+      document.getElementById('action-row').style.display = 'none';
+      const banner = document.getElementById('reviewed-banner');
+      banner.style.display = 'block';
+      banner.className = 'reviewed-banner rejected';
+      banner.textContent = `Rejected by ${user.name} — "${reason}"`;
+      document.getElementById('modal-status-badge').innerHTML =
+        `<span class="badge badge-rejected" style="font-size:0.78rem;">Rejected</span>`;
+      await loadSubmissions();
+    } catch (e) {
+      showPanelMsg('Connection error.', 'error');
+    }
   }
 
   async function signOut() {
     await fetch(`${API}/api/logout`, { method: 'POST', credentials: 'include' }).catch(() => {});
     localStorage.removeItem('mahle_user');
-    window.location.href = 'login.html';
+    window.location.href = '/login';
   }
 
-  loadSubmissions();
-  // Auto-refresh every 30 seconds
+  // ── AI Maintenance Alerts ──
+  async function runAIAnalysis() {
+    const btn = document.getElementById('btn-run-ai');
+    const spinner = document.getElementById('ai-alerts-spinner');
+    const empty = document.getElementById('ai-alerts-empty');
+    const list = document.getElementById('ai-alerts-list');
+    const error = document.getElementById('ai-alerts-error');
+
+    btn.disabled = true;
+    spinner.classList.add('show');
+    empty.style.display = 'none';
+    list.style.display = 'none';
+    error.style.display = 'none';
+
+    try {
+      const res = await fetch(`${API}/api/ai/maintenance-alerts`, { credentials: 'include' });
+      if (res.status === 401) { window.location.href = '/login'; return; }
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Analysis failed');
+
+      spinner.classList.remove('show');
+
+      if (!data.alerts || data.alerts.length === 0) {
+        empty.textContent = data.summary || 'No maintenance alerts detected. Plant health looks good.';
+        empty.style.display = 'block';
+        return;
+      }
+
+      // Render alerts
+      list.innerHTML = data.alerts.map(alert => `
+        <div class="ai-alert-item">
+          <div class="ai-alert-item-header">
+            <span class="ai-alert-machine">${alert.machine}</span>
+            <span class="ai-alert-badge ${alert.alert_level.toLowerCase()}">${alert.alert_level}</span>
+          </div>
+          <div class="ai-alert-pattern">${alert.pattern}</div>
+          <div class="ai-alert-recommendation"><strong>Recommended:</strong> ${alert.recommendation}</div>
+        </div>
+      `).join('');
+
+      if (data.summary) {
+        list.innerHTML += `<div class="ai-alerts-summary">${data.summary}</div>`;
+      }
+
+      if (data.generated_at) {
+        list.innerHTML += `<div class="ai-alerts-meta">Generated: ${data.generated_at} • Data points: ${data.data_points || 0}</div>`;
+      }
+
+      list.style.display = 'flex';
+    } catch (e) {
+      spinner.classList.remove('show');
+      error.textContent = `Failed to generate alerts: ${e.message}`;
+      error.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // Auto-refresh AI alerts every 24 hours
+  setInterval(runAIAnalysis, 24 * 60 * 60 * 1000);
+
+  // ── Boot: use server-injected data immediately, no fetch needed ──
+  allSubmissions = _serverData;
+  const _pending = allSubmissions.filter(s => s.status === 'Pending').length;
+  document.getElementById('stat-total').textContent   = allSubmissions.length;
+  document.getElementById('stat-pending').textContent = _pending;
+  document.getElementById('stat-time').textContent    = new Date().toLocaleTimeString('en-IN');
+  populateFilterDropdowns();
+  renderTable();
+
+  // Auto-refresh every 30s via fetch
   setInterval(loadSubmissions, 30000);
 </script>
 </body>

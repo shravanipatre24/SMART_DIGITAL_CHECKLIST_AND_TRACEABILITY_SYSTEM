@@ -15,10 +15,10 @@ class Config:
     ACTIVE_DIR = BASE_DIR / "data" / "active"
     USERS_FILE = BASE_DIR / "users.json"
     
-    # Database
+    # Database — absolute path so it works regardless of working directory
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         "DATABASE_URL",
-        "mysql+pymysql://root:password@localhost/mahle_db"
+        f"sqlite:///{BASE_DIR / 'instance' / 'checklist.db'}"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     

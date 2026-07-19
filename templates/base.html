@@ -6,7 +6,7 @@
     <title>{% block title %}Checklist Forms{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   </head>
-  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}?v={{ cache_bust }}"></script>
   <body>
     <div class="page-shell">
       {% block content %}{% endblock %}

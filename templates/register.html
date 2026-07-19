@@ -38,7 +38,7 @@
   .success-msg { background: #dcfce7; color: #15803d; border: 1px solid #86efac; border-radius: 7px; padding: 10px 14px; font-size: 0.83rem; margin-bottom: 16px; display: none; }
 </style>
 </head>
-<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}?v={{ cache_bust }}"></script>
 <body>
 <div class="topbar">
   <div class="topbar-brand">
@@ -80,7 +80,7 @@
     <div class="form-row">
       <div class="form-group">
         <label class="form-label">Role</label>
-        <select class="form-select" id="role">
+        <select class="form-select" id="role" onchange="toggleChecklistSection()">
           <option value="Operator">Operator</option>
           <option value="Supervisor">Supervisor</option>
           <option value="Admin">Admin</option>
@@ -89,7 +89,7 @@
     </div>
   </div>
 
-  <div class="section-card">
+  <div class="section-card" id="checklist-section" style="display:block;">
     <div class="section-title">Checklist Assignment</div>
     <p style="font-size:0.83rem;color:#5a6e87;margin-bottom:20px;">Select the checklists this operator will be responsible for</p>
 
@@ -124,6 +124,18 @@
 
 <script>
   const API = window.location.origin;
+
+  function toggleChecklistSection() {
+    const role = document.getElementById('role').value;
+    const section = document.getElementById('checklist-section');
+    if (role === 'Operator') {
+      section.style.display = 'block';
+    } else {
+      section.style.display = 'none';
+      // Uncheck all checkboxes so they don't get submitted
+      document.querySelectorAll('#checklist-section input[type=checkbox]').forEach(cb => cb.checked = false);
+    }
+  }
 
   async function doRegister() {
     const name     = document.getElementById('name').value.trim();

@@ -8,5 +8,5 @@
 <script>
   window.CHECKLIST_SLUG = "{{ checklist_slug }}";
 </script>
-<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}?v={{ cache_bust }}"></script>
 {% endblock %}

@@ -232,22 +232,6 @@
           "question": "Check all bolts for Thread and Head Damage. If found NOT OK, replace it.",
           "answer_type": "OK/NOT OK",
           "value": ""
-        },
-        {
-          "id": "activity_27",
-          "serial_no": "Created By",
-          "item": "",
-          "question": "Rishabh G.",
-          "answer_type": "OK/NOT OK",
-          "value": ""
-        },
-        {
-          "id": "activity_28",
-          "serial_no": "Approved By",
-          "item": "",
-          "question": "Yogesh B.",
-          "answer_type": "OK/NOT OK",
-          "value": ""
         }
       ]
     }
@@ -257,7 +241,6 @@
     "set_up_end_time": "",
     "total_set_up_time": "",
     "set_up_done_by_oe": "",
-    "set_up_approved_by_cc": "",
     "set_up_verified_by_setter": "",
     "set_up_approved_time": ""
   }

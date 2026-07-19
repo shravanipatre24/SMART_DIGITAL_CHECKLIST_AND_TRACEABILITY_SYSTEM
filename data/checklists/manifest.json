@@ -62,8 +62,8 @@
   {
     "slug": "1b_clinching",
     "category": "3. EP6 START & End of shift checklist",
-    "title": "Altroz Clinching",
-    "machine_type": "Altroz Clinching",
+    "title": "EP-6 Clinching",
+    "machine_type": "EP-6 Clinching",
     "source_workbook": "1B. CLINCHING.xlsx",
     "form_path": "/forms/1b_clinching",
     "schema_path": "data/checklists/3_ep6_start_end_of_shift_checklist/1b_clinching.json",
@@ -72,8 +72,8 @@
   {
     "slug": "2_dlt",
     "category": "3. EP6 START & End of shift checklist",
-    "title": "Altroz Leak Testing",
-    "machine_type": "Altroz Leak Testing",
+    "title": "EP6 leak testing (2)",
+    "machine_type": "EP6 leak testing (2)",
     "source_workbook": "2. DLT.xlsx",
     "form_path": "/forms/2_dlt",
     "schema_path": "data/checklists/3_ep6_start_end_of_shift_checklist/2_dlt.json",

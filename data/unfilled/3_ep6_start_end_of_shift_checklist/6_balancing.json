@@ -124,8 +124,8 @@
         {
           "id": "activity_12",
           "serial_no": "1",
-          "item": "",
-          "question": "AUTO and MANUAL mode verification For OK Condition:- In AUTO mode before balancing (Before getting Intol Value) of the FM assembly try to remove fan motor assembly form fixture, FM assembly should not De-clamp. (FM-Fan Motor)\nFor NOT OK condition:- In MANUAL mode before balancing (Before getting Intol Value)  of the  fan motor assembly try to remove fan motor assembly from fixture, FM assembly will De-clamp.",
+          "item": "AUTO and MANUAL mode verification",
+          "question": "For OK Condition:- In AUTO mode before balancing (Before getting Intol Value) of the FM assembly try to remove fan motor assembly form fixture, FM assembly should not De-clamp. (FM-Fan Motor)\nFor NOT OK condition:- In MANUAL mode before balancing (Before getting Intol Value)  of the  fan motor assembly try to remove fan motor assembly from fixture, FM assembly will De-clamp.",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
@@ -133,8 +133,8 @@
         {
           "id": "activity_13",
           "serial_no": "2",
-          "item": "",
-          "question": "Safety door Keep the safety door open and Try to start the machine.Machine will not Start.",
+          "item": "Safety door",
+          "question": "Keep the safety door open and Try to start the machine.Machine will not Start.",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "value": ""
@@ -179,8 +179,8 @@
         {
           "id": "activity_17",
           "serial_no": "1",
-          "item": "",
-          "question": "AUTO and MANUAL mode verification For OK Condition:- In AUTO mode before balancing (Before getting Intol Value) of the FM assembly try to remove fan motor assembly form fixture, FM assembly should not De-clamp. (FM-Fan Motor)\nFor NOT OK condition:- In MANUAL mode before balancing (Before getting Intol Value)  of the  fan motor assembly try to remove fan motor assembly from fixture, FM assembly will De-clamp.",
+          "item": "AUTO and MANUAL mode verification",
+          "question": "For OK Condition:- In AUTO mode before balancing (Before getting Intol Value) of the FM assembly try to remove fan motor assembly form fixture, FM assembly should not De-clamp. (FM-Fan Motor)\nFor NOT OK condition:- In MANUAL mode before balancing (Before getting Intol Value)  of the  fan motor assembly try to remove fan motor assembly from fixture, FM assembly will De-clamp.",
           "specified_value": "OK / NOT OK",
           "answer_type": "OK / NOT OK",
           "value": ""
@@ -188,8 +188,8 @@
         {
           "id": "activity_18",
           "serial_no": "2",
-          "item": "",
-          "question": "Safety door Keep the safety door open and Try to start the machine.Machine will not Start.",
+          "item": "Safety door",
+          "question": "Keep the safety door open and Try to start the machine.Machine will not Start.",
           "specified_value": "YES/NO",
           "answer_type": "YES/NO",
           "value": ""

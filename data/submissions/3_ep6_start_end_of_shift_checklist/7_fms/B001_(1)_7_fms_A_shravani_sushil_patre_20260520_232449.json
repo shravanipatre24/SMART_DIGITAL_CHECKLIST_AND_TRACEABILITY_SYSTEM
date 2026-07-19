@@ -1,0 +1,196 @@
+{
+  "metadata": {
+    "shift": "A",
+    "condition": "01",
+    "date": "2222-02-22"
+  },
+  "sections": [
+    {
+      "title": "SHIFT START UP CHECK LIST :-",
+      "items": [
+        {
+          "id": "activity_01",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_02",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_03",
+          "value": "OFF",
+          "specified_value": "ON/OFF",
+          "answer_type": "ON/OFF",
+          "status": ""
+        },
+        {
+          "id": "activity_04",
+          "value": "5.6",
+          "specified_value": "5 To 7 BAR",
+          "answer_type": "Text",
+          "status": ""
+        },
+        {
+          "id": "activity_05",
+          "value": "DONE",
+          "specified_value": "DONE / NOT DONE",
+          "answer_type": "DONE / NOT DONE",
+          "status": ""
+        },
+        {
+          "id": "activity_06",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_07",
+          "value": "NOT OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": "not_ok"
+        },
+        {
+          "id": "activity_08",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_09",
+          "value": "NO",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "title": "SHIFT START UP CHECK LIST :- - Poka Yoke Validation",
+      "items": [
+        {
+          "id": "activity_10",
+          "value": "OK",
+          "specified_value": "For NOT OK condition:- Do motor shroud locking screw half torque, FMS assembly will not get de-clamped and barcode will not Generate\nFor OK condiion:- Do motor shroud locking screw complete torque as per requirement, FMS assembly will not de-clamped and barcode will Generate | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_11",
+          "value": "NOT OK",
+          "specified_value": "For NOT OK condition:- Do resistor locking screw half torque fan motor shroud assembly will not get de-clamped and barcode will not Generate\nFor OK condition:-Do resistor locking screw complete torque as per requirement  fan motor shroud assembly will get de-clamped and barcode will Generate | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": "not_ok"
+        },
+        {
+          "id": "activity_12",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_13",
+          "value": "NOT OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": "not_ok"
+        },
+        {
+          "id": "activity_14",
+          "value": "OK",
+          "specified_value": "For NOT OK Condition : FMS Assembly will not get clamped and Gun will not Active if Motor Barcode not scanned by Scanner. \nFor OK Condition : FMS Assembly will  get clamped and Gun will  Active if Motor Barcode scanned by Scanner. | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "title": "END OF SHIFT CHECK POINTS :-",
+      "items": [
+        {
+          "id": "activity_15",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_16",
+          "value": "NO",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_17",
+          "value": "ON",
+          "specified_value": "ON/OFF",
+          "answer_type": "ON/OFF",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "title": "END OF SHIFT CHECK POINTS :- - Poka Yoke Validation",
+      "items": [
+        {
+          "id": "activity_18",
+          "value": "OK",
+          "specified_value": "For NOT OK condition:- Do motor shroud locking screw half torque, FMS assembly will not get de-clamped and barcode will not Generate\nFor OK condiion:- Do motor shroud locking screw complete torque as per requirement, FMS assembly will not de-clamped and barcode will Generate | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_19",
+          "value": "OK",
+          "specified_value": "For NOT OK condition:- Do resistor locking screw half torque fan motor shroud assembly will not get de-clamped and barcode will not Generate\nFor OK condition:-Do resistor locking screw complete torque as per requirement  fan motor shroud assembly will get de-clamped and barcode will Generate | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_20",
+          "value": "NOT OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": "not_ok"
+        },
+        {
+          "id": "activity_21",
+          "value": "OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": ""
+        },
+        {
+          "id": "activity_22",
+          "value": "NOT OK",
+          "specified_value": "For NOT OK Condition : FMS Assembly will not get clamped and Gun will not Active if Motor Barcode not scanned by Scanner. \nFor OK Condition : FMS Assembly will  get clamped and Gun will  Active if Motor Barcode scanned by Scanner. | OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": "not_ok"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "summary_shift_start_up_check_list_name_sign_of_person_attending": "SHRAAVNI",
+    "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": "HIBA",
+    "summary_end_of_shift_check_points_name_sign_of_person_attending": "SHRAVANI",
+    "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": "HIBA",
+    "set_up_done_by": "Shravani Sushil Patre",
+    "set_up_done_by_oe": "Shravani Sushil Patre (OP003)",
+    "machine_id": "MACH002",
+    "submit_time": "2026-05-20 23:24:49",
+    "verify_status": "Rejected",
+    "reviewed_by": "Demo Supervisor",
+    "rejection_reason": "BALBLA"
+  }
+}

@@ -13,6 +13,7 @@ class ChecklistService:
     def __init__(self, schema_dir: Path, template_dir: Path):
         self._schema_dir = schema_dir
         self._template_dir = template_dir
+        self._base_dir = schema_dir.parent.parent
         self._manifest_cache = None
     
     def _load_manifest(self) -> list[dict]:
@@ -34,6 +35,7 @@ class ChecklistService:
     def invalidate_cache(self):
         """Invalidate manifest cache."""
         self._manifest_cache = None
+        self.get_all_checklists.cache_clear()
     
     @lru_cache(maxsize=32)
     def get_all_checklists(self) -> list[dict]:
@@ -49,7 +51,7 @@ class ChecklistService:
         return None
     
     def get_schema(self, slug: str) -> Optional[dict]:
-        """Get checklist schema."""
+        """Get checklist schema — always reads fresh from disk (no cache)."""
         entry = self.get_checklist_by_slug(slug)
         if not entry:
             return None
@@ -58,9 +60,7 @@ class ChecklistService:
         if not schema_path:
             return None
         
-        full_path = Path(schema_path)
-        if not full_path.is_absolute():
-            full_path = self._schema_dir.parent / schema_path
+        full_path = self._resolve_manifest_path(schema_path, self._schema_dir)
         
         if full_path.exists():
             try:
@@ -79,9 +79,7 @@ class ChecklistService:
         if not template_path:
             return {"metadata": {}, "sections": [], "summary": {}}
         
-        full_path = Path(template_path)
-        if not full_path.is_absolute():
-            full_path = self._schema_dir.parent / template_path
+        full_path = self._resolve_manifest_path(template_path, self._template_dir)
         
         if full_path.exists():
             try:
@@ -90,6 +88,18 @@ class ChecklistService:
                 logger.error(f"Failed to load template for {slug}: {e}")
         
         return {"metadata": {}, "sections": [], "summary": {}}
+
+    def _resolve_manifest_path(self, manifest_path: str, default_dir: Path) -> Path:
+        """Resolve manifest paths written relative to project root or a data subdir."""
+        path = Path(manifest_path)
+        if path.is_absolute():
+            return path
+
+        root_relative = self._base_dir / path
+        if root_relative.exists():
+            return root_relative
+
+        return default_dir / path
     
     def validate_submission(self, payload: dict) -> tuple[bool, str]:
         """Validate checklist submission payload."""
@@ -118,7 +128,22 @@ class ChecklistService:
                 return False, f"Section {idx} missing title"
             if "items" not in section:
                 return False, f"Section {idx} missing items"
-        
+            # Ensure every item has a non-empty value
+            # Skip auto-managed and supervisor signature fields
+            _auto_ids = {
+                "date", "set_up_start_time", "set_up_end_time",
+                "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator",
+                "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator",
+                "set_up_approved_by_cc", "set_up_approved_time",
+            }
+            for item in section.get("items", []):
+                item_id = item.get("id", "")
+                if item_id in _auto_ids or item_id.endswith("_signature_png"):
+                    continue
+                val = str(item.get("value", "")).strip()
+                if not val:
+                    label = item_id or f"item in section '{section['title']}'"
+                    return False, f"Field '{label}' in section '{section['title']}' is required"        
         # Validate summary
         summary = payload.get("summary", {})
         if not isinstance(summary, dict):

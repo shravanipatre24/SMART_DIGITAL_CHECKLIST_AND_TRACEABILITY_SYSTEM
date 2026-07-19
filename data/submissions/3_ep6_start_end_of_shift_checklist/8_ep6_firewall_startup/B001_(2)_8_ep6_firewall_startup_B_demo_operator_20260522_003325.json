@@ -1,0 +1,112 @@
+{
+  "metadata": {
+    "shift": "B",
+    "condition": "01",
+    "date": "2026-05-22"
+  },
+  "sections": [
+    {
+      "title": "SHIFT START UP CHECK LIST :-",
+      "items": [
+        {
+          "id": "activity_01",
+          "value": "NO",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": "not_ok"
+        },
+        {
+          "id": "activity_02",
+          "value": "NO",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": "not_ok"
+        },
+        {
+          "id": "activity_03",
+          "value": "ON",
+          "specified_value": "ON/OFF",
+          "answer_type": "ON/OFF",
+          "status": ""
+        },
+        {
+          "id": "activity_04",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_05",
+          "value": "NOT OK",
+          "specified_value": "OK / NOT OK",
+          "answer_type": "OK / NOT OK",
+          "status": "not_ok"
+        },
+        {
+          "id": "activity_06",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_07",
+          "value": "DONE",
+          "specified_value": "DONE / NOT DONE",
+          "answer_type": "DONE / NOT DONE",
+          "status": ""
+        },
+        {
+          "id": "activity_08",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "title": "END OF SHIFT CHECK POINTS :-",
+      "items": [
+        {
+          "id": "activity_09",
+          "value": "YES",
+          "specified_value": "YES/NO",
+          "answer_type": "YES/NO",
+          "status": ""
+        },
+        {
+          "id": "activity_10",
+          "value": "OFF",
+          "specified_value": "ON/OFF",
+          "answer_type": "ON/OFF",
+          "status": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "summary_shift_start_up_check_list_name_sign_of_person_attending": "Demo Operator",
+    "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": "",
+    "summary_end_of_shift_check_points_name_sign_of_person_attending": "Demo Operator",
+    "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": "",
+    "set_up_done_by": "Demo Operator",
+    "set_up_done_by_oe": "Demo Operator (OP001)",
+    "machine_id": "MACH001",
+    "submit_time": "2026-05-22 00:33:25",
+    "verify_status": "Approved",
+    "reviewed_by": "Demo Supervisor",
+    "set_up_approved_by_cc": "Demo Supervisor",
+    "set_up_approved_time": "2026-05-22T00:34:42"
+  },
+  "audit": {
+    "employee_id": "OP001",
+    "machine_id": "MACH001",
+    "shift": "B",
+    "submitted_at": "2026-05-22T00:33:25",
+    "approval_status": "Approved",
+    "approved_by": "Demo Supervisor",
+    "approved_at": "2026-05-22T00:34:42"
+  }
+}

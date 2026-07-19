@@ -1,7 +1,7 @@
 {
   "checklist_type": "2_dlt",
   "category": "3. EP6 START & End of shift checklist",
-  "machine_type": "Altroz Leak Testing",
+  "machine_type": "EP6 leak testing (2)",
   "title": "FORM:-  START UP & END OF SHIFT CHECKLIST",
   "source_workbook": "2. DLT.xlsx",
   "metadata": {
@@ -142,11 +142,14 @@
         {
           "id": "activity_15",
           "serial_no": "15",
-          "item": "",
-          "question": "Leak rate/Leak Testing Validation For OK & NOT OK",
-          "specified_value": "For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come. | LH side OK/NOK | RH side OK/NOK | OK / NOT OK | OK / NOT OK",
-          "answer_type": "OK / NOT OK",
-          "value": ""
+          "item": "RH OK / LH OK",
+          "question": "Leak rate/Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
+          "specified_value": "RH OK | LH OK",
+          "answer_type": "SIDE_OK_NOK",
+          "value": {
+            "rh": "",
+            "lh": ""
+          }
         }
       ]
     },
@@ -154,11 +157,11 @@
       "title": "SHIFT START UP CHECK LIST :- - Poka Yoke Validation",
       "items": [
         {
-          "id": "activity_16",
+          "id": "activity_17",
           "serial_no": "1",
-          "item": "",
-          "question": "Drain Plug Tightning Torque",
-          "specified_value": "OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Require torque by Electric Gun till Auto shut off Again Press Cycle Start Button then cycle will start\nNOT OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Half torque by Electric Gun before Auto shut off Again Press Cycle Start Button then cycle will not start | OK / NOT OK",
+          "item": "Drain Plug Tightning Torque",
+          "question": "OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Require torque by Electric Gun till Auto shut off Again Press Cycle Start Button then cycle will start\nNOT OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Half torque by Electric Gun before Auto shut off Again Press Cycle Start Button then cycle will not start",
+          "specified_value": "",
           "answer_type": "OK / NOT OK",
           "value": ""
         }
@@ -168,7 +171,7 @@
       "title": "END OF SHIFT CHECK POINTS :-",
       "items": [
         {
-          "id": "activity_17",
+          "id": "activity_18",
           "serial_no": "1",
           "item": "",
           "question": "Clean inside and outside the leak testing machine, Tool & Working area, oil spillage.",
@@ -177,7 +180,7 @@
           "value": ""
         },
         {
-          "id": "activity_18",
+          "id": "activity_19",
           "serial_no": "2",
           "item": "",
           "question": "Removal and record of rejection",
@@ -186,7 +189,7 @@
           "value": ""
         },
         {
-          "id": "activity_19",
+          "id": "activity_20",
           "serial_no": "3",
           "item": "",
           "question": "Switch off power supply",
@@ -195,13 +198,16 @@
           "value": ""
         },
         {
-          "id": "activity_20",
+          "id": "activity_21",
           "serial_no": "4",
-          "item": "",
-          "question": "Leak Testing Validation For OK & NOT OK",
-          "specified_value": "For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come. | LH side OK/NOK | RH side OK/NOK | OK / NOT OK | OK / NOT OK",
-          "answer_type": "OK / NOT OK",
-          "value": ""
+          "item": "RH OK / LH OK",
+          "question": "Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
+          "specified_value": "RH OK | LH OK",
+          "answer_type": "SIDE_OK_NOK",
+          "value": {
+            "rh": "",
+            "lh": ""
+          }
         }
       ]
     },
@@ -209,11 +215,11 @@
       "title": "END OF SHIFT CHECK POINTS :- - Poka Yoke Validation",
       "items": [
         {
-          "id": "activity_21",
+          "id": "activity_23",
           "serial_no": "1",
-          "item": "",
-          "question": "Drain Plug Tightning Torque",
-          "specified_value": "OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Require torque by Electric Gun till Auto shut off Again Press Cycle Start Button then cycle will start\nNOT OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Half torque by Electric Gun before Auto shut off Again Press Cycle Start Button then cycle will not start | OK / NOT OK",
+          "item": "Drain Plug Tightning Torque",
+          "question": "OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Require torque by Electric Gun till Auto shut off Again Press Cycle Start Button then cycle will start\nNOT OK Condition-Put the part on Leak Testing Fixture and Press Cycle Start Button and Tight Drain Plug with Half torque by Electric Gun before Auto shut off Again Press Cycle Start Button then cycle will not start",
+          "specified_value": "",
           "answer_type": "OK / NOT OK",
           "value": ""
         }

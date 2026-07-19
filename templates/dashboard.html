@@ -140,7 +140,7 @@
         .hidden { display: none; }
     </style>
 </head>
-<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}?v={{ cache_bust }}"></script>
 <body>
 
     <aside class="sidebar">

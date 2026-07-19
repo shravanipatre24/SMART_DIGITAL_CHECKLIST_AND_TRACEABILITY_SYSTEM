@@ -60,6 +60,17 @@ class SubmissionService:
             payload["summary"]["machine_id"] = machine_id if machine_id else "Unknown"
             payload["summary"]["submit_time"] = saved_at.strftime("%Y-%m-%d %H:%M:%S")
             payload["summary"]["verify_status"] = "Pending"
+
+            # Audit block — server-generated, never overwritten by client
+            payload["audit"] = {
+                "employee_id":   operator_id or "Unknown",
+                "machine_id":    machine_id or "Unknown",
+                "shift":         shift,
+                "submitted_at":  saved_at.strftime("%Y-%m-%dT%H:%M:%S"),
+                "approval_status": "Pending",
+                "approved_by":   None,
+                "approved_at":   None,
+            }
              
             # Auto-fill date if not provided
             if "metadata" in payload and not payload["metadata"].get("date"):
@@ -94,31 +105,51 @@ class SubmissionService:
             return False, str(e), None
     
     def get_pending_submissions(self) -> list[dict]:
-        """Get all pending submissions."""
+        """Get all pending submissions by reading JSON content."""
         submissions = []
-        
+
         if not self._submission_dir.exists():
             return submissions
-        
+
         for root, _, files in os.walk(self._submission_dir):
             for filename in files:
-                if filename.endswith(".json") and not filename.startswith("~$"):
-                    try:
-                        parts = filename.split("_")
-                        if len(parts) >= 7:
-                            current_slug = Path(root).name
-                            submissions.append({
-                                "filename": filename,
-                                "batch": parts[0],
-                                "sequence": parts[1].replace("(", "").replace(")", ""),
-                                "slug": current_slug,
-                                "shift": parts[3],
-                                "operator": parts[4],
-                                "time": f"{parts[5]} {parts[6].replace('.json', '')}"
-                            })
-                    except Exception as e:
-                        logger.error(f"Failed to parse filename {filename}: {e}")
-        
+                if not filename.endswith(".json") or filename.startswith("~$"):
+                    continue
+                filepath = Path(root) / filename
+                try:
+                    data = json.loads(filepath.read_text(encoding="utf-8"))
+
+                    # Extract fields from JSON content (written by save_submission)
+                    summary  = data.get("summary", {})
+                    metadata = data.get("metadata", {})
+
+                    operator  = summary.get("set_up_done_by", "Unknown")
+                    shift     = metadata.get("shift") or summary.get("shift", "—")
+                    submitted = summary.get("submit_time", "")
+                    status    = summary.get("verify_status", "Pending")
+
+                    # Parse batch/sequence from filename: B001_(2)_slug_...
+                    slug = Path(root).name
+                    batch    = "—"
+                    sequence = "—"
+                    m = re.match(r'^(B\d+)_\((\d+)\)', filename)
+                    if m:
+                        batch    = m.group(1)
+                        sequence = m.group(2)
+
+                    submissions.append({
+                        "filename": filename,
+                        "batch":    batch,
+                        "sequence": sequence,
+                        "slug":     slug,
+                        "shift":    shift,
+                        "operator": operator,
+                        "time":     submitted,
+                        "status":   status,
+                    })
+                except Exception as e:
+                    logger.error(f"Failed to read submission {filename}: {e}")
+
         submissions.sort(key=lambda x: x.get("time", ""), reverse=True)
         return submissions
     
