@@ -18,6 +18,16 @@ function $all(selector, root = document) {
   return [...root.querySelectorAll(selector)];
 }
 
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
 function showMessage(target, message, type = "success") {
   if (!target) return;
   target.className = `notice notice-${type}`;
@@ -54,10 +64,34 @@ function getItemStatus(item, value) {
     return "not_ok";
   }
 
+<<<<<<< HEAD
   const range = parseNumericRange(item.specified_value || item.reference || "");
   if (!range) return "";
 
   const numericValue = Number.parseFloat(String(value).replace(/,/g, ""));
+=======
+  const rule = item.validation_rule || {};
+  const numericValue = Number.parseFloat(String(value).replace(/,/g, ""));
+  if (rule.type === "range" && Number.isFinite(numericValue)) {
+    return numericValue < Number(rule.min) || numericValue > Number(rule.max) ? "out_of_bound" : "";
+  }
+  if (rule.type === "min" && Number.isFinite(numericValue)) {
+    return numericValue < Number(rule.min) ? "out_of_bound" : "";
+  }
+  if (rule.type === "max" && Number.isFinite(numericValue)) {
+    return numericValue > Number(rule.max) ? "out_of_bound" : "";
+  }
+  if (rule.type === "exact_number" && Number.isFinite(numericValue)) {
+    return numericValue !== Number(rule.value) ? "invalid_value" : "";
+  }
+  if (rule.type === "exact_text" && normalizedValue !== normalizeStatusText(rule.value)) {
+    return "invalid_value";
+  }
+
+  const range = parseNumericRange(item.specified_value || item.reference || "");
+  if (!range) return "";
+
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
   if (!Number.isFinite(numericValue)) return "";
   return numericValue < range.min || numericValue > range.max ? "out_of_bound" : "";
 }
@@ -65,6 +99,10 @@ function getItemStatus(item, value) {
 function getStatusMessage(status) {
   if (status === "not_ok") return "Not OK";
   if (status === "out_of_bound") return "Out of bounds";
+<<<<<<< HEAD
+=======
+  if (status === "invalid_value") return "Invalid value";
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
   return "";
 }
 
@@ -171,7 +209,7 @@ function setupOperatorPage() {
                   <div><strong>Description:</strong> ${item.description || "Checklist ready to fill"}</div>
                 </div>
                 <div class="card-actions">
-                  <a class="btn btn-primary" href="/forms/${item.slug}">Open Form</a>
+                  <a class="btn btn-primary" href="/checklist/${item.id || item.slug}">Open Form</a>
                 </div>
               </article>
             `).join("")}
@@ -277,11 +315,19 @@ const OPERATOR_NAME_IDS = new Set([
   "set_up_done_by_oe",
   "summary_shift_start_up_check_list_name_sign_of_person_attending",
   "summary_end_of_shift_check_points_name_sign_of_person_attending",
+<<<<<<< HEAD
+=======
+  "summary_checked_by_oe",   // FPA — checked by operator
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 ]);
 const SUPERVISOR_NAME_IDS = new Set([
   "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator",
   "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator",
   "set_up_approved_by_cc",
+<<<<<<< HEAD
+=======
+  "summary_approved_by_cc",  // FPA — approved by supervisor/CC
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 ]);
 
 // ── Date/time helpers ──
@@ -335,6 +381,7 @@ function createInput(field, value = "") {
     input.title    = 'This field is filled by the supervisor upon approval';
     return input;
   }
+<<<<<<< HEAD
   // Shift field: render as a free-text input (no A/B/C restriction)
   if (field.id === "shift") {
     const input = document.createElement("input");
@@ -346,6 +393,8 @@ function createInput(field, value = "") {
     return input;
   }
 
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
   if (field.input_type === "select") {
     const select = document.createElement("select");
     select.name = field.id;
@@ -462,11 +511,16 @@ function buildSheetFieldTable(title, fields, initialValues, groupName) {
 }
 
 function buildSectionTable(section, initialValues) {
+  if (section.table_columns && section.table_columns.length) {
+    return buildWorkbookSectionTable(section, initialValues);
+  }
+
   const wrapper = document.createElement("div");
   wrapper.className = "sheet-table-wrap";
 
   const table = document.createElement("table");
   table.className = "sheet-table";
+  const hasVisuals = (section.items || []).some((item) => item.visual_path || item.visual_text);
 
   const thead = document.createElement("thead");
   thead.innerHTML = `
@@ -475,6 +529,8 @@ function buildSectionTable(section, initialValues) {
       <th>Item</th>
       <th>Check Point</th>
       <th>Reference</th>
+      ${hasVisuals ? "<th>Visual</th>" : ""}
+      ${hasVisuals ? "<th>Method</th>" : ""}
       <th>Answer</th>
     </tr>
   `;
@@ -485,11 +541,24 @@ function buildSectionTable(section, initialValues) {
   section.items.forEach((item, index) => {
     const row = document.createElement("tr");
     row.dataset.fieldId = item.id;
+<<<<<<< HEAD
     row.innerHTML = `
       <td>${item.serial_no || index + 1}</td>
       <td>${item.item || "-"}</td>
       <td>${item.label || item.question || "-"}</td>
       <td>${item.specified_value || item.reference || "-"}</td>
+=======
+    const visualHtml = item.visual_path
+      ? `<img class="visual-cell-image" src="${escapeHtml(item.visual_path)}" alt="${escapeHtml(item.question || item.label || "Visual reference")}">`
+      : escapeHtml(item.visual_text || "-");
+    row.innerHTML = `
+      <td>${escapeHtml(item.serial_no || index + 1)}</td>
+      <td>${escapeHtml(item.item || "-")}</td>
+      <td>${escapeHtml(item.label || item.question || "-")}</td>
+      <td>${escapeHtml(item.specified_value || item.reference || "-")}</td>
+      ${hasVisuals ? `<td class="visual-cell">${visualHtml}</td>` : ""}
+      ${hasVisuals ? `<td>${escapeHtml(item.measurement_method || "-")}</td>` : ""}
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
       <td></td>
     `;
 
@@ -505,6 +574,7 @@ function buildSectionTable(section, initialValues) {
     }
 
     const answerCell = row.lastElementChild;
+<<<<<<< HEAD
     if (item.input_type === "side_select" && Array.isArray(item.side_answers)) {
       const group = document.createElement("div");
       group.className = "side-answer-group";
@@ -542,6 +612,96 @@ function buildSectionTable(section, initialValues) {
     }
     answerCell.appendChild(status);
     updateRowStatus();
+=======
+    const input = createInput(item, initialValues[item.id] || "");
+    input.dataset.group = section.title;
+    input.dataset.fieldId = item.id;
+    input.dataset.specifiedValue = item.specified_value || item.reference || "";
+    input.dataset.answerType = item.answer_type || "";
+    input.classList.add("sheet-input");
+    const status = document.createElement("div");
+    status.className = "row-status";
+
+    function updateRowStatus() {
+      const currentStatus = getItemStatus(item, input.value);
+      row.classList.toggle("row-alert", !!currentStatus);
+      row.dataset.status = currentStatus;
+      status.textContent = getStatusMessage(currentStatus);
+    }
+
+    input.addEventListener("input", updateRowStatus);
+    input.addEventListener("change", updateRowStatus);
+    answerCell.appendChild(input);
+    answerCell.appendChild(status);
+    updateRowStatus();
+
+    tbody.appendChild(row);
+  });
+
+  table.appendChild(tbody);
+  wrapper.appendChild(table);
+  return wrapper;
+}
+
+function buildWorkbookSectionTable(section, initialValues) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "sheet-table-wrap";
+
+  const table = document.createElement("table");
+  table.className = "sheet-table workbook-table";
+
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+  section.table_columns.forEach((column) => {
+    const th = document.createElement("th");
+    th.textContent = column.label || column.key;
+    if (column.type === "input") th.className = "answer-column";
+    headerRow.appendChild(th);
+  });
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  (section.items || []).forEach((item, index) => {
+    const row = document.createElement("tr");
+    row.dataset.fieldId = item.id;
+
+    section.table_columns.forEach((column) => {
+      const td = document.createElement("td");
+      const values = item.display_values || {};
+      if (column.type === "input") {
+        const input = createInput(item, initialValues[item.id] || "");
+        input.dataset.group = section.title;
+        input.dataset.fieldId = item.id;
+        input.dataset.specifiedValue = item.specified_value || item.reference || "";
+        input.dataset.answerType = item.answer_type || "";
+        input.classList.add("sheet-input");
+        const status = document.createElement("div");
+        status.className = "row-status";
+
+        function updateRowStatus() {
+          const currentStatus = getItemStatus(item, input.value);
+          row.classList.toggle("row-alert", !!currentStatus);
+          row.dataset.status = currentStatus;
+          status.textContent = getStatusMessage(currentStatus);
+        }
+
+        input.addEventListener("input", updateRowStatus);
+        input.addEventListener("change", updateRowStatus);
+        td.appendChild(input);
+        td.appendChild(status);
+        updateRowStatus();
+      } else if (column.type === "visual" && item.visual_path) {
+        td.className = "visual-cell";
+        td.innerHTML = `<img class="visual-cell-image" src="${escapeHtml(item.visual_path)}" alt="${escapeHtml(item.question || "Visual reference")}">`;
+      } else {
+        const hasDisplayValue = Object.prototype.hasOwnProperty.call(values, column.key);
+        const displayValue = hasDisplayValue ? values[column.key] : item[column.key];
+        td.textContent = displayValue || (hasDisplayValue ? "" : "-");
+      }
+      row.appendChild(td);
+    });
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
     tbody.appendChild(row);
   });
@@ -568,6 +728,7 @@ function collectFormPayload(schema, mount) {
 
   schema.sections.forEach((section) => {
     const items = [];
+<<<<<<< HEAD
     (section.items || []).forEach((schemaItem) => {
       const row = mount.querySelector(`tr[data-field-id="${CSS.escape(schemaItem.id)}"]`);
       if (!row) return;
@@ -597,12 +758,20 @@ function collectFormPayload(schema, mount) {
 
       const input = $(".sheet-input", row);
       if (!input) return;
+=======
+    mount.querySelectorAll(`[data-group="${CSS.escape(section.title)}"]`).forEach((input) => {
+      const row = input.closest("tr");
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
       items.push({
         id: input.dataset.fieldId,
         value: input.value,
         specified_value: input.dataset.specifiedValue || "",
         answer_type: input.dataset.answerType || "",
+<<<<<<< HEAD
         status: row.dataset.status || ""
+=======
+        status: row?.dataset.status || ""
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
       });
     });
     payload.sections.push({
@@ -740,7 +909,10 @@ function renderChecklistForm(mount, slug, schema, template) {
       if (AUTO_READONLY_IDS.has(input.dataset.fieldId)) return false;
       if (OPERATOR_NAME_IDS.has(input.dataset.fieldId)) return false;
       if (SUPERVISOR_NAME_IDS.has(input.dataset.fieldId)) return false;
+<<<<<<< HEAD
       if (input.dataset.fieldId === "shift") return false;  // shift is optional
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
       const val = input.value.trim();
       return val === "" || val === "Select...";
     });

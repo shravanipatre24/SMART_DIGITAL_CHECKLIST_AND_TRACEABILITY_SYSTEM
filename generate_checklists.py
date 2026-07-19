@@ -2,7 +2,10 @@ import json
 import re
 import shutil
 import zipfile
+from io import BytesIO
 from pathlib import Path
+from typing import Optional
+from services.checklist_service import ChecklistService
 import xml.etree.ElementTree as ET
 
 
@@ -10,10 +13,14 @@ ROOT = Path(__file__).resolve().parent
 SCHEMA_DIR = ROOT / "data" / "checklists"
 TEMPLATE_DIR = ROOT / "data" / "unfilled"
 WORKBOOK_DIR = ROOT / "workbooks"
+VISUAL_DIR = ROOT / "static" / "checklist_visuals"
 
 NS = {
     "a": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
     "pr": "http://schemas.openxmlformats.org/package/2006/relationships",
+    "xdr": "http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing",
+    "ad": "http://schemas.openxmlformats.org/drawingml/2006/main",
+    "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
 }
 
 FIELD_TYPE_MAP = {
@@ -208,6 +215,7 @@ def make_checklist_item(
     return payload
 
 
+<<<<<<< HEAD
 def side_label_from_spec(specified_value: str) -> str:
     normalized = normalize_text(specified_value)
     if normalized.startswith("RH SIDE") or normalized.startswith("RH "):
@@ -257,6 +265,171 @@ def make_side_ok_nok_item(
     payload["side_answers"] = sides
     payload["options"] = []
     return payload
+=======
+def unique_field_id(label: str, used_ids: set[str], prefix: str = "") -> str:
+    base = slugify(f"{prefix}_{label}" if prefix else label) or "field"
+    candidate = base
+    counter = 2
+    while candidate in used_ids:
+        candidate = f"{base}_{counter}"
+        counter += 1
+    used_ids.add(candidate)
+    return candidate
+
+
+def normalized_workbook_slug(path: Path) -> str:
+    stem = path.stem.strip()
+    if detect_category(path).startswith("1. EP6 FPA"):
+        stem = re.sub(r"\d+$", "", stem).strip()
+    return slugify(stem)
+
+
+def _marker(anchor: ET.Element, name: str) -> dict:
+    node = anchor.find(f"xdr:{name}", NS)
+    if node is None:
+        return {"col": 0, "row": 0, "colOff": 0, "rowOff": 0}
+    return {
+        "col": int(node.findtext("xdr:col", "0", NS)),
+        "row": int(node.findtext("xdr:row", "0", NS)),
+        "colOff": int(node.findtext("xdr:colOff", "0", NS)),
+        "rowOff": int(node.findtext("xdr:rowOff", "0", NS)),
+    }
+
+
+def _xfrm_bounds(anchor: ET.Element) -> Optional[dict]:
+    xfrm = anchor.find(".//ad:xfrm", NS)
+    if xfrm is None:
+        return None
+    off = xfrm.find("ad:off", NS)
+    ext = xfrm.find("ad:ext", NS)
+    if off is None or ext is None:
+        return None
+    return {
+        "x": int(off.attrib.get("x", "0")),
+        "y": int(off.attrib.get("y", "0")),
+        "cx": int(ext.attrib.get("cx", "0")),
+        "cy": int(ext.attrib.get("cy", "0")),
+    }
+
+
+def _overlaps(a: dict, b: dict) -> bool:
+    return (
+        a["x"] < b["x"] + b["cx"]
+        and a["x"] + a["cx"] > b["x"]
+        and a["y"] < b["y"] + b["cy"]
+        and a["y"] + a["cy"] > b["y"]
+    )
+
+
+def extract_visual_images_with_shapes(path: Path, slug: str, visual_col: int) -> dict[int, str]:
+    """Extract pictures from the visual column and burn Excel oval annotations into them."""
+    from PIL import Image, ImageDraw
+
+    output_dir = VISUAL_DIR / slug
+    image_by_row: dict[int, str] = {}
+    visual_col_zero = visual_col - 1
+
+    with zipfile.ZipFile(path) as archive:
+        drawing_names = [name for name in archive.namelist() if name.startswith("xl/drawings/drawing") and name.endswith(".xml")]
+        if not drawing_names:
+            return image_by_row
+
+        output_dir.mkdir(parents=True, exist_ok=True)
+        image_index = 1
+        for drawing_name in drawing_names:
+            rels_name = drawing_name.replace("xl/drawings/", "xl/drawings/_rels/") + ".rels"
+            rel_map = {}
+            if rels_name in archive.namelist():
+                rels_root = ET.fromstring(archive.read(rels_name))
+                rel_map = {rel.attrib["Id"]: rel.attrib["Target"] for rel in rels_root.findall("pr:Relationship", NS)}
+
+            root = ET.fromstring(archive.read(drawing_name))
+            pictures = []
+            shapes = []
+
+            def shape_color(shape: ET.Element) -> str:
+                line_color = shape.find(".//ad:ln/ad:solidFill/ad:srgbClr", NS)
+                if line_color is not None:
+                    return "#" + line_color.attrib.get("val", "00B050")
+                fill_color = shape.find(".//ad:solidFill/ad:srgbClr", NS)
+                if fill_color is not None:
+                    return "#" + fill_color.attrib.get("val", "00B050")
+                return "#00B050"
+
+            for anchor in root.findall("xdr:twoCellAnchor", NS):
+                start = _marker(anchor, "from")
+                end = _marker(anchor, "to")
+                bounds = _xfrm_bounds(anchor)
+                pic = anchor.find("xdr:pic", NS)
+                shape = anchor.find("xdr:sp", NS)
+
+                if pic is not None:
+                    embed = pic.find(".//ad:blip", NS)
+                    rel_id = embed.attrib.get(f"{{{NS['r']}}}embed") if embed is not None else None
+                    target = rel_map.get(rel_id)
+                    if not target:
+                        continue
+                    media_path = "xl/" + target.lstrip("../")
+                    pictures.append({"start": start, "end": end, "bounds": bounds, "media_path": media_path})
+                elif shape is not None:
+                    preset = shape.find(".//ad:prstGeom", NS)
+                    geometry = preset.attrib.get("prst") if preset is not None else ""
+                    if geometry not in {"ellipse", "rect", "roundRect", "diamond"} or bounds is None:
+                        continue
+                    width_node = shape.find(".//ad:ln", NS)
+                    shapes.append({
+                        "start": start,
+                        "end": end,
+                        "bounds": bounds,
+                        "geometry": geometry,
+                        "color": shape_color(shape),
+                        "width": max(2, round(int(width_node.attrib.get("w", "57150")) / 19050)) if width_node is not None else 3,
+                    })
+
+            for picture in pictures:
+                if picture["start"]["col"] != visual_col_zero:
+                    continue
+                if picture["media_path"] not in archive.namelist():
+                    continue
+
+                image = Image.open(BytesIO(archive.read(picture["media_path"]))).convert("RGBA")
+                pic_bounds = picture["bounds"]
+                if pic_bounds:
+                    draw = ImageDraw.Draw(image)
+                    for shape in shapes:
+                        if not _overlaps(shape["bounds"], pic_bounds):
+                            continue
+                        shape_bounds = shape["bounds"]
+                        left = (shape_bounds["x"] - pic_bounds["x"]) / pic_bounds["cx"] * image.width
+                        top = (shape_bounds["y"] - pic_bounds["y"]) / pic_bounds["cy"] * image.height
+                        right = left + shape_bounds["cx"] / pic_bounds["cx"] * image.width
+                        bottom = top + shape_bounds["cy"] / pic_bounds["cy"] * image.height
+                        box = [left, top, right, bottom]
+                        if shape["geometry"] == "ellipse":
+                            draw.ellipse(box, outline=shape["color"], width=shape["width"])
+                        elif shape["geometry"] == "diamond":
+                            center_x = (left + right) / 2
+                            center_y = (top + bottom) / 2
+                            draw.polygon(
+                                [(center_x, top), (right, center_y), (center_x, bottom), (left, center_y)],
+                                outline=shape["color"],
+                            )
+                        elif shape["geometry"] == "roundRect":
+                            radius = max(4, int(min(right - left, bottom - top) * 0.18))
+                            draw.rounded_rectangle(box, radius=radius, outline=shape["color"], width=shape["width"])
+                        else:
+                            draw.rectangle(box, outline=shape["color"], width=shape["width"])
+
+                extension = Path(picture["media_path"]).suffix or ".png"
+                row_number = picture["start"]["row"] + 1
+                filename = f"row_{row_number}_col_{visual_col}_{image_index}{extension}"
+                target = output_dir / filename
+                image.convert("RGB").save(target)
+                image_by_row[row_number] = f"/static/checklist_visuals/{slug}/{filename}"
+                image_index += 1
+
+    return image_by_row
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
 
 def append_unique_note(notes: list[list[str]], seen_notes: set[str], cells: list[str]) -> None:
@@ -315,7 +488,47 @@ def infer_response_type(specified_value: str, in_poka_yoke: bool = False) -> str
             return field_key
     if in_poka_yoke:
         return "OK / NOT OK"
+    if re.fullmatch(r"-?\d+(?:\.\d+)?", normalized):
+        return "Number"
     return "Text"
+
+
+def parse_validation_rule(specified_value: str, answer_hint: str = "") -> dict:
+    text = " ".join(str(specified_value or "").replace(",", "").split())
+    hint = normalize_text(str(answer_hint or ""))
+    normalized = normalize_text(text)
+    if not text or hint in {"TEXT", "DATE", "TIMESTAMP"}:
+        return {}
+
+    range_match = re.search(r"(-?\d+(?:\.\d+)?)\s*(?:TO|-)\s*(-?\d+(?:\.\d+)?)", text, re.IGNORECASE)
+    if range_match:
+        low = float(range_match.group(1))
+        high = float(range_match.group(2))
+        return {"type": "range", "min": min(low, high), "max": max(low, high)}
+
+    plus_minus_match = re.search(r"(-?\d+(?:\.\d+)?)\s*(?:±|\+/-|\+-)\s*(\d+(?:\.\d+)?)", text, re.IGNORECASE)
+    if plus_minus_match:
+        base = float(plus_minus_match.group(1))
+        tolerance = float(plus_minus_match.group(2))
+        return {"type": "range", "min": base - tolerance, "max": base + tolerance}
+
+    upper_match = re.search(r"(?:≤|<=|MAX\.?|MAXIMUM)\s*\.?\s*(-?\d+(?:\.\d+)?)|(-?\d+(?:\.\d+)?)\s*(?:MAX\.?|MAXIMUM)", text, re.IGNORECASE)
+    if upper_match:
+        value = float(next(group for group in upper_match.groups() if group))
+        return {"type": "max", "max": value}
+
+    lower_match = re.search(r"(?:≥|>=|MIN\.?|MINIMUM)\s*\.?\s*(-?\d+(?:\.\d+)?)|(-?\d+(?:\.\d+)?)\s*(?:MIN\.?|MINIMUM)", text, re.IGNORECASE)
+    if lower_match:
+        value = float(next(group for group in lower_match.groups() if group))
+        return {"type": "min", "min": value}
+
+    if re.fullmatch(r"-?\d+(?:\.\d+)?", text):
+        return {"type": "exact_number", "value": float(text)}
+
+    if normalized in {"OK", "NOT OK", "YES", "NO", "DONE", "NOT DONE", "NA", "N/A", "A", "B", "C"}:
+        return {"type": "exact_text", "value": normalized}
+
+    return {}
 
 
 def is_probable_spec_value(value: str) -> bool:
@@ -525,6 +738,267 @@ def build_standard_category_payload(path: Path, sheet_name: str, rows: list[list
         "summary": {field["id"]: "" for field in closing_fields},
     }
 
+    return schema, unfilled
+
+
+def build_first_last_piece_payload(path: Path, sheet_name: str) -> tuple[dict, dict]:
+    import openpyxl
+
+    wb = openpyxl.load_workbook(path, data_only=True)
+    ws = wb[sheet_name]
+    slug = slugify(path.stem)
+    category_name = detect_category(path)
+    title = next(
+        (
+            str(cell.value).strip()
+            for row in ws.iter_rows(min_row=1, max_row=min(ws.max_row, 4))
+            for cell in row
+            if cell.value and "FIRST" in str(cell.value).upper()
+        ),
+        "",
+    )
+
+    header_row = None
+    header_map = {}
+    for row_index in range(1, ws.max_row + 1):
+        values = {
+            col_index: normalize_text(str(ws.cell(row_index, col_index).value or ""))
+            for col_index in range(1, ws.max_column + 1)
+        }
+        if any("VISUAL INSPECTION" in value for value in values.values()) and any(
+            "CHARACTERISTIC" in value or "CHARACTERSTIC" in value for value in values.values()
+        ):
+            header_row = row_index
+            header_map = values
+            break
+
+    if header_row is None:
+        raise ValueError(f"Unable to locate first/last piece table header: {path}")
+
+    def compact_header(value: str) -> str:
+        return re.sub(r"[^A-Z0-9]+", "", normalize_text(value))
+
+    def find_col(*needles: str, default: int | None = None) -> int | None:
+        compact_needles = [compact_header(needle) for needle in needles]
+        for col_index, value in header_map.items():
+            compact_value = compact_header(value)
+            if any(needle in value or compact_needle in compact_value for needle, compact_needle in zip(needles, compact_needles)):
+                return col_index
+        return default
+
+    serial_col = find_col("SR.NO", "SR.NO.", "SR. NO.", "S.NO", "S.NO.", "S. NO.", default=1)
+    station_col = find_col("STATION", default=None)
+    characteristic_col = find_col("CHARACTERISTIC", "CHARACTERSTICS", "CHARACTERISTICS", default=4)
+    model_col = find_col("MODEL", default=None)
+    specification_col = find_col("SPECIFICATION", default=6)
+    critical_col = find_col("CRITICAL PARAMETERS", "CRITICAL PARAMETERES", "SPECIAL CHARA", default=7)
+    visual_col = find_col("VISUAL INSPECTION", default=8)
+    method_col = find_col("MEASUREMENT METHOD", default=9)
+    answer_col = find_col("SPECIFIED VALUE", "SPECIFIED VALUE:", default=10)
+    if model_col is None and ws.max_column <= 12 and 5 <= ws.max_column and not str(ws.cell(header_row, 5).value or "").strip():
+        model_col = 5
+
+    column_labels = {
+        "serial_no": "Sr. No.",
+        "station": str(ws.cell(header_row, station_col).value or "Station").strip() if station_col else "Station",
+        "characteristic": str(ws.cell(header_row, characteristic_col).value or "Characteristic").strip() if characteristic_col else "Characteristic",
+        "model": str(ws.cell(header_row, model_col).value or "Model").strip() if model_col else "Model",
+        "specification": str(ws.cell(header_row, specification_col).value or "Specification").strip() if specification_col else "Specification",
+        "critical_parameter": str(ws.cell(header_row, critical_col).value or "Critical Parameters").strip() if critical_col else "Critical Parameters",
+        "visual": str(ws.cell(header_row, visual_col).value or "Visual Inspection").strip() if visual_col else "Visual Inspection",
+        "measurement_method": str(ws.cell(header_row, method_col).value or "Measurement Method").strip() if method_col else "Measurement Method",
+        "answer": str(ws.cell(header_row, answer_col).value or "Answer").strip().rstrip(":") if answer_col else "Answer",
+    }
+
+    image_by_row = extract_visual_images_with_shapes(path, slug, visual_col) if visual_col else {}
+    if not image_by_row:
+        visual_slug_dir = VISUAL_DIR / slug
+        if getattr(ws, "_images", None):
+            visual_slug_dir.mkdir(parents=True, exist_ok=True)
+        for image_index, image in enumerate(getattr(ws, "_images", []), start=1):
+            anchor = getattr(image, "anchor", None)
+            marker = getattr(anchor, "_from", None)
+            if marker is None:
+                continue
+            row_number = marker.row + 1
+            col_number = marker.col + 1
+            if visual_col and col_number != visual_col:
+                continue
+            extension = Path(getattr(image, "path", "")).suffix or ".png"
+            filename = f"row_{row_number}_col_{col_number}_{image_index}{extension}"
+            target = visual_slug_dir / filename
+            target.write_bytes(image._data())
+            image_by_row[row_number] = f"/static/checklist_visuals/{slug}/{filename}"
+
+    used_ids: set[str] = set()
+    metadata_fields = []
+    metadata_labels = {"MODEL", "SHIFT", "CONDITION", "DATE", "DEVICE"}
+    for row_index in range(1, header_row):
+        for col in range(1, ws.max_column):
+            label = str(ws.cell(row_index, col).value or "").strip()
+            answer_type = str(ws.cell(row_index, col + 1).value or "").strip()
+            if normalize_text(label).rstrip(":-") in metadata_labels and answer_type:
+                metadata_fields.append(make_field(unique_field_id(label.rstrip(":-"), used_ids), label.rstrip(":-"), infer_metadata_type(label, answer_type)))
+
+    def append_closing_fields_from_row(row_index: int) -> None:
+        field_type_keys = {normalize_text(key) for key in FIELD_TYPE_MAP} | {normalize_text(key) for key in SELECT_OPTION_MAP}
+        non_empty = [
+            (col, str(ws.cell(row_index, col).value or "").strip())
+            for col in range(1, ws.max_column + 1)
+            if str(ws.cell(row_index, col).value or "").strip()
+        ]
+        for pos, (_, label) in enumerate(non_empty):
+            normalized_label = normalize_text(label)
+            if normalized_label in field_type_keys:
+                continue
+            if normalized_label not in {"FINAL STATUS", "CHECKED BY OE", "APPROVED BY CC", "TIME"}:
+                continue
+            answer_type = ""
+            if pos + 1 < len(non_empty):
+                answer_type = non_empty[pos + 1][1]
+            if normalize_text(answer_type) in {"CHECKED BY OE", "APPROVED BY CC"}:
+                answer_type = "Text"
+            if not answer_type:
+                answer_type = "Text"
+            closing_fields.append(
+                make_field(unique_field_id(label, used_ids, "summary"), label, infer_metadata_type(label, answer_type), required=False)
+            )
+
+    notes = []
+    closing_fields = []
+    seen_notes = set()
+    items = []
+    last_station = ""
+    last_characteristic = ""
+    seen_condition_note = False
+    for row_index in range(header_row + 1, ws.max_row + 1):
+        row_values = [str(ws.cell(row_index, col).value or "").strip() for col in range(1, ws.max_column + 1)]
+        if not any(row_values):
+            continue
+        normalized_row = normalize_text(" ".join(row_values))
+        if "CONDITION FOR FIRST PIECE INSPECTION" in normalized_row or "REACTIVITY RULE" in normalized_row:
+            seen_condition_note = True
+            append_unique_note(notes, seen_notes, row_values)
+            append_closing_fields_from_row(row_index)
+            continue
+        if seen_condition_note and any(marker in normalized_row for marker in ("CHECKED BY", "APPROVED BY", "FINAL STATUS", "NAME AND SIGN", "NAME & SIGN", "TIME")):
+            append_closing_fields_from_row(row_index)
+            continue
+        if is_footer_row(row_values):
+            continue
+
+        serial_no = str(ws.cell(row_index, serial_col).value or "").strip() if serial_col else ""
+        station = str(ws.cell(row_index, station_col).value or "").strip() if station_col else ""
+        characteristic = str(ws.cell(row_index, characteristic_col).value or "").strip() if characteristic_col else ""
+        model = str(ws.cell(row_index, model_col).value or "").strip() if model_col else ""
+        specification = str(ws.cell(row_index, specification_col).value or "").strip() if specification_col else ""
+        critical = str(ws.cell(row_index, critical_col).value or "").strip() if critical_col else ""
+        method = str(ws.cell(row_index, method_col).value or "").strip() if method_col else ""
+        answer_hint = str(ws.cell(row_index, answer_col).value or "").strip() if answer_col else ""
+
+        if station:
+            last_station = station
+        if characteristic:
+            last_characteristic = characteristic
+
+        question_base = characteristic or last_characteristic
+        if not question_base and not specification:
+            continue
+        question = f"{question_base} - {model}" if model and question_base else question_base or model
+        answer_type = infer_response_type(answer_hint or specification)
+        field_id = unique_field_id(question or f"row_{row_index}", used_ids, "activity")
+
+        item = make_checklist_item(field_id, serial_no or str(len(items) + 1), last_station, question, answer_type, specification)
+        item["source_row"] = row_index
+        item["display_values"] = {
+            "serial_no": serial_no,
+            "station": last_station,
+            "characteristic": question_base,
+            "model": model,
+            "specification": specification,
+            "critical_parameter": critical,
+            "measurement_method": method,
+            "answer": answer_hint,
+        }
+        if model:
+            item["model"] = model
+        if critical:
+            item["critical_parameter"] = critical
+        if method:
+            item["measurement_method"] = method
+        if answer_hint:
+            item["answer_hint"] = answer_hint
+        validation_rule = parse_validation_rule(answer_hint if answer_hint and normalize_text(answer_hint) not in {"TEXT", "NUMBER"} else specification, answer_hint)
+        if validation_rule:
+            item["validation_rule"] = validation_rule
+        if row_index in image_by_row:
+            item["visual_path"] = image_by_row[row_index]
+            item["display_values"]["visual"] = image_by_row[row_index]
+        items.append(item)
+
+    table_columns = []
+    source_columns = [
+        ("serial_no", serial_col),
+        ("station", station_col),
+        ("characteristic", characteristic_col),
+        ("model", model_col),
+        ("specification", specification_col),
+        ("critical_parameter", critical_col),
+        ("visual", visual_col),
+        ("measurement_method", method_col),
+    ]
+    seen_source_cols = set()
+    for key, source_col in sorted(
+        ((key, source_col) for key, source_col in source_columns if source_col),
+        key=lambda entry: entry[1],
+    ):
+        if source_col in seen_source_cols:
+            continue
+        seen_source_cols.add(source_col)
+        column = {"key": key, "label": column_labels[key]}
+        if key == "visual":
+            column["type"] = "visual"
+        table_columns.append(column)
+    table_columns.append({"key": "answer", "label": column_labels["answer"], "type": "input"})
+    sections = [{"title": "First and Last Piece Inspection", "table_columns": table_columns, "items": items}]
+    schema = {
+        "slug": slug,
+        "title": title,
+        "category": category_name,
+        "machine_type": sheet_name,
+        "source_workbook": path.name,
+        "source_sheet": sheet_name,
+        "metadata_fields": metadata_fields,
+        "sections": sections,
+        "closing_fields": closing_fields,
+        "notes": notes,
+    }
+    unfilled = {
+        "checklist_type": slug,
+        "category": category_name,
+        "machine_type": sheet_name,
+        "title": title,
+        "source_workbook": path.name,
+        "metadata": {field["id"]: "" for field in metadata_fields},
+        "sections": [
+            {
+                "title": section["title"],
+                "items": [
+                    {
+                        "id": entry["id"],
+                        "serial_no": entry["serial_no"],
+                        "item": entry["item"],
+                        "question": entry["question"],
+                        "answer_type": entry["answer_type"],
+                        "value": "",
+                    }
+                    for entry in section["items"]
+                ],
+            }
+            for section in sections
+        ],
+        "summary": {field["id"]: "" for field in closing_fields},
+    }
     return schema, unfilled
 
 
@@ -741,6 +1215,7 @@ def build_startup_shift_payload(path: Path, sheet_name: str, rows: list[list[str
                 item_index += 1
                 continue
 
+<<<<<<< HEAD
             if slug == "2_dlt" and serial_value in {"15", "4"} and is_side_ok_nok_group(specified_values):
                 current_section["items"].append(
                     make_side_ok_nok_item(
@@ -753,6 +1228,8 @@ def build_startup_shift_payload(path: Path, sheet_name: str, rows: list[list[str
                 item_index += len(specified_values)
                 continue
 
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
             for specified_value in specified_values:
                 response_type = infer_response_type(specified_value, False)
                 part_label = specified_value if len(specified_values) > 1 else item_label
@@ -853,7 +1330,10 @@ def parse_checklist(path: Path) -> tuple[dict, dict]:
             continue
         title = normalize_text(row_text(rows[0]))
         try:
-            if "START UP & END OF SHIFT CHECKLIST" in title:
+            normalized_workbook = normalize_text(row_text([cell for row in rows[:10] for cell in row]))
+            if "VISUAL INSPECTION" in normalized_workbook and "FIRST" in normalized_workbook and "LAST" in normalized_workbook:
+                schema, unfilled = build_first_last_piece_payload(path, sheet_name)
+            elif "START UP & END OF SHIFT CHECKLIST" in title:
                 schema, unfilled = build_startup_shift_payload(path, sheet_name, rows)
             else:
                 schema, unfilled = build_standard_category_payload(path, sheet_name, rows)
@@ -877,9 +1357,11 @@ def main() -> None:
     TEMPLATE_DIR.mkdir(parents=True, exist_ok=True)
     WORKBOOK_DIR.mkdir(parents=True, exist_ok=True)
 
-    manifest = []
+    checklist_service = ChecklistService(SCHEMA_DIR, TEMPLATE_DIR, ROOT / "data" / "manifest.json")
+    checklist_service.load_manifest(regenerate_on_error=False)
     expected_schema_paths = set()
     expected_template_paths = set()
+    generated_ids = set()
 
     def is_workbook_file(path: Path) -> bool:
         return path.suffix.lower() == ".xlsx" and not path.name.startswith("~$")
@@ -900,25 +1382,38 @@ def main() -> None:
 
         schema_path = schema_subdir / f"{schema['slug']}.json"
         template_path = template_subdir / f"{schema['slug']}.json"
-        manifest.append(
+        schema_path.write_text(json.dumps(schema, indent=2), encoding="utf-8")
+        template_path.write_text(json.dumps(unfilled, indent=2), encoding="utf-8")
+
+        checklist_service.register_checklist(
             {
+                "id": schema["slug"],
                 "slug": schema["slug"],
                 "category": schema["category"],
                 "title": schema["machine_type"],
                 "machine_type": schema["machine_type"],
+                "json_path": str(schema_path.relative_to(ROOT)).replace("\\", "/"),
+                "unfilled_path": str(template_path.relative_to(ROOT)).replace("\\", "/"),
+                "excel_template": str(workbook_path.relative_to(ROOT)).replace("\\", "/")
+                    if workbook_path.is_relative_to(ROOT) else str(workbook_path),
                 "source_workbook": schema["source_workbook"],
-                "form_path": f"/forms/{schema['slug']}",
-                "schema_path": str(schema_path.relative_to(ROOT)).replace("\\", "/"),
-                "template_path": str(template_path.relative_to(ROOT)).replace("\\", "/"),
-            }
+                "template": "dynamic_form.html",
+                "flask_template": "form.html",
+                "form_path": f"/checklist/{schema['slug']}",
+                "active": True,
+            },
+            save=False,
         )
-
-        schema_path.write_text(json.dumps(schema, indent=2), encoding="utf-8")
-        template_path.write_text(json.dumps(unfilled, indent=2), encoding="utf-8")
+        generated_ids.add(schema["slug"])
         expected_schema_paths.add(schema_path.resolve())
         expected_template_paths.add(template_path.resolve())
 
-    (SCHEMA_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    manifest = checklist_service.load_manifest(regenerate_on_error=False)
+    manifest["checklists"] = [
+        entry for entry in manifest.get("checklists", [])
+        if (entry.get("id") or entry.get("slug")) in generated_ids
+    ]
+    manifest = checklist_service.save_manifest(manifest)
 
     for path in SCHEMA_DIR.rglob("*.json"):
         if path.name == "manifest.json":
@@ -935,7 +1430,7 @@ def main() -> None:
             if not any(directory.iterdir()):
                 directory.rmdir()
 
-    print(f"Generated {len(manifest)} checklist schemas and unfilled templates.")
+    print(f"Generated {len(manifest.get('checklists', []))} checklist schemas and unfilled templates.")
 
 
 if __name__ == "__main__":

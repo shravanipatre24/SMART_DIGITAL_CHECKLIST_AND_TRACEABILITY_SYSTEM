@@ -247,6 +247,7 @@
         {
           "id": "activity_15",
           "serial_no": "15",
+<<<<<<< HEAD
           "item": "RH OK / LH OK",
           "question": "Leak rate/Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
           "answer_type": "SIDE_OK_NOK",
@@ -282,6 +283,34 @@
               "required": true
             }
           ]
+=======
+          "item": "LH side OK/NOK",
+          "question": "Leak rate/Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
+          "answer_type": "OK/NOK",
+          "input_type": "select",
+          "options": [
+            "",
+            "OK",
+            "NOT OK"
+          ],
+          "required": true,
+          "specified_value": "LH side OK/NOK"
+        },
+        {
+          "id": "activity_16",
+          "serial_no": "15",
+          "item": "RH side OK/NOK",
+          "question": "Leak rate/Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
+          "answer_type": "OK/NOK",
+          "input_type": "select",
+          "options": [
+            "",
+            "OK",
+            "NOT OK"
+          ],
+          "required": true,
+          "specified_value": "RH side OK/NOK"
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         }
       ]
     },
@@ -355,6 +384,7 @@
         {
           "id": "activity_21",
           "serial_no": "4",
+<<<<<<< HEAD
           "item": "RH OK / LH OK",
           "question": "Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
           "answer_type": "SIDE_OK_NOK",
@@ -390,6 +420,34 @@
               "required": true
             }
           ]
+=======
+          "item": "LH side OK/NOK",
+          "question": "Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
+          "answer_type": "OK/NOK",
+          "input_type": "select",
+          "options": [
+            "",
+            "OK",
+            "NOT OK"
+          ],
+          "required": true,
+          "specified_value": "LH side OK/NOK"
+        },
+        {
+          "id": "activity_22",
+          "serial_no": "4",
+          "item": "RH side OK/NOK",
+          "question": "Leak Testing Validation For OK & NOT OK For Master OK Part- Put master OK sample on leak testing  fixture and do leak testing. For OK component GREEN SPRAY & Barcode should come.\nFor Master NOT OK Part- Put master NOT OK sample on leak testing fixture and do leak testing. For NOT OK component SPRAY & Barcode should not come.",
+          "answer_type": "OK/NOK",
+          "input_type": "select",
+          "options": [
+            "",
+            "OK",
+            "NOT OK"
+          ],
+          "required": true,
+          "specified_value": "RH side OK/NOK"
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         }
       ]
     },

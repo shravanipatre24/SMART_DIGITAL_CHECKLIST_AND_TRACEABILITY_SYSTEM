@@ -29,6 +29,7 @@
   .assign-item:hover { border-color: #1e5fad; background: #f0f5ff; }
   .assign-item:has(input:checked) { border-color: #1e5fad; background: #edf3ff; color: #1e5fad; }
   .assign-item input[type=checkbox] { accent-color: #1e5fad; width: 15px; height: 15px; flex-shrink: 0; }
+  .assign-loading { color: #5a6e87; font-size: 0.86rem; padding: 12px 0; }
   .actions { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
   .btn-create { background: #0d2a4a; color: #fff; padding: 12px 36px; border: none; border-radius: 7px; font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.15s; }
   .btn-create:hover { background: #1e5fad; }
@@ -93,26 +94,8 @@
     <div class="section-title">Checklist Assignment</div>
     <p style="font-size:0.83rem;color:#5a6e87;margin-bottom:20px;">Select the checklists this operator will be responsible for</p>
 
-    <div class="assign-group-title">Clinching</div>
-    <div class="assign-grid">
-      <label class="assign-item"><input type="checkbox" value="1_ep6_crimping_startup"> EP6 Crimping Startup</label>
-      <label class="assign-item"><input type="checkbox" value="1b_clinching"> Altroz Clinching</label>
-      <label class="assign-item"><input type="checkbox" value="2_dlt"> Altroz Leak Testing (DLT)</label>
-      <label class="assign-item"><input type="checkbox" value="3_module_assly"> Module Assembly</label>
-      <label class="assign-item"><input type="checkbox" value="4_ep6_final_testing_startup"> Final Testing</label>
-      <label class="assign-item"><input type="checkbox" value="5_fan_motor_assembly"> Fan Motor Assembly</label>
-      <label class="assign-item"><input type="checkbox" value="6_balancing"> Balancing</label>
-      <label class="assign-item"><input type="checkbox" value="7_fms"> FMS (Fan Motor Shroud)</label>
-      <label class="assign-item"><input type="checkbox" value="8_ep6_firewall_startup"> Firewall Startup</label>
-    </div>
-
-    <div class="assign-group-title">Setup Checklist</div>
-    <div class="assign-grid">
-      <label class="assign-item"><input type="checkbox" value="fan_motor_assembly_balancing"> Fan Motor Assembly &amp; Balancing</label>
-      <label class="assign-item"><input type="checkbox" value="fms"> FMS (Setup)</label>
-      <label class="assign-item"><input type="checkbox" value="leak_testing"> Leak Testing (Setup)</label>
-      <label class="assign-item"><input type="checkbox" value="module_assembly_testing"> Module Assembly &amp; Testing</label>
-      <label class="assign-item"><input type="checkbox" value="wheel_crimping"> Wheel Crimping (Setup)</label>
+    <div id="assignment-list">
+      <div class="assign-loading">Loading checklist assignments...</div>
     </div>
   </div>
 
@@ -124,6 +107,60 @@
 
 <script>
   const API = window.location.origin;
+  let availableChecklists = [];
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  async function loadChecklistAssignments() {
+    const mount = document.getElementById('assignment-list');
+    try {
+      const res = await fetch(`${API}/api/checklists`, { credentials: 'include' });
+      if (!res.ok) throw new Error('Checklist manifest could not be loaded.');
+      availableChecklists = await res.json();
+
+      if (!availableChecklists.length) {
+        mount.innerHTML = '<div class="assign-loading">No active checklists found in manifest.</div>';
+        return;
+      }
+
+      const groups = {};
+      availableChecklists.forEach(item => {
+        const category = item.category || 'General Checklist';
+        if (!groups[category]) groups[category] = [];
+        groups[category].push(item);
+      });
+
+      mount.innerHTML = Object.entries(groups).map(([category, items]) => `
+        <div class="assign-group-title">${escapeHtml(category)}</div>
+        <div class="assign-grid">
+          ${items.map(item => `
+            <label class="assign-item">
+              <input type="checkbox" value="${escapeHtml(item.id || item.slug)}">
+              ${escapeHtml(item.title || item.slug)}
+            </label>
+          `).join('')}
+        </div>
+      `).join('');
+    } catch (e) {
+      mount.innerHTML = '<div class="assign-loading" style="color:#b91c1c;">Unable to load checklists from manifest.</div>';
+    }
+  }
+
+  function toggleChecklistSection() {
+    const role = document.getElementById('role').value;
+    const section = document.getElementById('checklist-section');
+    if (role === 'Operator') {
+      section.style.display = 'block';
+    } else {
+      section.style.display = 'none';
+      // Uncheck all checkboxes so they don't get submitted
+      document.querySelectorAll('#checklist-section input[type=checkbox]').forEach(cb => cb.checked = false);
+    }
+  }
 
   function toggleChecklistSection() {
     const role = document.getElementById('role').value;
@@ -196,6 +233,8 @@
     document.getElementById('error-msg').style.display = 'none';
     document.getElementById('success-msg').style.display = 'none';
   }
+
+  loadChecklistAssignments();
 </script>
 </body>
 </html>

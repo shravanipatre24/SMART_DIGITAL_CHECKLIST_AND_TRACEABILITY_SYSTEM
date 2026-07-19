@@ -64,6 +64,11 @@ WORKBOOK_MAP = {
     "4_ep6_final_testing_startup": "4. EP6 FINAL TESTING STARTUP.xlsx",
     "6_balancing": "6. BALANCING.xlsx",
     "8_ep6_firewall_startup": "8. EP6 FIREWALL STARTUP.xlsx",
+<<<<<<< HEAD
+=======
+    "fan_motor_and_balancing1": "FAN MOTOR AND BALANCING.xlsx",
+    "fms_assembly": "FMS ASSEMBLY.xlsx",
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 }
 
 
@@ -168,7 +173,8 @@ def create_app(config_name=None):
     app.user_service = create_user_service(app.config["USERS_FILE"])
     app.checklist_service = create_checklist_service(
         app.config["SCHEMA_DIR"],
-        app.config["TEMPLATE_DIR"]
+        app.config["TEMPLATE_DIR"],
+        app.config["MANIFEST_FILE"]
     )
     app.submission_service = create_submission_service(
         app.config["SUBMISSION_DIR"],
@@ -183,6 +189,7 @@ def create_app(config_name=None):
     if maintenance_bp is not None:
         app.register_blueprint(maintenance_bp)
 
+<<<<<<< HEAD
     # Inject cache-busting version into all templates
     import time as _time
     _static_version = str(int(_time.time()))
@@ -201,6 +208,8 @@ def create_app(config_name=None):
         response.headers["Expires"] = "0"
         return response
 
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     # Error handlers
     register_error_handlers(app)
 
@@ -285,6 +294,10 @@ def _update_submission_file_status(submission, action, reviewer, reason, reviewe
         data["summary"]["rejection_reason"] = reason
     if action == "approve":
         data["summary"]["set_up_approved_by_cc"] = reviewer
+<<<<<<< HEAD
+=======
+        data["summary"]["summary_approved_by_cc"] = reviewer   # FPA checklists
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         data["summary"]["set_up_approved_time"]  = approved_at_str
 
     # ── audit block (structured, server-only) ──
@@ -299,6 +312,84 @@ def _update_submission_file_status(submission, action, reviewer, reason, reviewe
     filepath.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
+<<<<<<< HEAD
+=======
+def _patch_workbook_map(py_file, slug, xlsx_filename):
+    """Add slug→xlsx_filename entry to WORKBOOK_MAP dict in a Python source file."""
+    from pathlib import Path
+    text = Path(py_file).read_text(encoding="utf-8")
+    entry = f'    "{slug}": "{xlsx_filename}",'
+    # Check if already present
+    if f'"{slug}"' in text:
+        return  # already registered
+    # Find the closing brace of WORKBOOK_MAP
+    # Look for the pattern: last line before the closing }
+    import re as _re
+    # Insert before the closing } of WORKBOOK_MAP
+    pattern = r'(WORKBOOK_MAP\s*=\s*\{[^}]*?)(^\s*\})'
+    match = _re.search(pattern, text, _re.MULTILINE | _re.DOTALL)
+    if match:
+        new_text = text[:match.end(1)] + f"\n{entry}\n" + text[match.start(2):]
+        Path(py_file).write_text(new_text, encoding="utf-8")
+
+
+def _patch_excel_maps(excel_maps_file, slug, col_map, row_map):
+    """Append a new CHECKLIST_REGISTRY entry to excel_maps.py."""
+    from pathlib import Path
+    text = Path(excel_maps_file).read_text(encoding="utf-8")
+    if f'"{slug}"' in text:
+        return  # already present
+    # Build Python dict literals
+    col_lines = "\n".join(f'    "{k}": "{v}",' for k, v in sorted(col_map.items(), key=lambda x: int(x[0])))
+    row_lines = "\n".join(f'    "{k}": {v},' for k, v in row_map.items())
+    addition = f'''
+# Auto-registered: {slug}
+{slug.upper()}_COL_MAP = {{
+{col_lines}
+}}
+{slug.upper()}_ROW_MAP = {{
+{row_lines}
+}}
+'''
+    # Add to CHECKLIST_REGISTRY before the closing brace
+    registry_entry = f'''    "{slug}": {{
+        "rows": {slug.upper()}_ROW_MAP,
+        "cols": {slug.upper()}_COL_MAP,
+    }},'''
+
+    import re as _re
+    # Find last } of CHECKLIST_REGISTRY
+    match = _re.search(r'(CHECKLIST_REGISTRY\s*=\s*\{.*?)(^\})', text, _re.MULTILINE | _re.DOTALL)
+    if match:
+        new_text = (
+            text[:match.start()]
+            + addition
+            + text[match.start():match.end(1)]
+            + f"\n{registry_entry}\n"
+            + text[match.start(2):]
+        )
+        Path(excel_maps_file).write_text(new_text, encoding="utf-8")
+
+
+def _patch_processor_styling(processor_file, slug, checklist_type, font_size=12):
+    """
+    Add the new slug to the appropriate styling branch in processor.py write_to_excel.
+    'setup' checklists → no extra handling (fallback size=11 is fine)
+    'shift' checklists → add to the size=55 group or a custom size group
+    """
+    from pathlib import Path
+    text = Path(processor_file).read_text(encoding="utf-8")
+
+    if checklist_type == "shift" and font_size == 55:
+        # Add slug to the existing size=55 shift checklist group
+        old = '"8_ep6_firewall_startup"'
+        new = f'"8_ep6_firewall_startup", "{slug}"'
+        if old in text and slug not in text:
+            Path(processor_file).write_text(text.replace(old, new, 1), encoding="utf-8")
+    # For other font sizes we leave the fallback (size=11) which is correct
+
+
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 def register_routes(app, bcrypt):
     """Register all routes."""
 
@@ -564,18 +655,28 @@ def register_routes(app, bcrypt):
     @app.route("/operator")
     @login_required
     def operator_page():
+<<<<<<< HEAD
         from flask import make_response
         resp = make_response(render_template("operator.html"))
         resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
         resp.headers["Pragma"] = "no-cache"
         return resp
+=======
+        return render_template("operator.html")
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
     @app.route("/api/checklists/<slug>/status")
     @login_required
     def checklist_status(slug: str):
+<<<<<<< HEAD
         """Return submission status for today for this operator+slug (multiple submissions allowed)."""
         from models import Submission
         from datetime import date, datetime
+=======
+        """Return per-shift submission status for today for this operator+slug."""
+        from models import Submission
+        from datetime import date, datetime, timezone
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         operator_id = session.get("user", {}).get("employee_id")
         today_str = date.today().isoformat()
 
@@ -586,6 +687,7 @@ def register_routes(app, bcrypt):
             Submission.created_at >= datetime.fromisoformat(today_str)
         ).order_by(Submission.created_at.desc()).all()
 
+<<<<<<< HEAD
         submissions_today = [
             {
                 "submission_id": s.id,
@@ -601,6 +703,29 @@ def register_routes(app, bcrypt):
         ]
 
         # Latest overall submission for legacy compatibility
+=======
+        ALL_SHIFTS = ["A", "B", "C"]
+        shift_status = {}
+        for s in today_subs:
+            sh = s.shift or "no_shift"
+            if sh not in shift_status:          # keep latest per shift
+                shift_status[sh] = {
+                    "status": s.verify_status,
+                    "submission_id": s.id,
+                    "rejection_reason": s.rejection_reason or "",
+                    "reviewed_by": s.reviewed_by or "",
+                    "batch_no": s.batch_no,
+                    "checklist_no": s.checklist_no,
+                }
+
+        # Available shifts = those with no active (Pending/Approved) submission today
+        available_shifts = [
+            sh for sh in ALL_SHIFTS
+            if sh not in shift_status or shift_status[sh]["status"] == "Rejected"
+        ]
+
+        # Legacy single-status: use the latest overall submission
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         latest = today_subs[0] if today_subs else None
         return jsonify({
             "status": latest.verify_status if latest else "not_submitted",
@@ -609,27 +734,100 @@ def register_routes(app, bcrypt):
             "reviewed_by": latest.reviewed_by or "" if latest else "",
             "batch_no": latest.batch_no if latest else None,
             "checklist_no": latest.checklist_no if latest else None,
+<<<<<<< HEAD
             "submissions_today": submissions_today,
             "total_today": len(today_subs),
             # Kept for backward compatibility — always open for new submissions
             "available_shifts": ["A", "B", "C"],
+=======
+            "shift_status": shift_status,
+            "available_shifts": available_shifts,
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         })
 
     @app.route("/api/checklists/<slug>/available-shifts")
     @login_required
     def available_shifts(slug: str):
+<<<<<<< HEAD
         """All shifts are always available — multiple submissions are allowed."""
         ALL_SHIFTS = ["A", "B", "C"]
         return jsonify({"available_shifts": ALL_SHIFTS, "blocked_shifts": []})
+=======
+        """Return which shifts are still open for this operator+slug today."""
+        from models import Submission
+        from datetime import date, datetime
+        operator_id = session.get("user", {}).get("employee_id")
+        today_str = date.today().isoformat()
+
+        today_subs = Submission.query.filter(
+            Submission.operator_id == operator_id,
+            Submission.slug == slug,
+            Submission.created_at >= datetime.fromisoformat(today_str)
+        ).all()
+
+        ALL_SHIFTS = ["A", "B", "C"]
+        blocked = {
+            s.shift for s in today_subs
+            if s.verify_status in ("Pending", "Approved")
+        }
+        available = [sh for sh in ALL_SHIFTS if sh not in blocked]
+        return jsonify({"available_shifts": available, "blocked_shifts": list(blocked)})
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
     @app.route("/forms/<slug>")
+    @app.route("/checklist/<slug>")
     @login_required
     def form_page(slug: str):
+        from models import Submission
+        from datetime import date, datetime
         entry = app.checklist_service.get_checklist_by_slug(slug)
         if not entry:
             return "Checklist not found", 404
 
+<<<<<<< HEAD
         return render_template("form.html", checklist_slug=slug, checklist=entry,
+=======
+        if session.get("user", {}).get("role") == "Operator":
+            op_id = session.get("user", {}).get("employee_id")
+            today_str = date.today().isoformat()
+
+            # Check if ALL shifts are blocked today (all have Pending/Approved)
+            ALL_SHIFTS = ["A", "B", "C"]
+            today_subs = Submission.query.filter(
+                Submission.operator_id == op_id,
+                Submission.slug == slug,
+                Submission.created_at >= datetime.fromisoformat(today_str)
+            ).all()
+            blocked_shifts = {
+                s.shift for s in today_subs
+                if s.verify_status in ("Pending", "Approved")
+            }
+            available_shifts = [sh for sh in ALL_SHIFTS if sh not in blocked_shifts]
+
+            if not available_shifts:
+                # All shifts done today — show blocked page
+                latest = max(today_subs, key=lambda s: s.created_at)
+                status_label = "pending review" if latest.verify_status == "Pending" else "approved"
+                try:
+                    return render_template(
+                        "form_blocked.html",
+                        slug=slug,
+                        checklist=entry,
+                        status=latest.verify_status,
+                        status_label="all shifts completed for today"
+                    ), 403
+                except Exception:
+                    return "All shifts completed for today", 403
+
+        template_name = entry.get("flask_template") or "form.html"
+        try:
+            app.jinja_env.get_or_select_template(template_name)
+        except Exception:
+            logger.error("Checklist template missing: %s", template_name)
+            return jsonify({"error": f"Template not found: {template_name}"}), 500
+
+        return render_template(template_name, checklist_slug=slug, checklist=entry,
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
                                preselect_shift=request.args.get("shift", ""))
 
     @app.route("/dashboard")
@@ -641,11 +839,19 @@ def register_routes(app, bcrypt):
 
     @app.route("/api/checklists")
     def api_all_checklists():
+<<<<<<< HEAD
         return jsonify(app.checklist_service.get_all_checklists())
 
     @app.route("/api/manifest")
     def api_manifest():
         return jsonify(app.checklist_service.get_all_checklists())
+=======
+        return jsonify(app.checklist_service.get_all_checklists(active_only=True))
+
+    @app.route("/api/manifest")
+    def api_manifest():
+        return jsonify(app.checklist_service.load_manifest())
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
     @app.route("/api/checklists/<slug>")
     def api_checklist(slug: str):
@@ -680,9 +886,36 @@ def register_routes(app, bcrypt):
         machine_id    = session.get("user", {}).get("machine_id", "Unknown")
         role          = session.get("user", {}).get("role", "Operator")
 
+<<<<<<< HEAD
         # Extract shift from payload (still stored for record-keeping, no longer blocks resubmission)
         shift = payload.get("metadata", {}).get("shift", "no_shift")
 
+=======
+        # Extract shift from payload — required for per-shift uniqueness check
+        shift = payload.get("metadata", {}).get("shift", "no_shift")
+
+        if role == "Operator":
+            from datetime import date, datetime
+            today_str = date.today().isoformat()
+
+            # Find existing submission for this operator+slug+shift today
+            existing = Submission.query.filter(
+                Submission.operator_id == operator_id,
+                Submission.slug == slug,
+                Submission.shift == shift,
+                Submission.created_at >= datetime.fromisoformat(today_str)
+            ).order_by(Submission.created_at.desc()).first()
+
+            if existing:
+                if existing.verify_status in ("Pending", "Approved"):
+                    return jsonify({
+                        "error": f"Shift {shift} already {existing.verify_status.lower()} for today. Choose a different shift."
+                    }), 403
+                # Rejected — clean up so operator can resubmit this shift
+                if existing.verify_status == "Rejected":
+                    _cleanup_rejected_submission(existing, app.config)
+
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         success, error, saved_data = app.submission_service.save_submission(
             slug=slug,
             category=entry.get("category", "General Checklist"),
@@ -799,6 +1032,243 @@ def register_routes(app, bcrypt):
             logger.error(f"Delete user error: {e}")
             return jsonify({"error": "Failed to delete user"}), 500
 
+<<<<<<< HEAD
+=======
+    # ============ CHECKLIST UPLOAD / REGISTRATION APIs ============
+
+    @app.route("/api/admin/upload-checklist", methods=["POST"])
+    @login_required
+    @role_required("Admin")
+    def upload_checklist():
+        """
+        Upload a new Excel checklist template and register it system-wide.
+
+        Form fields:
+          file        — .xlsx upload
+          slug        — unique identifier e.g. "new_machine_startup"
+          title       — human-readable title
+          category    — e.g. "3. EP6 START & End of shift checklist"
+          machine_type — e.g. "New Machine"
+          col_map     — JSON string: {"1":"E","2":"F",...}
+          row_map     — JSON string: {"shift":3,"date":5,"activity_01":7,...}
+          checklist_type — "setup" | "shift"  (controls font/approval logic)
+        """
+        import re as _re
+        from pathlib import Path
+        from datetime import datetime as _dt
+
+        # ── Validate inputs ──────────────────────────────────────────────
+        if "file" not in request.files:
+            return jsonify({"error": "No file uploaded"}), 400
+        xlsx_file = request.files["file"]
+        if not xlsx_file.filename.endswith(".xlsx"):
+            return jsonify({"error": "Only .xlsx files are accepted"}), 400
+
+        slug         = request.form.get("slug", "").strip().lower()
+        title        = request.form.get("title", "").strip()
+        category     = request.form.get("category", "General Checklist").strip()
+        machine_type = request.form.get("machine_type", title).strip()
+        col_map_raw  = request.form.get("col_map", "{}").strip()
+        row_map_raw  = request.form.get("row_map", "{}").strip()
+        checklist_type = request.form.get("checklist_type", "shift").strip()  # "setup" | "shift"
+        font_size_str  = request.form.get("font_size", "12").strip()
+
+        if not slug:
+            return jsonify({"error": "slug is required"}), 400
+        if not _re.match(r'^[a-z0-9_]+$', slug):
+            return jsonify({"error": "slug must be lowercase letters, numbers and underscores only"}), 400
+        if not title:
+            return jsonify({"error": "title is required"}), 400
+
+        try:
+            col_map = json.loads(col_map_raw)
+            row_map = {k: int(v) for k, v in json.loads(row_map_raw).items()}
+        except (json.JSONDecodeError, ValueError) as e:
+            return jsonify({"error": f"Invalid col_map or row_map JSON: {e}"}), 400
+
+        try:
+            font_size = int(font_size_str)
+        except ValueError:
+            font_size = 12
+
+        base_dir   = Path(app.config.get("BASE_DIR", "."))
+        schema_dir = Path(app.config.get("SCHEMA_DIR",  "data/checklists"))
+        unfilled_dir = base_dir / "data" / "unfilled"
+        workbooks_dir = base_dir / "workbooks"
+
+        # ── Derive category folder slug ───────────────────────────────────
+        cat_slug = _re.sub(r'[^a-z0-9]+', '_', category.lower()).strip('_')
+
+        # ── Save xlsx to workbooks/<category>/<filename> ──────────────────
+        xlsx_filename = xlsx_file.filename
+        workbook_category_dir = workbooks_dir / category
+        workbook_category_dir.mkdir(parents=True, exist_ok=True)
+        xlsx_dest = workbook_category_dir / xlsx_filename
+        xlsx_file.save(str(xlsx_dest))
+
+        # Also copy to data/checklists/ so processor can find it as template
+        checklists_xlsx_dest = schema_dir / xlsx_filename
+        import shutil as _shutil
+        _shutil.copy(str(xlsx_dest), str(checklists_xlsx_dest))
+
+        # ── Try to auto-parse the Excel via generate_checklists ───────────
+        schema_json = None
+        try:
+            import generate_checklists as _gc
+            schema_json = _gc.parse_checklist(str(xlsx_dest))
+        except Exception as e:
+            logger.warning(f"Auto-parse from generate_checklists failed: {e}. Building minimal schema.")
+
+        # ── Build schema JSON (merge auto-parsed with user-supplied meta) ─
+        if schema_json is None:
+            schema_json = {}
+
+        schema_json.update({
+            "slug":           slug,
+            "title":          title,
+            "category":       category,
+            "machine_type":   machine_type,
+            "source_workbook": xlsx_filename,
+        })
+        if "metadata_fields" not in schema_json:
+            # Provide sensible defaults based on checklist type
+            if checklist_type == "setup":
+                schema_json["metadata_fields"] = [
+                    {"id":"date","label":"Date","answer_type":"Date","input_type":"date","required":True},
+                    {"id":"condition","label":"Condition","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"model_change_from","label":"Model Change From","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"model_to","label":"Model To","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"shift","label":"Shift","answer_type":"A/B/C","input_type":"select","required":True,"options":["","A","B","C"]},
+                ]
+                schema_json.setdefault("closing_fields", [
+                    {"id":"set_up_start_time","label":"SET UP START TIME","answer_type":"Timestamp","input_type":"datetime-local","required":True},
+                    {"id":"set_up_end_time","label":"SET UP END TIME","answer_type":"Timestamp","input_type":"datetime-local","required":True},
+                    {"id":"total_set_up_time","label":"TOTAL SET UP TIME","answer_type":"Hours","input_type":"number","required":True},
+                    {"id":"set_up_done_by","label":"SET UP DONE BY","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"set_up_approved_time","label":"SET UP APPROVED TIME","answer_type":"Timestamp","input_type":"datetime-local","required":True},
+                ])
+            else:  # shift
+                schema_json["metadata_fields"] = [
+                    {"id":"shift","label":"Shift","answer_type":"A/B/C","input_type":"select","required":True,"options":["","A","B","C"]},
+                    {"id":"condition","label":"Condition","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"date","label":"Date","answer_type":"Date","input_type":"date","required":True},
+                ]
+                schema_json.setdefault("closing_fields", [
+                    {"id":"summary_shift_start_up_check_list_name_sign_of_person_attending","label":"Startup — Name & Sign of Person Attending","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator","label":"Startup — Name & Sign of Approving Cell Coordinator","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"summary_end_of_shift_check_points_name_sign_of_person_attending","label":"End of Shift — Name & Sign of Person Attending","answer_type":"Text","input_type":"text","required":True},
+                    {"id":"summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator","label":"End of Shift — Name & Sign of Approving Cell Coordinator","answer_type":"Text","input_type":"text","required":True},
+                ])
+
+        schema_json.setdefault("sections", [])
+        schema_json.setdefault("notes", [])
+
+        # ── Write schema JSON ─────────────────────────────────────────────
+        schema_category_dir = schema_dir / cat_slug
+        schema_category_dir.mkdir(parents=True, exist_ok=True)
+        schema_path = schema_category_dir / f"{slug}.json"
+        schema_path.write_text(json.dumps(schema_json, indent=2), encoding="utf-8")
+
+        # ── Write unfilled template JSON ──────────────────────────────────
+        unfilled_category_dir = unfilled_dir / cat_slug
+        unfilled_category_dir.mkdir(parents=True, exist_ok=True)
+        unfilled_path = unfilled_category_dir / f"{slug}.json"
+        unfilled = {
+            "metadata": {f["id"]: "" for f in schema_json.get("metadata_fields", [])},
+            "sections": [
+                {"title": s["title"], "items": [{**item, "value": ""} for item in s.get("items", [])]}
+                for s in schema_json.get("sections", [])
+            ],
+            "summary": {f["id"]: "" for f in schema_json.get("closing_fields", [])},
+        }
+        unfilled_path.write_text(json.dumps(unfilled, indent=2), encoding="utf-8")
+
+        # ── Register in manifest ──────────────────────────────────────────
+        rel_schema   = f"data/checklists/{cat_slug}/{slug}.json"
+        rel_unfilled = f"data/unfilled/{cat_slug}/{slug}.json"
+        rel_workbook = f"workbooks/{category}/{xlsx_filename}"
+
+        manifest_entry = {
+            "id":              slug,
+            "slug":            slug,
+            "title":           title,
+            "category":        category,
+            "machine_type":    machine_type,
+            "source_workbook": xlsx_filename,
+            "json_path":       rel_schema,
+            "unfilled_path":   rel_unfilled,
+            "schema_path":     rel_schema,
+            "template_path":   rel_unfilled,
+            "excel_template":  rel_workbook,
+            "template":        "dynamic_form.html",
+            "flask_template":  "form.html",
+            "form_path":       f"/forms/{slug}",
+            "active":          True,
+        }
+        app.checklist_service.register_checklist(manifest_entry)
+        app.checklist_service.invalidate_cache()
+
+        # ── Patch WORKBOOK_MAP in processor.py ───────────────────────────
+        try:
+            _patch_workbook_map(base_dir / "processor.py", slug, xlsx_filename)
+        except Exception as e:
+            logger.warning(f"Could not patch processor.py WORKBOOK_MAP: {e}")
+
+        # ── Patch WORKBOOK_MAP in app.py ──────────────────────────────────
+        try:
+            _patch_workbook_map(base_dir / "app.py", slug, xlsx_filename)
+        except Exception as e:
+            logger.warning(f"Could not patch app.py WORKBOOK_MAP: {e}")
+
+        # ── Patch excel_maps.py CHECKLIST_REGISTRY ───────────────────────
+        if col_map and row_map:
+            try:
+                _patch_excel_maps(base_dir / "excel_maps.py", slug, col_map, row_map)
+                # Also register in runtime CHECKLIST_REGISTRY
+                from excel_maps import CHECKLIST_REGISTRY
+                CHECKLIST_REGISTRY[slug] = {"rows": row_map, "cols": col_map}
+            except Exception as e:
+                logger.warning(f"Could not patch excel_maps.py: {e}")
+
+        # ── Store font_size and checklist_type hints ──────────────────────
+        try:
+            _patch_processor_styling(base_dir / "processor.py", slug, checklist_type, font_size)
+        except Exception as e:
+            logger.warning(f"Could not patch processor.py styling: {e}")
+
+        # ── Reload WORKBOOK_MAP in running app ────────────────────────────
+        app.config["WORKBOOK_MAP"][slug] = xlsx_filename
+        if processor_module:
+            processor_module.WORKBOOK_MAP[slug] = xlsx_filename
+
+        return jsonify({
+            "message": f"Checklist '{title}' registered successfully.",
+            "slug":           slug,
+            "schema_path":    rel_schema,
+            "unfilled_path":  rel_unfilled,
+            "workbook_path":  rel_workbook,
+            "excel_map_patched": bool(col_map and row_map),
+            "sections_parsed": len(schema_json.get("sections", [])),
+        })
+
+    @app.route("/api/admin/checklists/<slug>", methods=["DELETE"])
+    @login_required
+    @role_required("Admin")
+    def delete_checklist(slug):
+        """Remove a checklist from the manifest (does not delete files)."""
+        manifest = app.checklist_service.load_manifest(regenerate_on_error=False)
+        before = len(manifest.get("checklists", []))
+        manifest["checklists"] = [
+            c for c in manifest.get("checklists", [])
+            if c.get("id") != slug and c.get("slug") != slug
+        ]
+        if len(manifest["checklists"]) == before:
+            return jsonify({"error": "Checklist not found"}), 404
+        app.checklist_service.save_manifest(manifest)
+        app.checklist_service.invalidate_cache()
+        return jsonify({"message": f"Checklist '{slug}' removed from manifest."})
+
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     @app.route("/api/submissions")
     @login_required
     def get_db_submissions():
@@ -823,7 +1293,11 @@ def register_routes(app, bcrypt):
     def get_submission_detail(submission_id):
         """Get a single submission with full payload."""
         from models import Submission
+<<<<<<< HEAD
         s = db.session.get(Submission, submission_id)
+=======
+        s = Submission.query.get(submission_id)
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         if not s:
             return jsonify({"error": "Submission not found"}), 404
         data = s.to_dict()
@@ -910,12 +1384,16 @@ def register_routes(app, bcrypt):
         from pathlib import Path
 
         workbook_map = app.config.get("WORKBOOK_MAP", WORKBOOK_MAP)
+<<<<<<< HEAD
         _base_dir = Path(__file__).resolve().parent
         _active_cfg = app.config.get("ACTIVE_DIR", "data/active")
         active_dir = Path(_active_cfg) if Path(_active_cfg).is_absolute() else _base_dir / _active_cfg
 
         # Sequence number for column highlighting (optional, passed as ?seq=N)
         sequence = request.args.get("seq", "1")
+=======
+        active_dir = Path(app.config.get("ACTIVE_DIR", "data/active"))
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
         # --- Primary path: delegate to processor ---
         if processor_module and hasattr(processor_module, "get_excel_preview"):
@@ -927,7 +1405,11 @@ def register_routes(app, bcrypt):
                 logger.warning(f"processor.get_excel_preview failed, falling back: {e}")
 
         # --- Fallback: inline openpyxl logic (from original app.py) ---
+<<<<<<< HEAD
         template_name = workbook_map.get(slug, "FMS.xlsx")
+=======
+        template_name = app.checklist_service.get_excel_template_name(slug) or workbook_map.get(slug, "FMS.xlsx")
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         active_file = active_dir / f"{batch_id}_{template_name}"
 
         logger.debug(f"Preview fallback: checking {active_file}")
@@ -947,6 +1429,7 @@ def register_routes(app, bcrypt):
 
         try:
             import openpyxl
+<<<<<<< HEAD
             from openpyxl.utils import column_index_from_string
             wb = openpyxl.load_workbook(active_file, data_only=True)
 
@@ -987,6 +1470,20 @@ def register_routes(app, bcrypt):
 
             return jsonify({"batch": batch_id, "rows": preview_data, "slug": slug,
                             "active_col": active_col_idx})
+=======
+            wb = openpyxl.load_workbook(active_file, data_only=True)
+            ws = wb.active
+
+            preview_data = []
+            for r_idx in range(1, 65):
+                row_cells = []
+                for c_idx in range(1, 15):
+                    val = ws.cell(row=r_idx, column=c_idx).value
+                    row_cells.append(str(val) if val is not None else "")
+                preview_data.append({"index": r_idx, "cells": row_cells})
+
+            return jsonify({"batch": batch_id, "rows": preview_data, "slug": slug})
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
         except Exception as e:
             logger.error(f"Excel read error: {e}")
@@ -1000,11 +1497,17 @@ def register_routes(app, bcrypt):
         from flask import send_file
 
         workbook_map = app.config.get("WORKBOOK_MAP", WORKBOOK_MAP)
+<<<<<<< HEAD
         _base_dir = Path(__file__).resolve().parent
         _active_cfg = app.config.get("ACTIVE_DIR", "data/active")
         active_dir = Path(_active_cfg) if Path(_active_cfg).is_absolute() else _base_dir / _active_cfg
 
         template_name = workbook_map.get(slug, "FMS.xlsx")
+=======
+        active_dir = Path(app.config.get("ACTIVE_DIR", "data/active"))
+
+        template_name = app.checklist_service.get_excel_template_name(slug) or workbook_map.get(slug, "FMS.xlsx")
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         active_file = active_dir / f"{batch_id}_{template_name}"
 
         if not active_file.exists():
@@ -1036,7 +1539,11 @@ def register_routes(app, bcrypt):
         slug = data.get("slug")
 
         workbook_map = app.config.get("WORKBOOK_MAP", WORKBOOK_MAP)
+<<<<<<< HEAD
         template_name = workbook_map.get(slug, "FMS.xlsx")
+=======
+        template_name = app.checklist_service.get_excel_template_name(slug) or workbook_map.get(slug, "FMS.xlsx")
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
         if not batch or not seq or not slug:
             return jsonify({"error": "Missing required fields"}), 400
@@ -1091,4 +1598,8 @@ except ImportError:
 
 if __name__ == "__main__":
     app = create_app()
+<<<<<<< HEAD
     app.run(host="127.0.0.1", port=5000, debug=True)
+=======
+    app.run(host="127.0.0.1", port=5000, debug=True)
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40

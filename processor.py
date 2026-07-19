@@ -5,7 +5,10 @@ import shutil
 from pathlib import Path
 from datetime import datetime
 from openpyxl.styles import Alignment, Font
+<<<<<<< HEAD
 from openpyxl.utils.cell import column_index_from_string, get_column_letter
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 from excel_maps import get_cell_address
 
 # --- CORE SETTINGS ---
@@ -29,9 +32,55 @@ WORKBOOK_MAP = {
     "5_fan_motor_assembly": "5. FAN MOTOR ASSEMBLY.xlsx",
     "6_balancing": "6. BALANCING.xlsx",
     "7_fms": "7. FMS.xlsx",
+<<<<<<< HEAD
     "8_ep6_firewall_startup": "8. EP6 FIREWALL STARTUP.xlsx"
 
+=======
+    "8_ep6_firewall_startup": "8. EP6 FIREWALL STARTUP.xlsx",
+    "fan_motor_and_balancing1": "FAN MOTOR AND BALANCING.xlsx",
+    "fms_assembly": "FMS ASSEMBLY.xlsx",
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 }
+
+
+def _load_manifest_entry(checklist_slug):
+    for manifest_path in (BASE_DIR / "data" / "manifest.json", TEMPLATE_DIR / "manifest.json"):
+        if not manifest_path.exists():
+            continue
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+
+        entries = manifest.get("checklists", manifest) if isinstance(manifest, dict) else manifest
+        if not isinstance(entries, list):
+            continue
+
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            if checklist_slug in {entry.get("id"), entry.get("slug")}:
+                return entry
+    return None
+
+
+def _resolve_workbook_template(checklist_slug):
+    entry = _load_manifest_entry(checklist_slug)
+    if entry:
+        excel_template = entry.get("excel_template") or entry.get("source_workbook")
+        if excel_template:
+            path = Path(excel_template)
+            candidates = []
+            if path.is_absolute():
+                candidates.append(path)
+            else:
+                candidates.extend([BASE_DIR / path, TEMPLATE_DIR / path.name])
+            for candidate in candidates:
+                if candidate.exists():
+                    return candidate
+
+    template_name = WORKBOOK_MAP.get(checklist_slug)
+    return TEMPLATE_DIR / template_name if template_name else None
 
 def process_submission_to_excel(relative_json_path):
     """
@@ -52,16 +101,28 @@ def process_submission_to_excel(relative_json_path):
     batch_id = batch_match.group(1) if batch_match else "B001"
     seq_num = seq_match.group(1) if seq_match else "1"
 
+<<<<<<< HEAD
     template_name = WORKBOOK_MAP.get(checklist_slug)
     if not template_name:
         print(f"Error: No workbook mapped for slug '{checklist_slug}'")
         return None
 
+=======
+    template_file = _resolve_workbook_template(checklist_slug)
+    if not template_file:
+        print(f"Error: No workbook mapped for slug '{checklist_slug}'")
+        return None
+
+    template_name = template_file.name
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     active_file = ACTIVE_DIR / f"{batch_id}_{template_name}"
     
     # Create active file from template if it doesn't exist
     if not active_file.exists():
+<<<<<<< HEAD
         template_file = TEMPLATE_DIR / template_name
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         if template_file.exists():
             shutil.copy(template_file, active_file)
             print(f"Created new active file: {active_file.name}")
@@ -95,6 +156,27 @@ def process_submission_to_excel(relative_json_path):
                     try:
                         display_val = str(value)
                         target_cell_address = cell_address
+<<<<<<< HEAD
+=======
+
+                        # --- SPECIAL 4-COLUMN TICK LOGIC FOR DLT POKA YOKE ---
+                        if checklist_slug == "2_dlt" and field_id in ["activity_15", "activity_20"]:
+                            col_letter = cell_address[0]
+                            row_num = cell_address[1:]
+                            val_up = display_val.upper()
+                            
+                            if "LH" in val_up:
+                                offset = 0 if "OK" in val_up and "NOT" not in val_up else 1
+                            elif "RH" in val_up:
+                                offset = 2 if "OK" in val_up and "NOT" not in val_up else 3
+                            else:
+                                offset = 0
+                            
+                            target_col = chr(ord(col_letter) + offset)
+                            target_cell_address = f"{target_col}{row_num}"
+                            display_val = "✓"
+
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
                         cell = ws[target_cell_address]
                         target_cell = cell
                         
@@ -105,6 +187,7 @@ def process_submission_to_excel(relative_json_path):
                                     target_cell = ws.cell(merged_range.min_row, merged_range.min_col)
                                     break
                         
+<<<<<<< HEAD
                         target_cell.value = display_val
                         target_cell.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
 
@@ -143,6 +226,14 @@ def process_submission_to_excel(relative_json_path):
                 clean_key = k.replace("metadata_", "").lower()
                 normalized_meta[clean_key] = v
             write_to_excel(normalized_meta)
+=======
+                        # Write value — let the Excel template's own cell formatting handle font/size
+                        target_cell.value = display_val
+                        target_cell.alignment = Alignment(horizontal='center', vertical='center')
+
+                    except Exception as e:
+                        print(f"Mapping Error for {field_id}: {e}")
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
         # Process all data parts
         if "metadata" in data:
@@ -161,7 +252,10 @@ def process_submission_to_excel(relative_json_path):
         
     except Exception as e:
         print(f"Processing Error: {e}")
+<<<<<<< HEAD
         raise RuntimeError(f"Failed to update active Excel file '{active_file}': {e}") from e
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     
     return str(active_file)
 
@@ -193,11 +287,25 @@ def add_supervisor_approval(batch_id, sequence, approver_name, checklist_slug, t
         "fms", "fan_motor_assembly_balancing", "leak_testing",
         "wheel_crimping", "module_assembly_testing",
     }
+<<<<<<< HEAD
+=======
+    FPA_SLUGS = {
+        "fan_motor_and_balancing", "fan_motor_and_balancing1",
+        "fms_assembly",
+    }
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     if checklist_slug in SETUP_SLUGS:
         approvals = {
             "set_up_approved_by_cc": approver_name,
             "set_up_approved_time":  approval_time,
         }
+<<<<<<< HEAD
+=======
+    elif checklist_slug in FPA_SLUGS:
+        approvals = {
+            "summary_approved_by_cc": approver_name,
+        }
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     else:
         # Shift-start / end-of-shift checklists — write to both startup and
         # end-of-shift coordinator cells so whichever section is present gets stamped
@@ -223,7 +331,11 @@ def add_supervisor_approval(batch_id, sequence, approver_name, checklist_slug, t
                         break
             target_cell.value = str(value)
             target_cell.font = Font(name='Calibri', size=12, bold=True)
+<<<<<<< HEAD
             target_cell.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+=======
+            target_cell.alignment = Alignment(horizontal='center', vertical='center')
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
         for field_id, value in approvals.items():
             _write_cell(field_id, value)

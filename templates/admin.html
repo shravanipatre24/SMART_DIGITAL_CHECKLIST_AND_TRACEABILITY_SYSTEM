@@ -57,11 +57,21 @@
   .toolbar-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
   .btn-add { background: #0d2a4a; color: #fff; border: none; padding: 9px 20px; border-radius: 7px; font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; }
   .btn-add:hover { background: #1e5fad; }
-  .manifests-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .manifests-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
   .manifest-card { background: #fff; border: 1px solid #dde4ee; border-radius: 8px; padding: 16px; }
   .manifest-slug { font-size: 0.75rem; color: #5a6e87; font-family: monospace; margin-bottom: 4px; }
   .manifest-title { font-weight: 600; font-size: 0.9rem; }
   .manifest-cat { font-size: 0.78rem; color: #1e5fad; margin-top: 4px; }
+<<<<<<< HEAD
+=======
+  /* Form styles for upload */
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #374151; margin-bottom: 5px; }
+  .form-group small { display: block; font-size: 0.72rem; color: #5a6e87; margin-top: 3px; }
+  .form-input { width: 100%; padding: 9px 12px; border: 1.5px solid #dde4ee; border-radius: 7px; font-size: 0.83rem; font-family: inherit; background: #fff; color: #1a2940; outline: none; }
+  .form-input:focus { border-color: #1e5fad; }
+  .manifest-card-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
   /* ── AI Report Widget ── */
   .ai-report-card { background:#fff; border:1px solid #dde4ee; border-radius:12px; padding:28px; box-shadow:0 1px 4px rgba(0,0,0,0.05); }
@@ -211,9 +221,109 @@
 
     <!-- Templates Tab -->
     <div class="tab-pane" id="pane-templates">
-      <p style="font-size:0.875rem;color:#5a6e87;margin-bottom:16px;">All checklist templates registered in the system manifest</p>
-      <div class="manifests-grid" id="templates-grid">
-        <div style="color:#5a6e87;padding:20px;">Loading templates...</div>
+      <div style="display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:start;">
+
+        <!-- Left: registered checklists -->
+        <div>
+          <div class="toolbar-row" style="margin-bottom:14px;">
+            <span style="font-size:0.875rem;color:#5a6e87;">All registered checklist templates</span>
+            <button class="btn-add" onclick="loadManifestTemplates()">↻ Refresh</button>
+          </div>
+          <div class="manifests-grid" id="templates-grid">
+            <div style="color:#5a6e87;padding:20px;">Loading templates...</div>
+          </div>
+        </div>
+
+        <!-- Right: upload new checklist -->
+        <div class="card" style="position:sticky;top:80px;">
+          <div class="card-title" style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:1.2rem;">➕</span> Add New Checklist
+          </div>
+
+          <div id="upload-msg" style="display:none;padding:10px 14px;border-radius:7px;font-size:0.83rem;margin-bottom:14px;"></div>
+
+          <form id="upload-form" onsubmit="uploadChecklist(event)">
+            <!-- Excel file -->
+            <div class="form-group">
+              <label>Excel Template (.xlsx) <span style="color:#dc2626;">*</span></label>
+              <input type="file" id="uf-file" accept=".xlsx" required class="form-input" style="padding:7px;">
+            </div>
+
+            <!-- Slug -->
+            <div class="form-group">
+              <label>Slug (unique ID) <span style="color:#dc2626;">*</span></label>
+              <input type="text" id="uf-slug" placeholder="e.g. new_machine_startup" required class="form-input"
+                     pattern="[a-z0-9_]+" title="Lowercase letters, numbers and underscores only">
+              <small>Lowercase, underscores only. Used in URLs and file names.</small>
+            </div>
+
+            <!-- Title -->
+            <div class="form-group">
+              <label>Title <span style="color:#dc2626;">*</span></label>
+              <input type="text" id="uf-title" placeholder="e.g. New Machine Startup Checklist" required class="form-input">
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+              <label>Category</label>
+              <select id="uf-category" class="form-input">
+                <option value="3. EP6 START &amp; End of shift checklist">3. EP6 START &amp; End of shift checklist</option>
+                <option value="2. EP6 SETUP Checklist">2. EP6 SETUP Checklist</option>
+                <option value="1. EP6 FPA - First &amp; last piece inspection report">1. EP6 FPA - First &amp; last piece inspection report</option>
+                <option value="General Checklist">General Checklist</option>
+              </select>
+            </div>
+
+            <!-- Machine Type -->
+            <div class="form-group">
+              <label>Machine Type</label>
+              <input type="text" id="uf-machine" placeholder="e.g. New Machine" class="form-input">
+            </div>
+
+            <!-- Checklist Type -->
+            <div class="form-group">
+              <label>Checklist Type</label>
+              <select id="uf-type" class="form-input">
+                <option value="shift">Shift (Start/End of Shift)</option>
+                <option value="setup">Setup (Model Change)</option>
+              </select>
+            </div>
+
+            <!-- Font size -->
+            <div class="form-group">
+              <label>Excel Font Size</label>
+              <select id="uf-fontsize" class="form-input">
+                <option value="12">12pt — Standard shift checklists</option>
+                <option value="11">11pt — Setup checklists</option>
+                <option value="55">55pt — Large-cell shift checklists</option>
+                <option value="14">14pt — Header fields only</option>
+              </select>
+            </div>
+
+            <!-- Column Map -->
+            <div class="form-group">
+              <label>Column Map (JSON)</label>
+              <textarea id="uf-colmap" class="form-input" rows="3"
+                placeholder='{"1":"E","2":"F","3":"G","4":"H","5":"I","6":"J"}'
+                style="font-family:monospace;font-size:0.78rem;resize:vertical;"></textarea>
+              <small>Maps submission sequence number → Excel column letter.</small>
+            </div>
+
+            <!-- Row Map -->
+            <div class="form-group">
+              <label>Row Map (JSON)</label>
+              <textarea id="uf-rowmap" class="form-input" rows="6"
+                placeholder='{"shift":3,"condition":4,"date":5,"activity_01":7,"activity_02":8}'
+                style="font-family:monospace;font-size:0.78rem;resize:vertical;"></textarea>
+              <small>Maps field ID → Excel row number. Leave empty to skip Excel write-back.</small>
+            </div>
+
+            <button type="submit" id="btn-upload" class="btn-add" style="width:100%;text-align:center;padding:11px;">
+              Upload &amp; Register Checklist
+            </button>
+          </form>
+        </div>
+
       </div>
     </div>
   </main>
@@ -334,6 +444,80 @@
     await fetch(`${API}/api/logout`, { method: 'POST', credentials: 'include' }).catch(() => {});
     localStorage.removeItem('mahle_user');
     window.location.href = '/login';
+<<<<<<< HEAD
+  }
+
+  // ── AI Weekly Report ──
+  async function generateWeeklyReport() {
+    const btn = document.getElementById('btn-generate-report');
+    const spinner = document.getElementById('ai-report-spinner');
+    const empty = document.getElementById('ai-report-empty');
+    const error = document.getElementById('ai-report-error');
+    const body = document.getElementById('ai-report-body');
+    const meta = document.getElementById('ai-report-meta');
+    const printBtn = document.getElementById('btn-print-report');
+
+    btn.disabled = true;
+    spinner.classList.add('show');
+    empty.style.display = 'none';
+    error.style.display = 'none';
+    body.style.display = 'none';
+    meta.style.display = 'none';
+    printBtn.style.display = 'none';
+
+    try {
+      const res = await fetch(`${API}/api/ai/weekly-report`, { credentials: 'include' });
+      if (res.status === 401) { window.location.href = '/login'; return; }
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Report generation failed');
+
+      spinner.classList.remove('show');
+
+      body.textContent = data.report;
+      body.style.display = 'block';
+
+      if (data.generated_at) {
+        meta.textContent = `Generated: ${data.generated_at} • Period: ${data.period || 'Last 7 days'}`;
+        meta.style.display = 'block';
+      }
+
+      printBtn.style.display = 'inline-flex';
+    } catch (e) {
+      spinner.classList.remove('show');
+      error.textContent = `Failed to generate report: ${e.message}`;
+      error.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function printReport() {
+    const body = document.getElementById('ai-report-body');
+    const meta = document.getElementById('ai-report-meta');
+    const printWindow = window.open('', '_blank');
+    printWindow.document.write(`
+      <html>
+      <head>
+        <title>MAHLE Weekly Maintenance Report</title>
+        <style>
+          body { font-family: 'Segoe UI', sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+          h1 { color: #0d2a4a; border-bottom: 2px solid #0d2a4a; padding-bottom: 10px; }
+          h2 { color: #1e5fad; margin-top: 24px; }
+          .meta { color: #5a6e87; font-size: 0.85rem; margin-bottom: 20px; }
+          pre { white-space: pre-wrap; font-family: 'Segoe UI', sans-serif; font-size: 0.9rem; }
+        </style>
+      </head>
+      <body>
+        <h1>MAHLE Weekly Maintenance Report</h1>
+        <div class="meta">${meta.textContent}</div>
+        <pre>${body.textContent}</pre>
+      </body>
+      </html>
+    `);
+    printWindow.document.close();
+    printWindow.print();
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
   }
 
   // ── AI Weekly Report ──
@@ -407,7 +591,118 @@
     printWindow.print();
   }
 
-  loadAll();
+  async function loadManifestTemplates() {
+    try {
+      const res = await fetch(`${API}/api/checklists`, { credentials: 'include' });
+      if (!res.ok) return;
+      const manifest = await res.json();
+      const cats = new Set(manifest.map(item => item.category || 'General Checklist'));
+
+      document.getElementById('stat-templates').textContent = manifest.length;
+      document.getElementById('stat-categories').textContent = cats.size;
+
+      document.getElementById('templates-grid').innerHTML = manifest.length
+        ? manifest.map(item => `
+          <div class="manifest-card">
+            <div class="manifest-slug">${item.id || item.slug}</div>
+            <div class="manifest-title">${item.title}</div>
+            <div class="manifest-cat">${item.category || 'General Checklist'}</div>
+            <div class="manifest-card-actions">
+              <button class="btn-delete" onclick="removeChecklist('${item.id || item.slug}', '${item.title.replace(/'/g,'')}')">Remove</button>
+            </div>
+          </div>`).join('')
+        : `<div style="color:#5a6e87;padding:20px;">No checklists registered yet.</div>`;
+    } catch (e) {
+      document.getElementById('templates-grid').innerHTML =
+        `<div style="color:#dc2626;padding:20px;">Failed to load manifest templates.</div>`;
+    }
+  }
+
+  async function removeChecklist(slug, title) {
+    if (!confirm(`Remove checklist "${title}" from the system?\n\nThis removes it from the manifest only — uploaded files are kept.`)) return;
+    try {
+      const res = await fetch(`${API}/api/admin/checklists/${slug}`, {
+        method: 'DELETE', credentials: 'include'
+      });
+      const data = await res.json();
+      if (res.ok) { loadManifestTemplates(); loadAll(); }
+      else alert(data.error || 'Remove failed.');
+    } catch (e) { alert('Connection error.'); }
+  }
+
+  async function uploadChecklist(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btn-upload');
+    const msgEl = document.getElementById('upload-msg');
+
+    const file     = document.getElementById('uf-file').files[0];
+    const slug     = document.getElementById('uf-slug').value.trim();
+    const title    = document.getElementById('uf-title').value.trim();
+    const category = document.getElementById('uf-category').value;
+    const machine  = document.getElementById('uf-machine').value.trim() || title;
+    const type     = document.getElementById('uf-type').value;
+    const fontsize = document.getElementById('uf-fontsize').value;
+    const colmap   = document.getElementById('uf-colmap').value.trim();
+    const rowmap   = document.getElementById('uf-rowmap').value.trim();
+
+    // Validate JSON fields
+    for (const [label, val] of [['Column Map', colmap], ['Row Map', rowmap]]) {
+      if (val) {
+        try { JSON.parse(val); }
+        catch (err) { showUploadMsg(`${label} is not valid JSON: ${err.message}`, 'error'); return; }
+      }
+    }
+
+    const fd = new FormData();
+    fd.append('file',           file);
+    fd.append('slug',           slug);
+    fd.append('title',          title);
+    fd.append('category',       category);
+    fd.append('machine_type',   machine);
+    fd.append('checklist_type', type);
+    fd.append('font_size',      fontsize);
+    fd.append('col_map',        colmap || '{}');
+    fd.append('row_map',        rowmap || '{}');
+
+    btn.disabled = true;
+    btn.textContent = 'Uploading…';
+    showUploadMsg('', '');
+
+    try {
+      const res  = await fetch(`${API}/api/admin/upload-checklist`, {
+        method: 'POST', credentials: 'include', body: fd
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showUploadMsg(data.error || 'Upload failed.', 'error');
+      } else {
+        showUploadMsg(
+          `✓ "${data.slug}" registered. ${data.sections_parsed} sections parsed.` +
+          (data.excel_map_patched ? ' Excel map patched.' : ' No Excel map — add col/row map to enable write-back.'),
+          'success'
+        );
+        document.getElementById('upload-form').reset();
+        loadManifestTemplates();
+        loadAll();
+      }
+    } catch (err) {
+      showUploadMsg(`Connection error: ${err.message}`, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Upload & Register Checklist';
+    }
+  }
+
+  function showUploadMsg(text, type) {
+    const el = document.getElementById('upload-msg');
+    if (!text) { el.style.display = 'none'; return; }
+    el.textContent = text;
+    el.style.display = 'block';
+    el.style.background = type === 'error' ? '#fee2e2' : '#dcfce7';
+    el.style.color      = type === 'error' ? '#b91c1c' : '#15803d';
+  }
+
+  loadAll().then(loadManifestTemplates);
 </script>
 </body>
 </html>

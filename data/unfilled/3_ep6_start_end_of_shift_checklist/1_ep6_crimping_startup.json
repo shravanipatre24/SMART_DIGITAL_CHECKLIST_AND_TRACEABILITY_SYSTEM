@@ -119,7 +119,11 @@
         },
         {
           "id": "activity_12",
+<<<<<<< HEAD
           "serial_no": "2",
+=======
+          "serial_no": "3",
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
           "item": "Sealing Frame no fold in Header",
           "question": "Put the job inside the machine without checking of the crimping sealing resting by levelling stick  press start button machine will not start Remove the job and check sealing resting by levelling stick and again put the complete assembly job inside of the machine press start button machine will run.",
           "specified_value": "OK/NOT OK",
@@ -128,7 +132,11 @@
         },
         {
           "id": "activity_13",
+<<<<<<< HEAD
           "serial_no": "3",
+=======
+          "serial_no": "4",
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
           "item": "Part missing (Wheel crimping)",
           "question": "Put the job inside the machine without tank assembly and try to start machine, Machine will start but wheel not getting forward and cycle automatically reset at home position. Now put complete assembly with tank inside the machine and try to start the machine, Machine should start and wheel getting move forward and cycle will complete",
           "specified_value": "OK/NOT OK",
@@ -137,7 +145,11 @@
         },
         {
           "id": "activity_14",
+<<<<<<< HEAD
           "serial_no": "4",
+=======
+          "serial_no": "5",
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
           "item": "Wrong Tank or Orientation of Tank for S201/S215 (Wheel crimping)",
           "question": "OK Case - Put the Job with Wrong Orientation or with Wrong Tank and Start the Cycle ,Camera detect the Wrong Tank and Cycle will not Start and Wrong Tank Assembly Alarm Pop Up on Screen.\nNot OK Case - Put the Job with Correct Orientation or with correct Tank and Start the Cycle ,Camera detect the correct Tank and Cycle will Start",
           "specified_value": "OK/NOT OK",

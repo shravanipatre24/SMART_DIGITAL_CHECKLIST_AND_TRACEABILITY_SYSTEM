@@ -19,8 +19,13 @@ LEAK_TESTING_COL_MAP = {
     "1": "E", "2": "F", "3": "G", "4": "H", "5": "I", "6": "J"
 }
 WHEEL_CRIMPING_COL_MAP = {
+<<<<<<< HEAD
     "1": "E", "2": "F", "3": "G", "4": "H", "5": "I"
     
+=======
+    "1": "E", "2": "F", "3": "G", "4": "H", "5": "I",
+    "6": "J", "7": "K", "8": "L", "9": "M"
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 }
 
 # Module Assembly starts at Column F (Update if this one is different!)
@@ -39,7 +44,11 @@ EP6_CRIMPING_COL_MAP = {
     "9": "N"   # 9th Submission -> Column N
 }
 DLT_COL_MAP = {
+<<<<<<< HEAD
     "1": "E", "2": "F", "3": "G", "4": "H", "5": "I", "6": "J"
+=======
+    "1": "E", "2": "I", "3": "M", "4": "Q", "5": "U", "6": "Y"
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 }
 CLINCHING_COL_MAP = {
     "1": "E", "2": "F", "3": "G", "4": "H", "5": "I", 
@@ -66,6 +75,25 @@ FMS_COL_MAP = {
     "1": "F", "2": "G", "3": "H", "4": "I", "5": "J", 
     "6": "K", "7": "L", "8": "M", "9": "N"
 }
+<<<<<<< HEAD
+=======
+
+FAN_MOTOR_EP6_90_COL_MAP = {
+    "1": "K",
+    "2": "L",
+    "3": "M",
+    "4": "N"
+}
+FMS_ASSEMBLY_90_COL_MAP = {
+    "1": "J",
+    "2": "K",
+    "3": "L",
+    "4": "M",
+    "5": "N",
+    "6": "O",
+    "7": "P"
+}
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
 # ---------------------------------------------------------
 # 2. INDIVIDUAL CHECKLIST ROW MAPS
@@ -167,16 +195,23 @@ MODULE_ASSY_MAP = {
 }
 EP6_CRIMPING_MAP = {
     # Metadata (Top section)
+<<<<<<< HEAD
     # Metadata
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     "shift": 3,      
     "condition": 4,  
     "date": 5,       
 
+<<<<<<< HEAD
     # SHIFT START UP (Rows 7 to 18)
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     "activity_01": 7,
     "activity_02": 8,
     "activity_03": 9,
     "activity_04": 10,
+<<<<<<< HEAD
     "activity_05": 12,
     "activity_06": 13,
     "activity_07": 14,
@@ -206,6 +241,37 @@ EP6_CRIMPING_MAP = {
     "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": 24,
     "summary_end_of_shift_check_points_name_sign_of_person_attending": 34,
     "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": 35
+=======
+    "activity_06": 12,
+    "activity_07": 13,
+    "activity_08": 14,
+    "activity_09": 15,
+    "activity_10": 16,
+    "activity_11": 17,
+
+    # Poka Yoke Start Up (Adjusted to rows 21-24)
+    "activity_12": 19,
+    "activity_13": 20,
+    "activity_14": 21,
+    "activity_15": 22,
+
+    # END OF SHIFT (Adjusted to rows 27-29)
+    "activity_16": 26,
+    "activity_17": 27,
+    "activity_18": 28,
+
+    # End of Shift Poka Yoke (Adjusted to rows 31-34)
+    "activity_19": 30,
+    "activity_20": 31,
+    "activity_21": 32,
+    "activity_22": 33,
+
+    # Summary Signatures (Adjusted for exact alignment)
+    "summary_shift_start_up_check_list_name_sign_of_person_attending": 34,
+    "summary_shift_start_up_check_list_name_sign_of_approving_cell_coordinator": 35,
+    "summary_end_of_shift_check_points_name_sign_of_person_attending": 23,
+    "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": 24
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 }
 DLT_ROW_MAP = {
     # Metadata
@@ -230,6 +296,7 @@ DLT_ROW_MAP = {
     # POKA YOKE Start Up (Rows 21 to 23)
     "activity_13": 19,
     "activity_14": 20,
+<<<<<<< HEAD
 
     "activity_15": 22,
 
@@ -244,6 +311,19 @@ DLT_ROW_MAP = {
     
     "activity_21": 32,
     "activity_23": 34,
+=======
+    "activity_15": 21,
+
+    # END OF SHIFT (Rows 26 to 28)
+    "activity_16": 24,
+    "activity_17": 28,
+    "activity_18": 29,
+
+    # End of Shift Poka Yoke (Rows 30 to 32)
+    "activity_19": 30,
+    "activity_20": 31,
+    "activity_21": 34,
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
     # Summary Signatures
     "summary_shift_start_up_check_list_name_sign_of_person_attending": 25,
@@ -526,12 +606,69 @@ FIREWALL_ROW_MAP = {
     "summary_end_of_shift_check_points_name_sign_of_approving_cell_coordinator": 21
 }
 
+<<<<<<< HEAD
+=======
+FAN_MOTOR_EP6_90_ROW_MAP = {
+    # Metadata fields
+    "model": 1,        
+    "date": 2,         
+    "condition": 3,    
+    "shift": 4,        
+
+    # Section Items
+    "activity_no_of_motor_all_model": 5,
+    "activity_no_of_fan_assly_all_model": 6,
+    "activity_no_of_nut_all_model": 7,
+    "activity_nut_torque_applied_for_fan_motor_assly": 8,
+    "activity_balancing_program_number_name": 9,
+    "activity_use_of_wrong_balancing_weight": 10,
+    "activity_balancing_weight": 11,     
+    "activity_balancing_weight_2": 12,   
+    "activity_test_rpm_w153": 13,
+    "activity_test_rpm_s201_s215_gsl_dsl": 14,
+    "activity_test_rpm_nexon_gsl_curvv": 15,
+    "activity_max_residual_unbalance_s201_s215_gsl_dsl_w153": 16,
+    "activity_max_residual_unbalance_nexon_gsl_curvv": 17,
+
+    # Sign-offs / Bottom Rows
+    "activity_max_residual_unbalance": 18,    
+    "summary_checked_by_oe": 20,              
+    "summary_approved_by_cc": 21,             
+    "activity_max_residual_unbalance_2": 23   
+}
+FMS_ASSEMBLY_90_ROW_MAP = {
+    # Metadata Row Addresses
+    "model": 1,        # Row 1 Column H (Merged cell)
+    "date": 2,         # Row 2 Column H (Merged cell)
+    "condition": 3,    # Row 3 Column H (Merged cell)
+    "shift": 4,        # Maps to headers dynamically via submission column
+
+    # Inspection Items (Rows 5 to 14 matching Characteristics Sr. No 1 to 9)
+    "activity_fan_motor_assly": 5,
+    "activity_no_of_shroud": 6,
+    "activity_motor_scanning": 7,
+    "activity_fan_should_not_touch_to_shroud": 8,
+    "activity_screw_for_fms_assly": 9,
+    "activity_torque_for_fms_assly_screw": 10,
+    "activity_no_of_resistor": 11,
+    "activity_screw_for_resistor": 12,
+    "activity_torque_for_resistor_assly": 13,
+    "activity_presence_of_barcode": 14,
+
+    # Sign-offs / Bottom Metrics Tracking
+    "activity_as_per_models_2": 16,           # Final Status Row
+    "summary_checked_by_oe": 17,              # Checked By OE Row
+    "summary_approved_by_cc": 18,             # Approved By CC Row
+    "activity_as_per_models_3": 20              # Time Timestamp Row
+}
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
 
 
 # ---------------------------------------------------------
 # 3. MASTER REGISTRY
 # ---------------------------------------------------------
+
 
 CHECKLIST_REGISTRY = {
     "fms": {
@@ -562,10 +699,13 @@ CHECKLIST_REGISTRY = {
         "rows": CLINCHING_ROW_MAP,
         "cols": CLINCHING_COL_MAP
     },
+<<<<<<< HEAD
     "2_dlt": {
         "rows": DLT_ROW_MAP,
         "cols": DLT_COL_MAP
     },
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     "3_module_assly": {
         "rows": MODULE_ASSY_ALTROZ_ROW_MAP,
         "cols": MODULE_ASSY_ALTROZ_COL_MAP
@@ -589,6 +729,21 @@ CHECKLIST_REGISTRY = {
     "8_ep6_firewall_startup": {
         "rows": FIREWALL_ROW_MAP,
         "cols": FIREWALL_COL_MAP
+<<<<<<< HEAD
+=======
+    },
+    "2_dlt": {
+        "rows": DLT_ROW_MAP,
+        "cols": DLT_COL_MAP
+    },
+    "fan_motor_and_balancing1": {
+        "rows": FAN_MOTOR_EP6_90_ROW_MAP,
+        "cols": FAN_MOTOR_EP6_90_COL_MAP
+    },
+    "fms_assembly": {
+        "rows": FMS_ASSEMBLY_90_ROW_MAP,
+        "cols": FMS_ASSEMBLY_90_COL_MAP
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     }
 }
 

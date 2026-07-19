@@ -11,6 +11,7 @@ class Config:
     BASE_DIR = BASE_DIR
     SCHEMA_DIR = BASE_DIR / "data" / "checklists"
     TEMPLATE_DIR = BASE_DIR / "data" / "unfilled"
+    MANIFEST_FILE = BASE_DIR / "data" / "manifest.json"
     SUBMISSION_DIR = BASE_DIR / "data" / "submissions"
     ACTIVE_DIR = BASE_DIR / "data" / "active"
     USERS_FILE = BASE_DIR / "users.json"

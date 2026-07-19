@@ -110,8 +110,13 @@
     top: 50%; left: 50%;
     transform: translate(-50%, -48%) scale(0.97);
     opacity: 0;
+<<<<<<< HEAD
     width: min(1440px, 98vw);
     height: min(96vh, 980px);
+=======
+    width: min(1100px, 96vw);
+    height: min(92vh, 900px);
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     background: #fff;
     border-radius: 14px;
     box-shadow: 0 24px 80px rgba(0,0,0,0.28);
@@ -156,7 +161,11 @@
   .modal-body {
     flex: 1;
     display: grid;
+<<<<<<< HEAD
     grid-template-columns: 300px 1fr;
+=======
+    grid-template-columns: 340px 1fr;
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     overflow: hidden;
   }
 
@@ -196,6 +205,7 @@
   .checklist-table td { padding: 7px 10px; border-bottom: 1px solid #f0f2f5; vertical-align: top; }
   .checklist-table tr:last-child td { border-bottom: none; }
   .val-ok    { color: #15803d; font-weight: 700; }
+<<<<<<< HEAD
   .val-notok { 
     color: #991b1b; font-weight: 700;
     background: #fee2e2;
@@ -207,6 +217,13 @@
   /* ── Excel preview (right column) ── */
   .excel-header {
     padding: 14px 20px 11px;
+=======
+  .val-notok { color: #b91c1c; font-weight: 700; }
+
+  /* ── Excel preview (right column) ── */
+  .excel-header {
+    padding: 16px 24px 12px;
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     border-bottom: 1px solid #e8ecf2;
     display: flex;
     justify-content: space-between;
@@ -218,6 +235,7 @@
     z-index: 2;
   }
   .excel-header-title { font-size: 0.78rem; font-weight: 700; color: #5a6e87; text-transform: uppercase; letter-spacing: 0.06em; }
+<<<<<<< HEAD
   .excel-body { flex: 1; padding: 10px 12px 20px; overflow: auto; background: #eceff5; }
 
   /* Table wrapper */
@@ -346,6 +364,18 @@
   .excel-legend-dot {
     width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0;
   }
+=======
+  .excel-body { flex: 1; padding: 16px 24px 24px; overflow-x: auto; }
+  .excel-table-wrap { overflow-x: auto; }
+  .excel-table { border-collapse: collapse; font-size: 0.75rem; width: 100%; }
+  .excel-table td {
+    border: 1px solid #dde4ee; padding: 5px 10px;
+    white-space: nowrap; max-width: 200px;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .excel-table tr:first-child td { background: #f0f3f8; font-weight: 600; }
+  .excel-table tr:nth-child(even) td { background: #fafbfd; }
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
   /* ── Modal footer — action bar ── */
   .modal-footer {
@@ -426,7 +456,11 @@
   }
   .btn-download:hover { background: #1e5fad; }
 </style>
+<<<<<<< HEAD
 <script src="{{ url_for('static', filename='app.js') }}?v={{ cache_bust }}"></script>
+=======
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 <body>
 
 <nav class="topnav">
@@ -759,7 +793,11 @@
         `<div class="panel-section" style="color:#dc2626;padding:24px;">Connection error loading submission.</div>`;
     }
 
+<<<<<<< HEAD
     loadExcelPreview(currentSubmission.batch, currentSubmission.slug, currentSubmission.sequence);
+=======
+    loadExcelPreview(currentSubmission.batch, currentSubmission.slug);
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
   }
 
   function renderPanelBody(data, queueRow) {
@@ -800,6 +838,7 @@
           <tbody>`;
       section.items.forEach((item, i) => {
         const val = item.value || '—';
+<<<<<<< HEAD
         const specified = (item.specified_value || '').trim().toUpperCase();
         const v = val.trim().toUpperCase();
 
@@ -824,6 +863,9 @@
             cls = (numVal >= lo && numVal <= hi) ? 'val-ok' : 'val-notok';
           }
         }
+=======
+        const cls = val === 'OK' ? 'val-ok' : val === 'NOT OK' ? 'val-notok' : '';
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         const question = item.question || item.label || item.id;
         html += `<tr>
           <td style="color:#5a6e87;width:32px;text-align:center;">${item.serial_no || i+1}</td>
@@ -853,12 +895,20 @@
     document.getElementById('panel-body').innerHTML = html;
   }
 
+<<<<<<< HEAD
   async function loadExcelPreview(batch, slug, seq) {
     const container = document.getElementById('excel-preview-content');
     if (!container) return;
     try {
       const seqParam = seq ? `?seq=${encodeURIComponent(seq)}` : '';
       const res = await fetch(`${API}/api/supervisor/preview/${encodeURIComponent(batch)}/${encodeURIComponent(slug)}${seqParam}`, { credentials: 'include' });
+=======
+  async function loadExcelPreview(batch, slug) {
+    const container = document.getElementById('excel-preview-content');
+    if (!container) return;
+    try {
+      const res = await fetch(`${API}/api/supervisor/preview/${encodeURIComponent(batch)}/${encodeURIComponent(slug)}`, { credentials: 'include' });
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         container.innerHTML = `<p style="color:#5a6e87;font-size:0.83rem;padding:8px 0;">${err.error || 'Preview unavailable.'}</p>`;
@@ -869,13 +919,17 @@
         container.innerHTML = `<p style="color:#5a6e87;font-size:0.83rem;padding:8px 0;">${data.error}</p>`;
         return;
       }
+<<<<<<< HEAD
 
       // Filter out entirely empty rows
+=======
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
       const rows = (data.rows || []).filter(r => r.cells.some(c => c.trim() !== ''));
       if (!rows.length) {
         container.innerHTML = `<p style="color:#5a6e87;font-size:0.83rem;padding:8px 0;">No data in Excel file yet.</p>`;
         return;
       }
+<<<<<<< HEAD
 
       // Determine which columns actually have data (skip fully-empty columns)
       // First find the rightmost used column
@@ -949,6 +1003,14 @@
       html += `</tbody></table></div>`;
 
       container.innerHTML = html;
+=======
+      let table = `<div class="excel-table-wrap"><table class="excel-table">`;
+      rows.forEach(r => {
+        table += `<tr>${r.cells.map(c => `<td title="${c}">${c}</td>`).join('')}</tr>`;
+      });
+      table += `</table></div>`;
+      container.innerHTML = table;
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
     } catch (e) {
       container.innerHTML = `<p style="color:#5a6e87;font-size:0.83rem;padding:8px 0;">Excel preview unavailable: ${e.message}</p>`;
     }

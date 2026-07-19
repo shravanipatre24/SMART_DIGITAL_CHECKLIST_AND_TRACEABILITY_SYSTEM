@@ -147,7 +147,11 @@
     const container = document.getElementById('checklists-container');
     try {
       const [manifestRes, subsRes] = await Promise.all([
+<<<<<<< HEAD
         fetch('/api/manifest', { credentials: 'include' }),
+=======
+        fetch('/api/checklists', { credentials: 'include' }),
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
         fetch('/api/my-submissions', { credentials: 'include' })
       ]);
       if (manifestRes.status === 401) { window.location.href = '/login'; return; }
@@ -155,6 +159,7 @@
       const allChecklists = await manifestRes.json();
       const mySubmissions = subsRes.ok ? await subsRes.json() : [];
 
+<<<<<<< HEAD
       // Build map: slug → list of today's submissions
       const today = new Date().toISOString().slice(0, 10);
       const todaySubsMap = {};   // slug → [ { status, shift, reason, reviewed_by, created_at } ]
@@ -173,6 +178,28 @@
 
       const assigned = user?.assigned_checklists || [];
       const checklists = assigned.length ? allChecklists.filter(c => assigned.includes(c.slug)) : [];
+=======
+      // Build map: slug → { shift → latest submission }
+      const shiftStatusMap = {};   // slug → { shift: { status, reason, ... } }
+      mySubmissions.forEach(s => {
+        const today = new Date().toISOString().slice(0, 10);
+        const subDate = (s.created_at || '').slice(0, 10);
+        if (subDate !== today) return;                    // only today's
+        if (!shiftStatusMap[s.slug]) shiftStatusMap[s.slug] = {};
+        const sh = s.shift || 'no_shift';
+        if (!shiftStatusMap[s.slug][sh]) {               // keep latest per shift
+          shiftStatusMap[s.slug][sh] = {
+            status: s.verify_status,
+            reason: s.rejection_reason || '',
+            reviewed_by: s.reviewed_by || '',
+          };
+        }
+      });
+
+      const ALL_SHIFTS = ['A', 'B', 'C'];
+      const assigned = user?.assigned_checklists || [];
+      const checklists = assigned.length ? allChecklists.filter(c => assigned.includes(c.id) || assigned.includes(c.slug)) : [];
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
 
       if (!checklists.length) {
         container.innerHTML = `<div class="empty-state"><h3>No checklists assigned</h3><p>Contact your administrator.</p></div>`;
@@ -186,6 +213,7 @@
       for (const [category, items] of Object.entries(groups)) {
         html += `<div class="section-group"><div class="group-title">${category}</div><div class="card-grid">`;
         items.forEach(item => {
+<<<<<<< HEAD
           const todaySubs = todaySubsMap[item.slug] || [];
           const count = todaySubs.length;
 
@@ -212,6 +240,62 @@
             }
           });
 
+=======
+          const shiftMap = shiftStatusMap[item.slug] || {};
+
+          // Which shifts are available (not Pending/Approved today)
+          const availableShifts = ALL_SHIFTS.filter(sh => {
+            const s = shiftMap[sh];
+            return !s || s.status === 'Rejected';
+          });
+          const allDone = availableShifts.length === 0;
+
+          // Overall card badge — show worst/most relevant state
+          let overallStatus = 'not_submitted';
+          if (allDone) overallStatus = 'all_done';
+          else if (Object.values(shiftMap).some(s => s.status === 'Rejected')) overallStatus = 'Rejected';
+          else if (Object.values(shiftMap).some(s => s.status === 'Pending'))  overallStatus = 'Pending';
+          else if (Object.values(shiftMap).some(s => s.status === 'Approved')) overallStatus = 'Approved';
+
+          let badgeHtml = '';
+          if      (overallStatus === 'not_submitted') badgeHtml = `<span class="badge badge-pending">⏱ Not Submitted</span>`;
+          else if (overallStatus === 'Pending')        badgeHtml = `<span class="badge badge-pending">🕐 Pending Review</span>`;
+          else if (overallStatus === 'Approved')       badgeHtml = `<span class="badge badge-approved">✓ Approved</span>`;
+          else if (overallStatus === 'Rejected')       badgeHtml = `<span class="badge badge-rejected">✗ Rejected</span>`;
+          else if (overallStatus === 'all_done')       badgeHtml = `<span class="badge badge-approved">✓ All Shifts Done</span>`;
+
+          // Per-shift status rows
+          let shiftRowsHtml = '';
+          ALL_SHIFTS.forEach(sh => {
+            const s = shiftMap[sh];
+            if (!s) return;
+            const sc = s.status === 'Approved' ? 'badge-approved' : s.status === 'Rejected' ? 'badge-rejected' : 'badge-pending';
+            shiftRowsHtml += `<div class="meta-row">
+              <span class="meta-label">Shift ${sh}</span>
+              <span class="badge ${sc}" style="font-size:0.68rem;padding:2px 8px;">${s.status}</span>
+            </div>`;
+            if (s.status === 'Rejected' && s.reason) {
+              shiftRowsHtml += `<div class="rejection-note" style="margin:2px 0 6px;"><strong>Feedback:</strong> ${s.reason}</div>`;
+            }
+          });
+
+          // Action area
+          let actionHtml = '';
+          if (allDone) {
+            actionHtml = `<div class="btn-start" style="background:#16a34a;cursor:not-allowed;">✓ All Shifts Completed Today</div>`;
+          } else {
+            // Shift selector + start button
+            const opts = availableShifts.map(sh => `<option value="${sh}">Shift ${sh}</option>`).join('');
+            actionHtml = `
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select id="shift-sel-${item.slug}" style="flex:1;padding:10px 10px;border:1.5px solid #dde4ee;border-radius:7px;font-size:0.875rem;font-family:inherit;background:#fff;color:#1a2940;outline:none;">
+                  ${opts}
+                </select>
+                <button class="btn-start" style="flex:2;" onclick="startChecklist('${item.slug}')">Start →</button>
+              </div>`;
+          }
+
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
           html += `<div class="checklist-card">
             <div class="card-top">
               <div><h3>${item.title}</h3><div style="font-size:0.78rem;color:#5a6e87;">${item.machine_type || ''}</div></div>
@@ -220,10 +304,16 @@
             <div class="card-meta">
               <div class="meta-row"><span class="meta-label">Form Code:</span><span class="meta-val">${item.slug}</span></div>
               <div class="meta-row"><span class="meta-label">Date:</span><span class="meta-val">${new Date().toLocaleDateString('en-IN')}</span></div>
+<<<<<<< HEAD
               <div class="meta-row"><span class="meta-label">Submitted today:</span><span class="meta-val">${count} time${count !== 1 ? 's' : ''}</span></div>
               ${subRowsHtml}
             </div>
             <button class="btn-start" onclick="startChecklist('${item.slug}')">+ New Submission →</button>
+=======
+              ${shiftRowsHtml}
+            </div>
+            ${actionHtml}
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
           </div>`;
         });
         html += `</div></div>`;
@@ -235,7 +325,14 @@
   }
 
   function startChecklist(slug) {
+<<<<<<< HEAD
     window.location.href = `/forms/${slug}`;
+=======
+    const sel = document.getElementById(`shift-sel-${slug}`);
+    const shift = sel ? sel.value : '';
+    // Pass selected shift as query param so the form can pre-fill it
+    window.location.href = `/checklist/${slug}?shift=${encodeURIComponent(shift)}`;
+>>>>>>> 630d398a76bf63b4cad802fe76af1d6428f1fa40
   }
 
   // ── My Submissions ──
